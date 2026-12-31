@@ -60,7 +60,7 @@ V.overview=()=>{
   <div><b>${full}</b><small>件具備起因、接洽與結果之已整理案例；另有候選 ${num(D.pool.length)} 件可供挑選</small></div>
   <div><b>${gov}</b><small>件案例進入消保官、調解或行政調查</small></div>
   <div><b>0</b><small>個 OTT 專屬類別：行政院申訴統計查詢系統尚未設置</small></div></div>
-  ${R.length?`<h2>各月爭議評論件數</h2><p class="sub">淺色為未完整月份。件數受平台評論量影響，比較時請併看「統計分析」之每千則比率。</p>${trend(R,ys)}`:''}
+  ${R.length?`<h2>各月爭議評論件數</h2><p class="sub">${peak(R)}淺色為未完整月份。件數受平台評論量影響，比較時請併看「統計分析」之每千則比率。</p>${trend(R,ys)}`:''}
   <div class="cols"><section><h2>爭議類型：商店評論</h2><p class="sub">消費者自發評論，每則取一個主類型；標題排名不含「其他」</p>${bars(TYPES.map(k=>[k,R.filter(r=>r.category===k).length]).sort((a,b)=>(a[0]==='其他消費爭議')-(b[0]==='其他消費爭議')||b[1]-a[1]),R.length)}</section>
   <section><h2>處理結果：案例庫</h2><p class="sub">人工整理之 ${D.cases.length} 件案例</p>${bars(ranked(count(D.cases,c=>c.outcome)),D.cases.length)}</section></div>
   <h2>主要發現</h2>
@@ -71,6 +71,7 @@ V.overview=()=>{
   ['電信代收形成責任缺口',`${D.cases.filter(c=>c.recs.includes('R7')).length} 件涉及代收、搭售或雙邊取消不同步`,'R7'],
   ['集體爭議缺乏後續程序','「終身方案」調解不成立後，消費者僅能個別訴訟；頻道下架案業者認定無補償問題','R6','R12']].map(([a,b,...r])=>`<tr><th style="white-space:normal;min-width:11em">${a}</th><td>${b}</td><td style="white-space:nowrap">${r.map(x=>`<a href="#process/${x}">${x}</a>`).join('、')}</td></tr>`).join('')}</tbody></table></div>`;
 };
+function peak(R){const[m,n]=ranked(count(R,r=>r.date.slice(0,7)))[0],t=ranked(count(R.filter(r=>r.date.startsWith(m)),r=>r.platform)).slice(0,2);return `最高為 ${roc(m.slice(0,4))}${+m.slice(5)}月 ${n} 則，主要來自 ${t.map(x=>`${esc(x[0])}（${x[1]} 則）`).join('、')}。`}
 function trend(R,ys){const lab=[],val=[],tip=[],cut=lastMonth();ys.forEach(y=>MONTHS.forEach(m=>{const k=y+'-'+m;if(k>cut)return;lab.push(m==='01'?`${+y-1911}年1月`:(+m)+'月');tip.push(`${roc(y)}${+m}月`);val.push(R.filter(r=>r.date.startsWith(k)).length)}));return columns(lab,val,{tips:tip,part:lab.length-1,label:'各月件數'})}
 
 V.stats=()=>{
