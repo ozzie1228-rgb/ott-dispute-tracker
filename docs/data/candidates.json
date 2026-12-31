@@ -1,7 +1,7 @@
 {
 "rules_version": 3,
-"updated_at": "2026-12-31 17:00",
-"added_last_run": 0,
+"updated_at": "2026-12-31 17:05",
+"added_last_run": 1,
 "status": {
 "PTT": {
 "ok": true,
@@ -3912,6 +3912,23 @@
 ],
 "score": 0,
 "url": "https://www.ptt.cc/bbs/OTT/M.1739073298.A.EEC.html"
+},
+{
+"id": "news:消委會揭收費串流平台自動續訂myTVSUPERFOX取消需時最長",
+"date": "2025-02-13",
+"source": "新聞",
+"place": "香港01",
+"platform": "未指明",
+"title": "消委會揭收費串流平台自動續訂 myTV SUPER、FOX+取消需時最長",
+"excerpt": "",
+"category": "自動續訂",
+"stage": "僅反映問題",
+"outcome": "未揭露",
+"signals": [
+"起因"
+],
+"score": 0,
+"url": "https://news.google.com/rss/articles/CBMi-AJBVV95cUxQY3BmbVNyZk5NQUhaVTJVZFBIM1hpQVE4ek5vZEpCNDdEUmF3VHNwTjJVaTI2MVYyX1hkMjlQOTh2LUhVTVpnUTBmNWN1RXBBcWZsVkFxSnRLREJleTdUU21XWEVVRTlrNDhxUDZ5UExTeWxGWlJEY0xaUTBQOWk2ZGpTMkJVQ0NnSmVYdXNMTk9fUHhTQXVNa3BkQm1jZnhNWGJhZnJ5aFRuXzU3VHBfUThfOExlb25YZnRaS0JjOW5ZSWY4UndLUERGVHdLM1IwX1dqRHlJTlhpOURabnFnZm9xc1VEVDJLX0RMTWE4V214QkdRNFoyZUJteXNwUEJEZlk0OWVJMkpEeHVDSDdsck5GdDZXMXVMUUJGcE5IREN4dzJYeVllQ2pFVXBQb0kwcU9vTXB6ZGttU3ZqejBxVEd4ZFRCZkVoaXgzTFh4MTl0eGY5dWQ3Uko4b2Z5aGtiNGI4NVZfTzU1VFdMQ09EUXUwTTlwcmx2?oc=5"
 },
 {
 "id": "ptt/bbs/movie/M.1739676231.A.B52.html",
