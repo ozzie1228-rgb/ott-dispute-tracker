@@ -27,11 +27,21 @@ class Rules(unittest.TestCase):
             self.assertEqual(r["category"], cat, text)
 
     def test_not_disputes(self):
-        for text in ["字幕無法取消，看得很不舒服", "一直閃退，畫質很差", "劇情好看，推薦大家", "投影到電視會卡住"]:
+        for text in ["字幕無法取消，看得很不舒服", "一直閃退，畫質很差", "劇情好看，推薦大家", "投影到電視會卡住", "怎麼暫停播放跟快轉？會員看不懂", "付年費後睇唔到，要求退款"]:
             self.assertFalse(classify(text)["is_dispute"], text)
 
     def test_stage(self):
         self.assertEqual(classify("亂扣款，已向消保官申訴")["stage_reached"], "申訴消保單位")
+
+
+class Official(unittest.TestCase):
+    def test_unclosed_rows(self):
+        from fetch_official import Page, parse
+        p = Page()
+        p.feed("<table><tr><th>受理<br>機關</th><th>115年<br>01月</th><th>縣市<br>總數</th></tr><tr>"
+               "<tr><td><a>臺北市</a></td><td>8</td><td>8</td><tr><td>新北市</td><td>2</td><td>2</td>"
+               "<tr><td>總件數</td><td>10</td><td>10</td></tr></table>")
+        self.assertEqual(parse(p.rows), (["2026-01"], {"臺北市": [8], "新北市": [2]}))
 
 
 class Data(unittest.TestCase):

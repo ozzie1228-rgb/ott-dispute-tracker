@@ -77,7 +77,7 @@ V.stats=()=>{
   const all=source(),rows=all.filter(r=>pass(r)),ys=[...new Set([...(S.src==='upload'?[]:YEARS()),...all.map(r=>r.date.slice(0,4))])].sort(),isR=S.src==='reviews';
   const opt=k=>ranked(count(all,r=>r[k])).map(x=>x[0]);
   const known=k=>all.filter(r=>r[k]&&r[k]!==ND).length;
-  const srcNote={reviews:'Google Play 與 App Store 台灣區評論，每日自動更新；以規則或 AI 判別，評論者多為不滿意者，不能推論全體用戶。',cases:'人工蒐集整理之案例，屬立意取樣，占比不代表母體分布。',upload:'您匯入的機關資料，僅在這台裝置的瀏覽器處理，不會上傳。'}[S.src];
+  const srcNote={reviews:'應用程式商店繁體中文評論，每日自動更新；以規則或 AI 判別，評論者多為不滿意者，不能推論全體用戶。',cases:'人工蒐集整理之案例，屬立意取樣，占比不代表母體分布。',upload:'您匯入的機關資料，僅在這台裝置的瀏覽器處理，不會上傳。'}[S.src];
   const cut=lastMonth(),A=rows;
   const demo=(k,name)=>{const n=known(k);return `<section><h2>${name}</h2>${n?`<p class="sub">揭露率 ${pct(n,all.length)}</p>${bars(ranked(count(A,r=>r[k])),A.length)}`:`<p class="sub">揭露率 0%</p><p class="note">${isR?'應用程式商店不提供評論者的'+name.slice(0,2)+'資訊，':'本資料未含此欄位，'}因此無法統計。可匯入消保單位案件資料取得，或參考<a href="#official">官方統計</a>。</p>`}</section>`};
   return `<h1>統計分析</h1>
@@ -167,16 +167,16 @@ V.method=()=>{
   const cov=Object.entries(D.rmeta?.coverage||{});
   return `<h1>資料說明</h1><p class="lead">說明資料從何而來、可以回答什麼、不能回答什麼。</p>
   <h2>資料來源與更新</h2><div class="scroll"><table><thead><tr><th>資料</th><th>來源</th><th>更新方式</th><th>最近更新</th></tr></thead><tbody>
-  <tr><th>商店評論</th><td>Google Play、App Store 台灣區 1 至 3 星評論</td><td>每日 06:23 自動抓取、判別</td><td>${D.rmeta?rocDate(D.rmeta.updated_at.slice(0,10))+D.rmeta.updated_at.slice(10):'尚未執行'}</td></tr>
+  <tr><th>商店評論</th><td>Google Play 繁體中文 1 至 3 星評論（App Store 已設定，來源有提供時自動納入）</td><td>每日 06:23 自動抓取、判別</td><td>${D.rmeta?rocDate(D.rmeta.updated_at.slice(0,10))+D.rmeta.updated_at.slice(10):'尚未執行'}</td></tr>
   <tr><th>候選池</th><td>PTT 17 個看板、Google 新聞，以及具流程線索之商店評論</td><td>每日自動抓取；僅存摘錄與連結</td><td>${D.pmeta?rocDate(D.pmeta.updated_at.slice(0,10))+D.pmeta.updated_at.slice(10):'尚未執行'}</td></tr>
   <tr><th>官方統計</th><td>行政院消費者保護會</td><td>每日自動檢查，加總不符即不更新</td><td>${rocDate(D.off.retrieved_at)}</td></tr>
   <tr><th>案例庫</th><td>政府資料、新聞、公開論壇</td><td>由候選池挑選，人工查證後新增</td><td>${rocDate(D.compiled)}</td></tr></tbody></table></div>
   ${D.pmeta?`<p class="sub">候選池抓取狀態：${Object.entries(D.pmeta.status).map(([k,v])=>`${k}${v.ok?'正常':'無法連線'}${v.pending?`（尚有 ${num(v.pending)} 篇待下次讀取）`:''}`).join('、')}</p>`:''}<h2>各維度可用性</h2><div class="scroll"><table><thead><tr><th>維度</th><th>商店評論</th><th>案例庫</th><th>官方統計</th></tr></thead><tbody>
   ${[['分年、分月','可','可','可'],['爭議類型','可','可','僅產業類別，無爭議類型'],['平台','可','可','無'],['縣市','來源不提供',`${pct(D.cases.filter(c=>c.region!==ND).length,D.cases.length)} 有揭露`,'可，惟非 OTT'],['年齡','來源不提供',`${pct(D.cases.filter(c=>c.age!==ND).length,D.cases.length)} 有揭露`,'未公布'],['處理結果','僅評論自述','可','未公布']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
   <p>要取得完整的年齡、縣市與結案資料，建議函請行政院消保處及地方政府提供去識別化 OTT 申訴案件，再由「<a href="#stats" data-goto="upload">統計分析</a>」匯入。<a href="data/cases_template.csv" download>下載欄位範本</a></p>
-  <h2>判讀限制</h2><ul><li>評論與論壇屬自發陳述，未經雙方查證；案例敘述不代表對業者違法之認定。</li><li>爭議判別可能誤判或漏判，正式引用前應抽樣複核。</li><li>App Store 僅提供每個應用程式最近約 500 則評論，早期資料較少。</li><li>案例庫為立意取樣，占比不可推論市場整體。</li><li>B 級案例如需作為正式報告附件，宜以機關調卷資料補強。</li></ul>
+  <h2>判讀限制</h2><ul><li>評論與論壇屬自發陳述，未經雙方查證；案例敘述不代表對業者違法之認定。</li><li>爭議判別可能誤判或漏判，正式引用前應抽樣複核。</li><li>商店依語言而非所在地提供評論；已依用字排除明顯的港澳用戶，仍可能有少數混入。</li><li>案例庫為立意取樣，占比不可推論市場整體。</li><li>B 級案例如需作為正式報告附件，宜以機關調卷資料補強。</li></ul>
   <h2>爭議類型定義</h2><div class="scroll"><table><tbody>${[['自動續訂','試用、優惠或契約期滿後自動扣款，或未同意、重複扣款'],['退費機制不明確','退費條件、計算或申請方式不清，或遭拒絕'],['內容變更下架','影片、頻道或方案內容減少、終止、移轉，或付費後仍有廣告'],['取消訂閱障礙','找不到、無法完成取消，或取消後仍扣款'],['價格調整','調漲、額外付費、幣別或優惠規則不明'],['其他消費爭議','付費後無法使用、帳號盜用、服務中斷、同住認定等']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
-  ${cov.length?`<h2>評論抓取涵蓋範圍</h2><p class="sub">「未回溯至起點」表示評論量超過單次上限，較早月份可能低估</p><div class="scroll"><table><thead><tr><th>平台</th><th>來源</th><th>狀態</th><th>最早</th><th>最新</th><th class="n">掃描則數</th></tr></thead><tbody>${cov.map(([k,c])=>{const[p,s]=k.split('|');return `<tr><th>${esc(p)}</th><td>${esc(s)}</td><td>${c.status==='正常'?(c.complete_to_floor?'正常':'未回溯至起點'):'抓取失敗，沿用前次'}</td><td>${c.earliest?rocDate(c.earliest):'－'}</td><td>${c.latest?rocDate(c.latest):'－'}</td><td class="n">${num(c.scanned||0)}</td></tr>`}).join('')}</tbody></table></div>`:''}
+  ${cov.length?`<h2>評論抓取涵蓋範圍</h2><p class="sub">「未回溯至起點」表示評論量超過單次上限，較早月份可能低估</p><div class="scroll"><table><thead><tr><th>平台</th><th>來源</th><th>狀態</th><th>最早</th><th>最新</th><th class="n">掃描則數</th></tr></thead><tbody>${cov.map(([k,c])=>{const[p,s]=k.split('|');return `<tr><th>${esc(p)}</th><td>${esc(s)}</td><td>${c.status==='正常'?(c.complete_to_floor?'正常':'未回溯至起點'):c.status==='無回傳'?'來源未提供資料':'抓取失敗，沿用前次'}</td><td>${c.earliest?rocDate(c.earliest):'－'}</td><td>${c.latest?rocDate(c.latest):'－'}</td><td class="n">${num(c.scanned||0)}</td></tr>`}).join('')}</tbody></table></div>`:''}
   <h2>原始資料下載</h2><p><a href="data/disputes.csv" download>爭議評論 CSV</a>　<a href="data/cases.json" download>案例庫 JSON</a>　<a href="data/official_stats.json" download>官方統計 JSON</a></p>`;
 };
 
@@ -199,7 +199,7 @@ function render(move){
   const[p,a]=route();$('#main').innerHTML=V[p](a);
   $('#nav').innerHTML=PAGES.map(([k,t])=>`<a href="#${k}"${k===p?' aria-current="page"':''}>${t}</a>`).join('');
   document.title=`${PAGES.find(x=>x[0]===p)[1]}｜OTT 消費爭議分析資料庫`;
-  if(move){const t=a&&(document.getElementById('case-'+a)||document.getElementById('rec-'+a));t?t.scrollIntoView():scrollTo(0,0)}
+  if(move){const t=a&&(document.getElementById('case-'+a)||document.getElementById('rec-'+a));t?t.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}
 }
 let tm;
 function setF(el){const k=el.dataset.f,y=scrollY;S[k]=el.value;S.page=0;S.pn=0;const pos=el.selectionStart;render();const n=$(`[data-f="${k}"]`);if(n){n.focus({preventScroll:true});if(n.type==='search')n.setSelectionRange(pos,pos)}scrollTo({top:y,behavior:'instant'})}
@@ -222,13 +222,14 @@ document.addEventListener('click',e=>{
   else if(d.act==='print'){$$('.case').forEach(x=>x.open=true);print()}
 });
 document.addEventListener('mousemove',e=>{const g=e.target.closest&&e.target.closest('[data-tip]'),t=$('#tip');if(!g){t.style.opacity=0;return}t.textContent=g.dataset.tip;t.style.opacity=1;t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY-38+'px'});
+history.scrollRestoration='manual';
 addEventListener('hashchange',()=>render(true));
 (async()=>{
   try{
     const[c,o,r,x,d,p]=await Promise.all([get('cases.json'),get('official_stats.json'),get('recommendations.json'),get('context.json'),get('disputes.json',true),get('candidates.json',true)]);
     Object.assign(D,{cases:c.cases,compiled:c.compiled_at,off:o,recs:r,ctx:x,rmeta:d,reviews:d?.records||[]});D.pmeta=p;
     // 評論中看得到接洽且有結果者，一併納入候選池
-    const rv=D.reviews.filter(r=>r.has_full_process||r.stage_reached==='申訴消保單位').map(r=>{const t=r.content,s=['接洽'];if(r.reply||/客服.{0,14}(說|回|表示|告知)|罐頭/.test(t))s.push('業者回應');if(r.outcome!==ND)s.push('結果');if(/\d[\d,]*\s*(元|塊)|\$\s*\d{2,}/.test(t))s.push('金額');if(/\d{1,2}\/\d{1,2}|\d+月|隔天|隔月|下個月/.test(t))s.push('時序');if(r.stage_reached==='申訴消保單位')s.push('公部門');return{id:r.id,date:r.date,source:'商店評論',place:r.source,platform:r.platform,title:r.summary,excerpt:t.length>40?t:'',category:r.category,stage:r.stage_reached,outcome:r.outcome,signals:s,url:r.url}});
+    const rv=D.reviews.filter(r=>r.stage_reached!=='僅反映問題').map(r=>{const t=r.content,s=['接洽'];if(r.reply||/客服.{0,14}(說|回|表示|告知)|罐頭/.test(t))s.push('業者回應');if(r.outcome!==ND)s.push('結果');if(/\d[\d,]*\s*(元|塊)|\$\s*\d{2,}/.test(t))s.push('金額');if(/\d{1,2}\/\d{1,2}|\d+月|隔天|隔月|下個月/.test(t))s.push('時序');if(r.stage_reached==='申訴消保單位')s.push('公部門');return{id:r.id,date:r.date,source:'商店評論',place:r.source,platform:r.platform,title:r.summary,excerpt:t.length>40?t:'',category:r.category,stage:r.stage_reached,outcome:r.outcome,signals:s,url:r.url}});
     const w=r=>r.signals.reduce((a,x)=>a+({接洽:2,業者回應:2,結果:3}[x]||1),0);
     D.pool=[...(p?.records||[]),...rv].sort((a,b)=>w(b)-w(a)||b.date.localeCompare(a.date));
     if(!D.reviews.length)S.src='cases';

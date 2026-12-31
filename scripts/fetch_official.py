@@ -23,19 +23,30 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
         if tag == "tr":
+            self.flush()                                # 官網部分列缺少 </tr>
             self.row = []
         elif tag in ("td", "th") and self.row is not None:
+            self.end_cell()
             self.cell = ""
         elif tag == "option":
             self.opt = [a.get("value", ""), ""]
 
-    def handle_endtag(self, tag):
-        if tag in ("td", "th") and self.cell is not None:
+    def end_cell(self):
+        if self.cell is not None and self.row is not None:
             self.row.append(re.sub(r"\s+", "", self.cell))
-            self.cell = None
-        elif tag == "tr" and self.row is not None:
+        self.cell = None
+
+    def flush(self):
+        self.end_cell()
+        if self.row:
             self.rows.append(self.row)
-            self.row = None
+        self.row = None
+
+    def handle_endtag(self, tag):
+        if tag in ("td", "th"):
+            self.end_cell()
+        elif tag in ("tr", "table"):
+            self.flush()
         elif tag == "option" and self.opt:
             self.opts.setdefault(self.opt[1].strip(), self.opt[0])
             self.opt = None
@@ -68,7 +79,7 @@ def parse(rows):
         elif r[0].endswith(("市", "縣")):
             data[r[0]] = [a + b for a, b in zip(data.get(r[0], [0] * len(months)), v)]
     if total != [sum(c) for c in zip(*data.values())]:
-        raise ValueError("縣市加總與官方總件數不符")
+        raise ValueError(f"縣市加總與官方總件數不符：{total} / {[sum(c) for c in zip(*data.values())]} / {list(data)[:4]}")
     return months, data
 
 

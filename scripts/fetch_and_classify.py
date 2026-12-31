@@ -16,7 +16,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from classify_rules import CATEGORIES, STAGES, classify  # noqa: E402
+from classify_rules import CATEGORIES, STAGES, VERSION, classify  # noqa: E402
 
 TPE = timezone(timedelta(hours=8))
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
@@ -152,6 +152,9 @@ def main():
     now = datetime.now(TPE)
     floor = datetime(now.year - YEARS_BACK + 1, 1, 1)      # 近三個完整年度（例：2026 年執行 → 自 2024-01-01）
     db = load()
+    if db.get("rules_version") != VERSION:                 # 規則改版：重新掃描全部期間
+        db = {**db, "coverage": {}, "scanned_by_month": {}, "recent_ids": [],
+              "records": [r for r in db.get("records", []) if r.get("method") == "LLM"]}
     records = {r["id"]: r for r in db.get("records", [])}
     coverage = db.get("coverage", {})
     scanned = {k: Counter(v) for k, v in db.get("scanned_by_month", {}).items()}
@@ -215,6 +218,10 @@ def main():
                 records[r["id"]] = {"id": r["id"], "date": r["date"], "platform": platform, "source": source, "rating": r["rating"],
                                     **c, "content": text, "reply": mask(r["reply"]), "reply_date": r["reply_date"], "url": url}
             dates = [r["date"] for r in rows]
+            if not rows and not prev.get("latest"):
+                coverage[key] = {"status": "無回傳", "scanned": 0, "checked_at": now.strftime("%Y-%m-%d")}
+                print(f"[無回傳] {key}")
+                continue
             coverage[key] = {
                 "status": "正常", "complete_to_floor": bool(complete) if source == "Google Play" else True,
                 "earliest": min([d for d in [prev.get("earliest") if full_before else None, *dates] if d], default=""),
@@ -227,7 +234,7 @@ def main():
     floor_s = floor.strftime("%Y-%m-%d")
     recs = sorted((r for r in records.values() if r["date"] >= floor_s), key=lambda r: (r["date"], r["id"]), reverse=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    payload = {"updated_at": now.strftime("%Y-%m-%d %H:%M"), "window": [floor_s, now.strftime("%Y-%m-%d")],
+    payload = {"rules_version": VERSION, "updated_at": now.strftime("%Y-%m-%d %H:%M"), "window": [floor_s, now.strftime("%Y-%m-%d")],
                "total_count": len(recs), "added_last_run": added, "coverage": coverage,
                "scanned_by_month": {k: dict(sorted(v.items())) for k, v in scanned.items()},
                "recent_ids": sorted(recent_ids), "records": recs}

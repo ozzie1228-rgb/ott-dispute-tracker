@@ -17,12 +17,12 @@ from html import unescape
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from classify_rules import classify  # noqa: E402
+from classify_rules import VERSION, classify  # noqa: E402
 from fetch_and_classify import mask  # noqa: E402
 
 TPE = timezone(timedelta(hours=8))
 PATH = Path(__file__).resolve().parent.parent / "docs" / "data" / "candidates.json"
-MAX_FETCH = 700
+MAX_FETCH = 3200
 UA = {"User-Agent": "Mozilla/5.0 (OTT dispute research; +https://github.com/ozzie1228-rgb/ott-dispute-tracker)", "Cookie": "over18=1"}
 
 PLATFORMS = [
@@ -45,9 +45,9 @@ SEARCH = [("OTT", MONEY_KW + BRAND_KW + ["問題", "帳號", "方案", "訂閱"]
           ("FORMULA1", ["愛爾達", "Hami"]), ("Badminton", ["愛爾達", "Hami"]), ("creditcard", ["Netflix", "Disney", "爭議款"]), ("ask", ["Netflix", "訂閱"])]
 NEWS_Q = ["OTT 消費爭議", "串流 自動續約 消保官", "影音平台 退費 爭議", "Netflix 扣款 民眾", "Disney+ 退費", "Hami Video 退費", "friDay影音 扣款",
           "車庫娛樂 消保", "愛奇藝 退費 消費者", "串流平台 下架 退費", "串流 漲價 消費者 台灣", "影音訂閱 取消 消保處", "愛爾達 退費", "CATCHPLAY 補償", "短劇 扣款 消保"]
-SKIP_TITLE = re.compile(r"公告|徵求|交易|合購|徵|\[Live\]|\[LIVE\]|贈送|抽獎|\[情報\].*(優惠|特價|方案)")
+SKIP_TITLE = re.compile(r"\[新聞\]|雷\)|雷）|\bEP\d|片單|影評|收視|首播|獨播|預告|卡司|公告|徵求|交易|合購|徵|\[Live\]|\[LIVE\]|贈送|抽獎|\[情報\].*(優惠|特價|方案)")
 TW_HINT = re.compile(r"台灣|臺灣|消保|民眾|元|新台幣|NCC|數發部|中華電|遠傳|台灣大|法務局|台北|臺北|高雄|台中|臺中")
-FOREIGN = re.compile(r"美國|義大利|韓國|南韓|日本|歐盟|大陸|中國網友|德國|澳洲|FTC|印度")
+FOREIGN = re.compile(r"美加|歐美|華納|併購|華爾街|美股|巨頭|羅馬|外國|法院裁定|法院認證|星馬|香港|美國|義大利|韓國|南韓|日本|歐盟|大陸|中國網友|德國|澳洲|FTC|印度")
 
 ANS = re.compile(r"(客服|業者|官方|平台|專員|小編|公司|銀行|法務).{0,14}(說|回|表示|告知|答|稱|建議|同意|拒絕|願意|幫|處理)|罐頭")
 DONE = re.compile(r"(退費|退款|退訂|取消|解決|補償|處理|刷退|退還|恢復).{0,5}(成功|完成|完畢|了)|(成功|終於|已經|已).{0,6}(退費|退款|退還|刷退|取消|解決|恢復|補)|(不能|不給|不予|拒絕|無法|不會|堅決不).{0,3}(退費|退款|退)|調解不成立|放棄|自認倒楣|只能認了")
@@ -126,6 +126,8 @@ def main():
     now = datetime.now(TPE)
     floor = int(datetime(now.year - 2, 1, 1, tzinfo=TPE).timestamp())
     db = json.loads(PATH.read_text(encoding="utf-8")) if PATH.exists() else {"records": [], "checked": {}}
+    if db.get("rules_version") != VERSION:
+        db = {"records": [], "checked": {}}
     rec, checked, status, added = {r["id"]: r for r in db["records"]}, db.get("checked", {}), {}, 0
 
     # ---- PTT ----
@@ -153,7 +155,7 @@ def main():
         text = f"{title} {body}"
         plats = find_platforms(title) or find_platforms(body)
         c = classify(text[:3000])
-        if not plats or not c["is_dispute"] or len(body) < 30:
+        if not plats or not c["is_dispute"] or len(body) < 30 or (c["category"] == "其他消費爭議" and c["stage_reached"] == "僅反映問題"):
             continue
         sig, score = signals(text, c["stage_reached"])
         rec["ptt" + href] = {"id": "ptt" + href, "date": day, "source": "新聞" if title.startswith("[新聞]") else "PTT", "place": board, "platform": plats[0],
@@ -178,7 +180,7 @@ def main():
             key = "news:" + re.sub(r"\W+", "", title)[:40]
             c = classify(title)
             plats = find_platforms(title)
-            if key in rec or d.timestamp() < floor or not c["is_dispute"] or not (plats or re.search(r"串流|OTT|影音|追劇", title)):
+            if key in rec or d.timestamp() < floor or not c["is_dispute"] or not (plats or re.search(r"串流|OTT|影音平台|影音訂閱|影音服務|追劇", title)):
                 continue
             if FOREIGN.search(title) and not TW_HINT.search(title):
                 continue
@@ -194,7 +196,7 @@ def main():
         return
     fl = datetime.fromtimestamp(floor, TPE).strftime("%Y-%m-%d")
     rows = sorted((r for r in rec.values() if r["date"] >= fl), key=lambda r: (-r["score"], r["date"]), reverse=False)
-    PATH.write_text(json.dumps({"updated_at": now.strftime("%Y-%m-%d %H:%M"), "added_last_run": added, "status": status,
+    PATH.write_text(json.dumps({"rules_version": VERSION, "updated_at": now.strftime("%Y-%m-%d %H:%M"), "added_last_run": added, "status": status,
                                 "checked": {k: v for k, v in checked.items() if v >= fl}, "records": rows}, ensure_ascii=False, indent=0), encoding="utf-8")
     print(f"候選池 {len(rows)} 件，本次新增 {added}", status)
 
