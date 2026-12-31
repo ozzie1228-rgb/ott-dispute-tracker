@@ -3,25 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>OTT 消費爭議分析資料庫</title>
-<meta name="description" content="我國網際網路視聽服務近三年消費爭議統計、案例處理流程與申訴機制強化建議">
+<title>OTT 消費爭議資料庫</title>
+<meta name="description" content="我國網際網路視聽服務消費爭議資料庫：熱度追蹤、案件檢索、交叉分析與申訴流程建議">
 <meta name="color-scheme" content="light">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%231b3a5c'/><path d='M8 22V14M16 22V9M24 22v-5' stroke='white' stroke-width='4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='5' fill='%231d2b53'/><path d='M7 9h7v5H7zM7 18h7v5H7zM18 18h7v5h-7z' fill='%2391a3d6'/><path d='M18 9h7v5h-7z' fill='%23e8743b'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <a class="skip" href="#main">跳到主要內容</a>
-<header class="top">
-  <div class="wrap mast">
-    <a class="brand" href="#overview">OTT 消費爭議分析資料庫<span>我國網際網路視聽服務消費爭議研析</span></a>
-    <div class="stamp" id="stamp"></div>
-  </div>
+<aside class="side" id="side">
+  <a class="brand" href="#dash"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 5h11v9H3zM3 18h11v9H3zM18 18h11v9H18z" fill="#7f92cb"/><path d="M18 5h11v9H18z" fill="#f08a4b"/></svg><span>OTT 消費爭議<br>資料庫</span></a>
   <nav id="nav" aria-label="主要選單"></nav>
-</header>
-<main id="main" class="wrap" tabindex="-1"><p class="loading">資料載入中</p></main>
-<footer class="wrap foot" id="foot"></footer>
-<div id="tip" role="status" aria-live="polite"></div>
-<noscript><p class="wrap">本網站需啟用 JavaScript。原始資料可直接下載：<a href="data/cases.json">案例</a>、<a href="data/disputes.csv">評論爭議</a>。</p></noscript>
+  <div class="stamp" id="stamp"></div>
+</aside>
+<div class="page">
+  <header class="top">
+    <button id="menu" aria-expanded="false" aria-controls="side">選單</button>
+    <form id="gs" role="search"><label class="vh" for="gq">搜尋全部爭議資料</label><input id="gq" type="search" placeholder="搜尋平台、關鍵字，例如：Disney 退費" autocomplete="off"><button>搜尋</button></form>
+  </header>
+  <main id="main" tabindex="-1"><p class="empty">資料載入中</p></main>
+  <footer id="foot"></footer>
+</div>
+<dialog id="dlg" aria-label="事件內容"></dialog>
+<div id="tip" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><p>本網站需啟用 JavaScript。原始資料可下載：<a href="data/cases.json">案例</a>、<a href="data/disputes.csv">評論爭議</a>。</p></noscript>
 <script src="assets/app.js"></script>
 </body>
 </html>

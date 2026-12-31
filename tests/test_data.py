@@ -73,6 +73,18 @@ class Data(unittest.TestCase):
                 self.assertGreaterEqual(len(c["steps"]), 3, c["id"])
                 self.assertNotEqual(c["outcome"], "處理中或未揭露", c["id"])
 
+    def test_categories_and_events(self):
+        recs = {r["id"] for r in load("recommendations.json")}
+        cats = load("categories.json")
+        self.assertEqual(len({c["id"] for c in cats}), len(cats))
+        self.assertEqual(len({c["name"] for c in cats}), len(cats))
+        for c in cats:
+            self.assertTrue(c["name"] and c["keywords"] and c["name"] not in CATEGORIES)
+            self.assertTrue(set(c.get("recs", [])) <= recs)
+        for e in load("events.json"):
+            self.assertRegex(e["date"], r"^\d{4}-\d\d-\d\d$")
+            self.assertIn(e["category"], CATEGORIES)
+
     def test_official(self):
         o = load("official_stats.json")
         for s in o["series"].values():

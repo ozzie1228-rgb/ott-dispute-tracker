@@ -2,239 +2,285 @@
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 const safe=u=>/^https?:\/\//i.test(u)?esc(u):'#';
-const num=n=>Number(n).toLocaleString('en-US');
-const pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'－';
-const roc=y=>(+y-1911)+'年';
-const rocDate=d=>{const[a,b,c]=String(d).split('-');return `${+a-1911}.${b}${c?'.'+c:''}`};
+const num=n=>Number(n).toLocaleString('en-US'),pct=(a,b)=>b?(a/b*100).toFixed(1)+'%':'';
+const roc=y=>(+y-1911)+'年',rocDate=d=>{const[a,b,c]=String(d).split('-');return `${+a-1911}.${b}${c?'.'+c:''}`};
+const ext=(u,t)=>`<a href="${safe(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
 const TYPES=['自動續訂','退費機制不明確','內容變更下架','取消訂閱障礙','價格調整','其他消費爭議'];
-const ND='未揭露';
-const PAGES=[['overview','總覽'],['stats','統計分析'],['cases','案例流程'],['official','官方統計'],['process','流程與建議'],['method','資料說明']];
-const D={cases:[],reviews:[],rmeta:null,off:null,recs:[],ctx:null,upload:[],pool:[],pmeta:null};
-const S={src:'reviews',y:'',m:'',cat:'',plat:'',region:'',age:'',q:'',page:0,oc:'有線電視',oy:'',cg:'',cc:'',co:'',cq:'',tab:'done',ps:'',pc:'',pp:'',py:'',pg:'',pq:'',pn:0};
-let picks=new Set();try{picks=new Set(JSON.parse(localStorage.getItem('ott-picks')||'[]'))}catch{}
-const savePicks=()=>{try{localStorage.setItem('ott-picks',JSON.stringify([...picks]))}catch{}};
-
-const get=async(f,opt)=>{try{const r=await fetch('data/'+f,{cache:'no-cache'});if(!r.ok)throw r.status;return await r.json()}catch(e){if(opt)return null;throw e}};
-const count=(a,f)=>{const o={};a.forEach(r=>{const k=f(r)||ND;o[k]=(o[k]||0)+1});return o};
-const ranked=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
-
-/* ---------- 圖表元件 ---------- */
-function bars(entries,total,fmt){
-  if(!entries.length)return '<p class="empty">目前條件沒有資料。</p>';
-  const mx=Math.max(...entries.map(e=>e[1]),1);
-  return '<ul class="bars">'+entries.map(([k,v])=>`<li class="${k===ND||k==='處理中或未揭露'?'dim':''}"><span>${esc(k)}</span><i style="width:${v/mx*100}%"></i><span class="v">${fmt?fmt(v):num(v)}${total?` <small>${pct(v,total)}</small>`:''}</span></li>`).join('')+'</ul>';
-}
-function columns(labels,vals,o={}){
-  const W=1100,H=o.h||230,L=46,B=34,T=18,n=labels.length,w=(W-L)/n,mx=Math.max(...vals,1);
-  const p=Math.pow(10,Math.floor(Math.log10(mx))),st=[1,2,5,10].map(x=>x*p/2).find(x=>mx/x<=5&&x>=1)||Math.max(1,p),top=Math.ceil(mx/st)*st,y=v=>T+(H-T-B)*(1-v/top);
-  let g='';for(let v=0;v<=top;v+=st)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#e4e9e8':'#9fb0b0'}"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${num(v)}</text>`;
-  labels.forEach((l,i)=>{const x=L+i*w,bw=Math.min(w-4,26),h=y(0)-y(vals[i]),bx=x+(w-bw)/2,r=Math.min(2,h);
-    g+=`<g class="h" data-tip="${esc((o.tips||labels)[i])}：${num(vals[i])} 件"><rect x="${x}" y="${T}" width="${w}" height="${H-T-B}" fill="transparent"/>${h?`<path d="M${bx} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z" ${o.part===i?'class="part"':''}/>`:''}${n<=12&&vals[i]?`<text class="v" x="${x+w/2}" y="${y(vals[i])-6}" text-anchor="middle">${num(vals[i])}</text>`:''}</g>`;
-    if(n<=12||i%3===0)g+=`<text x="${x+w/2}" y="${H-14}" text-anchor="middle">${esc(l)}</text>`;});
-  return `<div class="scroll"><svg class="plot" style="min-width:${n>12?760:460}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label||'長條圖')}">${g}</svg></div>`;
-}
-const shade=(v,mx)=>{if(!v)return 'color:#98a2ae';const t=Math.sqrt(v/mx),a=[240,245,250],b=[132,170,209];return `background:rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`};
-function matrix(rows,cols,cell,o={}){
-  const V=rows.map(r=>cols.map(c=>cell(r,c))),mx=Math.max(1,...V.flat().map(v=>v||0)),sum=a=>a.reduce((x,y)=>x+(y||0),0),tot=sum(V.map(sum));
-  return `<div class="scroll"><table class="heat"><thead><tr><th>${esc(o.corner||'')}</th>${cols.map(c=>`<th>${esc(o.col?o.col(c):c)}</th>`).join('')}<th>合計</th>${o.share?'<th>占比</th>':''}</tr></thead><tbody>${rows.map((r,i)=>`<tr><th>${esc(o.row?o.row(r):r)}</th>${V[i].map(v=>v===null?'<td class="n" title="尚未屆至">－</td>':`<td class="n h" style="${shade(v,mx)}">${num(v)}</td>`).join('')}<td class="n"><b>${num(sum(V[i]))}</b></td>${o.share?`<td class="n">${pct(sum(V[i]),tot)}</td>`:''}</tr>`).join('')}</tbody>${o.foot===false?'':`<tfoot><tr><th>合計</th>${cols.map((c,j)=>`<td class="n">${num(sum(V.map(r=>r[j])))}</td>`).join('')}<td class="n">${num(tot)}</td>${o.share?'<td class="n">100%</td>':''}</tr></tfoot>`}</table></div>`;
-}
-const sel=(id,label,opts,v,all='全部')=>`<label>${label}<select data-f="${id}"><option value="">${all}</option>${opts.map(o=>{const[k,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
-
-/* ---------- 資料整備 ---------- */
-const YEARS=()=>{const w=(D.rmeta?.window||['2024-01-01','2026-12-31']);const a=+w[0].slice(0,4),b=+w[1].slice(0,4);return Array.from({length:b-a+1},(_,i)=>String(a+i))};
+const TYPE_RECS={'自動續訂':['R3','R7'],'退費機制不明確':['R5'],'內容變更下架':['R6'],'取消訂閱障礙':['R4','R9'],'價格調整':['R8'],'其他消費爭議':['R9','R11']};
+const REPO='https://github.com/ozzie1228-rgb/ott-dispute-tracker';
+const ND='未揭露',NONE='處理中或未揭露',known=v=>v&&v!==ND&&v!=='未指明'&&v!=='不適用',shown=v=>v===NONE?'尚無結果':v;
+const PAGES=[['dash','熱度儀表板'],['db','爭議資料庫'],['cases','案例流程'],['cross','交叉分析'],['plat','平台檔案'],['report','報告產出'],['cats','類別管理'],null,['official','官方統計'],['process','流程與建議'],['method','資料說明']];
 const MONTHS=Array.from({length:12},(_,i)=>String(i+1).padStart(2,'0'));
-const lastMonth=()=>{const d=D.rmeta?.window?.[1]||'2026-12-31';return d.slice(0,7)};
-const source=()=>S.src==='cases'?D.cases:S.src==='upload'?D.upload:D.reviews;
-const pass=(r,skip)=>(!S.y||r.date.slice(0,4)===S.y)&&(!S.m||r.date.slice(5,7)===S.m)&&(!S.cat||r.category===S.cat)&&(!S.plat||r.platform===S.plat)&&(!S.region||(r.region||ND)===S.region)&&(!S.age||(r.age||ND)===S.age);
-function scanned(ym,plat){let n=0;Object.entries(D.rmeta?.scanned_by_month||{}).forEach(([k,o])=>{if(plat&&k.split('|')[0]!==plat)return;Object.entries(o).forEach(([m,v])=>{if(m.startsWith(ym))n+=v})});return n}
+const D={all:[],cases:[],off:null,recs:[],ctx:null,events:[],meta:null,pmeta:null,pub:[],cats:[],upload:[]};
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('ott-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('ott-'+k,JSON.stringify(v))}catch{toast('瀏覽器未允許儲存，關閉後將不保留')}}};
+let picks=new Set(store.get('picks',[])),manual=store.get('manual',{});
+const S={win:90,sort:'date',dir:-1,page:0,size:25,xsrc:'all',xr:'plat',xc:'type',xm:'n',xy:'',cg:'',cc:'',co:'',cq:'',oc:'有線電視',oy:'',edit:null,rp:'',ry:'',rs:['type','plat','heat','case','rec']};
+const F0=()=>({q:'',type:[],cust:[],plat:[],src:[],year:[],ym:'',stage:[],pick:''});let F=F0();
+const get=async(f,o)=>{try{const r=await fetch('data/'+f,{cache:'no-cache'});if(!r.ok)throw Error(f+' '+r.status);return await r.json()}catch(e){if(o!==undefined)return o;throw e}};
+const count=(a,f)=>{const o={};a.forEach(r=>[f(r)].flat().forEach(k=>{if(known(k))o[k]=(o[k]||0)+1}));return o};
+const ranked=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'zh-Hant'));
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.className='on';clearTimeout(tt);tt=setTimeout(()=>t.className='',2800)}
+const day=(d,n)=>{const x=new Date(d+'T00:00:00Z');x.setUTCDate(x.getUTCDate()+n);return x.toISOString().slice(0,10)};
+const YEARS=()=>[...new Set(D.all.map(r=>r.date.slice(0,4)))].sort();
+const REF=()=>D.meta?.window?.[1]||D.all[0]?.date||'2026-12-31';
 
-/* ---------- 頁面 ---------- */
+/* ---------- 自訂類別 ---------- */
+function hit(c,t){t=t.toLowerCase();if((c.exclude||[]).some(k=>k&&t.includes(k.toLowerCase())))return false;return c.keywords.some(k=>{const p=k.toLowerCase().split(/[+＋]/).map(x=>x.trim()).filter(Boolean);return p.length&&p.every(x=>t.includes(x))})}
+function retag(){D.all.forEach(r=>{const m=manual[r.id]||{};r.cust=D.cats.filter(c=>m[c.id]??hit(c,r.title+' '+r.text)).map(c=>c.name)})}
+const catsChanged=()=>JSON.stringify(D.cats)!==JSON.stringify(D.pub);
+function saveCats(){catsChanged()?store.set('cats',D.cats):localStorage.removeItem('ott-cats');retag()}
+
+/* ---------- 圖表 ---------- */
+function bars(e,total){if(!e.length)return '<p class="empty">目前沒有資料。</p>';const mx=Math.max(...e.map(x=>x[1]),1);return '<ul class="bars">'+e.map(([k,v])=>`<li><span>${esc(shown(k))}</span><i style="width:${v/mx*100}%"></i><span class="v">${num(v)}${total?` <small>${pct(v,total)}</small>`:''}</span></li>`).join('')+'</ul>'}
+function columns(lab,val,o={}){const W=1100,H=250,L=52,B=36,T=20,n=lab.length,w=(W-L)/n,mx=Math.max(...val,1),p=10**Math.floor(Math.log10(mx)),st=[1,2,5,10].map(x=>x*p/2).find(x=>mx/x<=5&&x>=1)||Math.max(1,p),top=Math.ceil(mx/st)*st,y=v=>T+(H-T-B)*(1-v/top);let g='';
+for(let v=0;v<=top;v+=st)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#e5e8ef':'#b9c1d1'}"/><text x="${L-9}" y="${y(v)+5}" text-anchor="end">${num(v)}</text>`;
+lab.forEach((l,i)=>{const x=L+i*w,bw=Math.min(w-4,30),h=y(0)-y(val[i]),bx=x+(w-bw)/2,r=Math.min(3,h);g+=`<g class="h" data-tip="${esc(o.tips[i])}：${num(val[i])} 件"><rect x="${x}" y="${T}" width="${w}" height="${H-T-B}" fill="transparent"/>${h?`<path ${o.part===i?'class="part"':''} d="M${bx} ${y(0)}v${-(h-r)}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}v${h-r}z"/>`:''}${n<=12&&val[i]?`<text class="v" x="${x+w/2}" y="${y(val[i])-6}" text-anchor="middle">${num(val[i])}</text>`:''}</g>`;if(n<=12||i%3===0)g+=`<text x="${x+w/2}" y="${H-12}" text-anchor="middle">${esc(l)}</text>`});
+return `<div class="scroll"><svg class="plot" style="min-width:${n>12?820:480}px" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(o.label)}">${g}</svg></div>`}
+const tone=(v,mx)=>{if(!v)return 'color:#8a93a6';const t=Math.sqrt(v/mx),a=[238,242,251],b=[146,168,220];return `background:rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t))})`};
+const sel=(id,label,opts,v,all='全部')=>`<label class="fld">${label}<select data-s="${id}">${all===null?'':`<option value="">${all}</option>`}${opts.map(o=>{const[k,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(k)}"${String(v)===String(k)?' selected':''}>${esc(t)}</option>`}).join('')}</select></label>`;
+const link=(o)=>'#db?'+new URLSearchParams(o).toString();
+
+/* ---------- 熱度 ---------- */
+// App Store 只提供近期評論，納入會使近期虛增，故熱度僅計 Google Play、PTT 與新聞
+const heatRows=()=>D.all.filter(r=>r.place!=='App Store');
+function heat(rows){const e=REF(),a=day(e,-S.win),b=day(a,-365);let now=0,base=0;rows.forEach(r=>{if(r.date>a&&r.date<=e)now++;else if(r.date>b&&r.date<=a)base++});base=base*S.win/365;
+const st=now>=4&&now>=1.5*base?'up':now>=3&&now>=1.15*base?'watch':now<=.6*base&&base>=1.5?'down':'flat';return{now,base,st}}
+const ST={up:'升溫',watch:'留意',flat:'平穩',down:'降溫'},ORD={up:0,watch:1,flat:2,down:3};
+const badge=s=>`<span class="st ${s}">${ST[s]}</span>`;
+function lastMonths(n){const o=[];let[y,m]=REF().split('-').map(Number);for(let i=0;i<n;i++){o.unshift(`${y}-${String(m).padStart(2,'0')}`);if(!--m){m=12;y--}}return o}
+function spark(rows){const ms=lastMonths(12),v=ms.map(m=>rows.filter(r=>r.date.startsWith(m)).length),mx=Math.max(...v,3);return `<svg class="spark" viewBox="0 0 132 30" role="img" aria-label="近12個月件數 ${v.join('、')}">${v.map((x,i)=>{const h=Math.max(x?3:1,x/mx*29);return `<rect class="${i===11?'now':''}" x="${i*11}" y="${30-h}" width="9" height="${h}" data-tip="${roc(ms[i].slice(0,4))}${+ms[i].slice(5)}月：${x} 件"/>`}).join('')}</svg>`}
+
 const V={};
-V.overview=()=>{
-  const full=D.cases.filter(c=>c.grade!=='C').length,R=D.reviews,ys=YEARS(),t=ranked(count(R,r=>r.category)).filter(x=>x[0]!=='其他消費爭議');
-  const refuse=D.cases.filter(c=>c.outcome==='業者拒絕').length,gov=D.cases.filter(c=>/消保官|調解|行政調查/.test(c.stage)).length;
-  return `<h1>近三年 OTT 消費爭議總覽</h1>
-  <p class="abs">${R.length?`${roc(ys[0])}至${roc(ys.at(-1))}，自 ${num(scanned(''))} 則應用程式商店評論判別出 <b>${num(R.length)}</b> 則消費爭議。可歸類的爭議以<b>${t[0][0]}</b>（${t[0][1]} 則）最多，其次為<b>${t[1][0]}</b>（${t[1][1]} 則）與<b>${t[2][0]}</b>（${t[2][1]} 則）。`:''}另整理 ${D.cases.length} 件案例之處理經過，其中業者拒絕 ${refuse} 件，僅 ${gov} 件進入消保官、調解或行政調查程序。</p>
-  <div class="figs"><div><em>爭議評論</em><b>${R.length?num(R.length):'待更新'}</b><small>每千則評論 ${scanned('')?(R.length/scanned('')*1000).toFixed(1):'－'} 則</small></div>
-  <div><em>流程完整案例</em><b>${full}</b><small>具備起因、接洽與結果</small></div>
-  <div><em>候選案例</em><b>${num(D.pool.length)}</b><small>自動爬取，可供挑選查證</small></div>
-  <div><em>官方 OTT 類別</em><b>未設置</b><small>行政院申訴統計查詢系統</small></div></div>
-  ${R.length?`<h2>各月爭議評論件數</h2><p class="sub">${peak(R)}淺色為未完整月份。件數受平台評論量影響，比較時請併看「統計分析」之每千則比率。</p>${trend(R,ys)}`:''}
-  <div class="cols"><section><h2>爭議類型：商店評論</h2><p class="sub">消費者自發評論，每則取一個主類型</p>${bars(TYPES.map(k=>[k,R.filter(r=>r.category===k).length]).sort((a,b)=>(a[0]==='其他消費爭議')-(b[0]==='其他消費爭議')||b[1]-a[1]),R.length)}</section>
-  <section><h2>處理結果：案例庫</h2><p class="sub">人工整理之 ${D.cases.length} 件案例</p>${bars(ranked(count(D.cases,c=>c.outcome)),D.cases.length)}</section></div>
-  <h2>主要發現</h2>
-  <div class="scroll"><table><thead><tr><th>發現</th><th>依據</th><th>對應建議</th></tr></thead><tbody>
-  ${[['官方統計無法回答 OTT 爭議有多少','行政院消保會查詢系統服務類別未列 OTT；指定主管機關清單亦查無此項','R1','R2'],
-  ['自動續扣多由帳單才察覺',`案例庫中自動續訂 ${D.cases.filter(c=>c.category==='自動續訂').length} 件，多源自試用、贈品或優惠期滿`,'R3'],
-  ['相似情形，退費結果不一',`Disney+、friDay影音、Hami Video 均同時出現退費與拒退案例；全庫業者拒絕 ${refuse} 件`,'R5'],
-  ['電信代收形成責任缺口',`${D.cases.filter(c=>c.recs.includes('R7')).length} 件涉及代收、搭售或雙邊取消不同步`,'R7'],
-  ['集體爭議缺乏後續程序','「終身方案」調解不成立後，查無集體後續程序；頻道下架案業者認定無補償問題','R6','R12']].map(([a,b,...r])=>`<tr><th style="white-space:normal;min-width:11em">${a}</th><td>${b}</td><td style="white-space:nowrap">${r.map(x=>`<a href="#process/${x}">${x}</a>`).join('、')}</td></tr>`).join('')}</tbody></table></div>`;
-};
-function peak(R){const[m,n]=ranked(count(R,r=>r.date.slice(0,7)))[0],t=ranked(count(R.filter(r=>r.date.startsWith(m)),r=>r.platform)).slice(0,2);return `最高為 ${roc(m.slice(0,4))}${+m.slice(5)}月 ${n} 則，主要來自 ${t.map(x=>`${esc(x[0])}（${x[1]} 則）`).join('、')}。`}
-function trend(R,ys){const lab=[],val=[],tip=[],cut=lastMonth();ys.forEach(y=>MONTHS.forEach(m=>{const k=y+'-'+m;if(k>cut)return;lab.push(m==='01'?`${+y-1911}年1月`:(+m)+'月');tip.push(`${roc(y)}${+m}月`);val.push(R.filter(r=>r.date.startsWith(k)).length)}));return columns(lab,val,{tips:tip,part:lab.length-1,label:'各月件數'})}
+V.dash=()=>{
+  const H=heatRows(),e=REF(),a=day(e,-S.win),plats=ranked(count(H,r=>r.platform)).map(x=>x[0]);
+  const P=plats.map(p=>{const r=H.filter(x=>x.platform===p);return{k:p,r,...heat(r)}}).filter(x=>x.now||x.base>=1).sort((x,y)=>ORD[x.st]-ORD[y.st]||y.now-x.now);
+  const C=[...TYPES.slice(0,5).map(t=>({k:t,cust:0,r:H.filter(x=>x.category===t),recs:TYPE_RECS[t]})),...D.cats.map(c=>({k:c.name,cust:1,r:H.filter(x=>x.cust.includes(c.name)),recs:c.recs||[]}))].map(c=>({...c,...heat(c.r)})).sort((x,y)=>ORD[x.st]-ORD[y.st]||y.now-x.now);
+  const T=heat(H),up=P.filter(x=>x.st==='up'),upc=C.filter(x=>x.st==='up'),today=new Date(Date.now()+8*36e5).toISOString().slice(0,10);
+  const ms=lastMonths(36),mx=5,lv=v=>v?v<2?1:v<4?2:v<8?3:v<16?4:5:0,cell={};H.forEach(r=>{const k=r.platform+r.date.slice(0,7);cell[k]=(cell[k]||0)+1});
+  const row=(x,o)=>`<tr><th><a href="${link({...o,from:day(a,1)})}">${esc(x.k)}</a></th><td>${badge(x.st)}</td><td class="n"><b>${x.now}</b></td><td class="n">${x.base.toFixed(1)}</td><td>${spark(x.r)}</td></tr>`;
+  const thead=n=>`<thead><tr><th>${n}</th><th>狀態</th><th class="n">近${S.win}天</th><th class="n">常態值</th><th>近12個月</th></tr></thead>`;
+  const ev=D.events.map(x=>({...x,d:Math.round((Date.parse(x.date)-Date.parse(today))/864e5)})).filter(x=>x.d>=-45).sort((x,y)=>x.date.localeCompare(y.date));
+  const lead=[...C].filter(c=>c.st==='up'||c.st==='watch').slice(0,6);
+  return `<div class="hd"><div><h1>熱度儀表板</h1><p class="lead">追蹤哪些平台與爭議正在升溫，並提前掌握可能引發申訴的事件。</p></div><div class="seg" role="group" aria-label="觀察期間">${[30,90,180].map(n=>`<button data-win="${n}" aria-pressed="${S.win===n}">近${n}天</button>`).join('')}</div></div>
+  <section class="brief"><div><h2>目前情勢</h2><p>近${S.win}天收錄 <b>${T.now}</b> 件爭議，${T.now>=1.15*T.base?'高於':T.now<=.85*T.base?'低於':'接近'}常態值 ${T.base.toFixed(0)} 件。${up.length?`升溫平台為 <b>${up.map(x=>esc(x.k)).join('、')}</b>。`:'目前沒有平台達到升溫標準。'}${upc.length?`升溫議題為 <b>${upc.map(x=>esc(x.k)).join('、')}</b>。`:''}</p></div>
+  <div><h2>近期事件</h2><dl>${ev.filter(x=>x.d>=0).slice(0,3).map(x=>`<dt>${esc(x.title)}</dt><dd>${x.d===0?'今天':x.d+' 天後'}</dd>`).join('')||'<dt>未來沒有已登錄事件</dt>'}</dl></div></section>
+  <section class="panel"><div class="hd"><div><h2>平台熱度帶</h2><p class="sub">每格為一個月的爭議件數，點選可查看當月事件</p></div><div class="key">少 <i></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><i class="l5"></i> 多（16件以上）</div></div>
+  <div class="scroll"><table class="strip"><thead><tr><th></th>${[...new Set(ms.map(m=>m.slice(0,4)))].map(y=>`<th colspan="${ms.filter(m=>m.startsWith(y)).length}" style="padding-left:7px">${roc(y)}</th>`).join('')}</tr></thead><tbody>${plats.slice(0,18).map(p=>`<tr><th><a href="${platUrl(p)}">${esc(p)}</a></th>${ms.map((m,i)=>{const v=cell[p+m]||0;return `<td class="${i&&m.endsWith('-01')?'y':''}"><button class="l${lv(v)}" ${v?`data-go="${esc(link({plat:p,ym:m}))}"`:'tabindex="-1"'} data-tip="${esc(p)} ${roc(m.slice(0,4))}${+m.slice(5)}月：${v} 件" aria-label="${esc(p)} ${m} ${v}件"></button></td>`}).join('')}</tr>`).join('')}</tbody></table></div></section>
+  <div class="two"><section class="panel"><h2>平台熱度</h2><p class="sub">常態值為前12個月換算成${S.win}天的平均件數</p><div class="scroll"><table>${thead('平台')}<tbody>${P.slice(0,12).map(x=>row(x,{plat:x.k}).replace(/href="[^"]*"/,`href="${platUrl(x.k)}"`)).join('')}</tbody></table></div></section>
+  <section class="panel"><h2>議題熱度</h2><p class="sub">含五大類型與<a href="#cats">自訂類別</a></p><div class="scroll"><table>${thead('議題')}<tbody>${C.map(x=>row(x,x.cust?{cust:x.k}:{type:x.k})).join('')}</tbody></table></div></section></div>
+  <div class="two"><section class="panel"><h2>事件預防行事曆</h2><p class="sub">已知的調價、移轉、下架與續扣時點</p><ol class="evs">${ev.map(x=>`<li><div><time datetime="${x.date}">${rocDate(x.date)}</time><small class="${x.d>=0&&x.d<=30?'soon':''}">${x.d===0?'今天':x.d>0?`${x.d} 天後`:`${-x.d} 天前`}</small></div><div><strong>${ext(x.u,x.title)}</strong><small>${esc(x.platform)}　${esc(x.category)}</small><p>${esc(x.action)}</p></div></li>`).join('')}</ol></section>
+  <section class="panel"><h2>預防檢核</h2><p class="sub">針對升溫與留意中的議題，優先採行的作法</p>${lead.length?`<div class="scroll"><table><thead><tr><th>議題</th><th>狀態</th><th>優先作法</th></tr></thead><tbody>${lead.map(c=>`<tr><th>${esc(c.k)}</th><td>${badge(c.st)}</td><td>${c.recs.map(i=>D.recs.find(r=>r.id===i)).filter(Boolean).map(r=>`<a href="#process/${r.id}">${esc(r.title)}</a>`).join('<br>')||'尚未指定對應建議'}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">目前沒有升溫或需留意的議題。</p>'}
+  <h2 style="margin-top:26px">最新收錄</h2><ol class="evs">${D.all.slice(0,5).map(r=>`<li><div><time datetime="${r.date}">${rocDate(r.date)}</time><small>${esc(r.src)}</small></div><div><button class="lk" style="text-align:left;white-space:normal" data-open="${esc(r.id)}">${esc(r.title||r.text.slice(0,46)+(r.text.length>46?'…':''))}</button><small>${known(r.platform)?esc(r.platform)+'　':''}${esc(r.category)}</small></div></li>`).join('')}</ol></section></div>
+  <p class="sub">升溫：近${S.win}天達4件以上，且為常態值1.5倍以上。留意：3件以上，且為1.15倍以上。件數少時容易波動，請搭配事件內容判讀。熱度計算不含 App Store，因其僅提供近期評論。</p>`};
 
-V.stats=()=>{
-  const all=source(),rows=all.filter(r=>pass(r)),ys=[...new Set([...(S.src==='upload'?[]:YEARS()),...all.map(r=>r.date.slice(0,4))])].sort(),isR=S.src==='reviews';
-  const opt=k=>ranked(count(all,r=>r[k])).map(x=>x[0]);
-  const known=k=>all.filter(r=>r[k]&&r[k]!==ND).length;
-  const srcNote={reviews:'應用程式商店繁體中文評論，每日自動更新；以規則或 AI 判別，評論者多為不滿意者，不能推論全體用戶。',cases:'人工蒐集整理之案例，屬立意取樣，占比不代表母體分布。',upload:'您匯入的機關資料，僅在這台裝置的瀏覽器處理，不會上傳。'}[S.src];
-  const cut=lastMonth(),A=rows;
-  const demo=(k,name)=>{const n=known(k);return `<section><h2>${name}</h2>${n?`<p class="sub">揭露率 ${pct(n,all.length)}</p>${bars(ranked(count(A,r=>r[k])),A.length)}`:`<p class="sub">揭露率 0%</p><p class="note">${isR?'應用程式商店不提供評論者的'+name.slice(0,2)+'資訊，':'本資料未含此欄位，'}因此無法統計。可匯入消保單位案件資料取得，或參考<a href="#official">官方統計</a>。</p>`}</section>`};
-  return `<h1>統計分析</h1>
-  <div class="seg" role="group" aria-label="資料來源">${[['reviews',`商店評論 ${num(D.reviews.length)}`],['cases',`案例庫 ${D.cases.length}`],['upload',D.upload.length?`機關資料 ${num(D.upload.length)}`:'匯入機關資料']].map(([k,t])=>`<button data-src="${k}" aria-pressed="${S.src===k}">${t}</button>`).join('')}</div>
-  <p class="result">${srcNote}</p>
-  ${S.src==='upload'?`<div class="note"><b>匯入去識別化案件資料，即可產生分年齡、分區統計</b><br>請依範本欄位整理為 CSV（UTF-8）。勿含姓名、電話、證號等個人資料。<div style="margin-top:10px;display:flex;gap:10px;flex-wrap:wrap;align-items:center"><a class="btn" href="data/cases_template.csv" download>下載範本</a><input type="file" id="up" accept=".csv,text/csv" aria-label="選擇 CSV 檔案"></div><div id="upmsg" role="alert"></div></div>`:''}
-  ${!all.length?(isR?'<p class="empty">評論資料尚未產生。首次自動更新完成後即會顯示。</p>':''):`
-  <div class="split"><aside class="filters" aria-label="篩選條件"><h3>篩選條件</h3>${sel('y','年度',ys.map(y=>[y,roc(y)]),S.y)}${sel('m','月份',MONTHS.map(m=>[m,+m+'月']),S.m)}${sel('cat','爭議類型',TYPES,S.cat)}${sel('plat','平台',opt('platform'),S.plat)}${known('region')?sel('region','縣市',opt('region'),S.region):''}${known('age')?sel('age','年齡',opt('age'),S.age):''}<button data-act="reset">清除條件</button><button class="pri" data-act="csv">匯出 CSV</button></aside><div>
-  <p class="result" role="status" style="margin-top:0">符合條件 <b>${num(A.length)}</b> 件，共 ${num(all.length)} 件</p>
-  <h2>分年分月</h2><p class="sub">列為年度、欄為月份</p>
-  ${matrix(ys,MONTHS,(y,m)=>isR&&y+'-'+m>cut?null:A.filter(r=>r.date.startsWith(y+'-'+m)).length,{corner:'年度',row:roc,col:m=>+m+'月'})}
-  ${isR?`<h2>每千則評論之爭議數</h2><p class="sub">以同期間掃描評論總數為分母，排除評論量增減的影響；含目前篩選之平台與類型</p>${rateTable(A,ys)}`:''}
-  <h2>爭議類型與年度</h2>${matrix(TYPES,ys,(t,y)=>A.filter(r=>r.category===t&&r.date.startsWith(y)).length,{corner:'類型',col:roc,share:true})}
-  <h2>平台與爭議類型</h2><p class="sub">${isR?'件數與各平台評論量有關，不宜直接視為服務優劣排名':'案例數為立意取樣，不宜視為平台優劣排名'}</p>${matrix(ranked(count(A,r=>r.platform)).slice(0,20).map(x=>x[0]),TYPES,(p,t)=>A.filter(r=>r.platform===p&&r.category===t).length,{corner:'平台'})}
-  <div class="cols"><section><h2>處理階段</h2>${bars(ranked(count(A,r=>r.stage_reached||r.stage)),A.length)}</section><section><h2>處理結果</h2>${bars(ranked(count(A,r=>r.outcome)),A.length)}</section>
-  ${demo('region','縣市分布')}${demo('age','年齡分布')}</div>
-  ${isR?reviewList(A):''}</div></div>`}`;
-};
-function rateTable(A,ys){
-  return `<div class="scroll"><table><thead><tr><th>年度</th><th class="n">掃描評論</th><th class="n">爭議評論</th><th class="n">每千則</th></tr></thead><tbody>${ys.map(y=>{const s=S.m?scanned(y+'-'+S.m,S.plat):scanned(y,S.plat),n=A.filter(r=>r.date.startsWith(y)).length;return `<tr><th>${roc(y)}</th><td class="n">${num(s)}</td><td class="n">${num(n)}</td><td class="n">${s?(n/s*1000).toFixed(1):'－'}</td></tr>`}).join('')}</tbody></table></div>`}
-function reviewList(A){
-  const q=S.q.trim().toLowerCase(),L=q?A.filter(r=>(r.content+r.reply+r.platform).toLowerCase().includes(q)):A,N=15,mx=Math.max(0,Math.ceil(L.length/N)-1);S.page=Math.min(S.page,mx);
-  return `<h2 id="list">評論內容</h2><div class="filters row"><label>關鍵字<input type="search" data-f="q" value="${esc(S.q)}" placeholder="例如：退費、客服"></label></div><p class="result">${num(L.length)} 則</p>
-  ${L.slice(S.page*N,S.page*N+N).map(r=>`<article class="rv"><div class="m">${rocDate(r.date)}　${esc(r.platform)}　${esc(r.source)}　${r.rating} 星　<span class="tag">${esc(r.category)}</span> <span class="tag c">${esc(r.stage_reached)}</span></div><p>${esc(r.content)}</p>${r.reply?`<blockquote><b>業者回覆</b> ${r.reply_date?rocDate(r.reply_date):''}<br>${esc(r.reply)}</blockquote>`:''}<a class="m" href="${safe(r.url)}" target="_blank" rel="noopener">來源頁面</a></article>`).join('')||'<p class="empty">沒有符合的評論。</p>'}
-  <div class="pager"><button data-pg="-1"${S.page?'':' disabled'}>上一頁</button><span>第 ${S.page+1} 頁，共 ${mx+1} 頁</span><button data-pg="1"${S.page<mx?'':' disabled'}>下一頁</button></div>`}
+/* ---------- 資料庫 ---------- */
+const FACETS=[['type','爭議類型',r=>r.category,1],['cust','自訂類別',r=>r.cust,1],['plat','平台',r=>r.platform,1],['src','來源',r=>r.src,0],['year','年度',r=>r.date.slice(0,4),0],['stage','處理進度',r=>r.stage,0]];
+const LIST=['type','cust','plat','src','year','stage'];
+function match(r,skip){const q=F.q.toLowerCase().split(/\s+/).filter(Boolean);if(q.length){const h=(r.title+' '+r.text+' '+r.reply+' '+r.platform+' '+r.category+' '+r.place+' '+r.cust.join(' ')).toLowerCase();if(!q.every(x=>h.includes(x)))return false}
+if(F.ym&&!r.date.startsWith(F.ym))return false;if(F.from&&r.date<F.from)return false;if(F.pick&&!picks.has(r.id))return false;
+for(const[k,,f]of FACETS)if(k!==skip&&F[k].length&&![f(r)].flat().some(v=>F[k].includes(v)))return false;return true}
+const COLS=[['date','日期'],['platform','平台'],['title','內容'],['category','類型']];
+function rows(){const k=S.sort,g=r=>k==='title'?r.title||r.text:k==='stage'?r.sr:r[k];return D.all.filter(r=>match(r)).sort((a,b)=>{const x=g(a),y=g(b);return S.dir*(typeof x==='number'?x-y:String(x).localeCompare(String(y),'zh-Hant'))||b.date.localeCompare(a.date)})}
+const hl=t=>{let s=esc(t);F.q.split(/\s+/).filter(Boolean).forEach(w=>{const x=esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&');s=s.replace(new RegExp(`(${x})(?![^<]*>)`,'gi'),'<mark>$1</mark>')});return s};
+V.db=()=>{
+  const L=rows(),mp=Math.max(0,Math.ceil(L.length/S.size)-1);S.page=Math.min(S.page,mp);
+  const chips=[...(F.q?[['q',F.q,`關鍵字：${F.q}`]]:[]),...(F.ym?[['ym',F.ym,`${roc(F.ym.slice(0,4))}${+F.ym.slice(5)}月`]]:[]),...(F.from?[['from',F.from,`${rocDate(F.from)} 起`]]:[]),...(F.pick?[['pick','1','我的挑選']]:[]),...LIST.flatMap(k=>F[k].map(v=>[k,v,k==='year'?roc(v):v]))];
+  const facet=([k,t,f,open])=>{const c=count(D.all.filter(r=>match(r,k)),f),all=k==='type'?TYPES:k==='cust'?D.cats.map(x=>x.name):k==='year'?YEARS().reverse():ranked(count(D.all,f)).map(x=>x[0]);if(!all.length)return'';return `<details ${(open&&innerWidth>1180)||F[k].length||facetOpen.has(k)?'open':''} data-fd="${k}"><summary>${t}</summary>${all.map(v=>`<label class="${c[v]?'':'z'}"><input type="checkbox" data-fk="${k}" value="${esc(v)}"${F[k].includes(v)?' checked':''}><span>${k==='year'?roc(v):esc(v)}</span><span>${c[v]||0}</span></label>`).join('')}</details>`};
+  const cs=F.q?D.cases.filter(c=>F.q.toLowerCase().split(/\s+/).every(w=>JSON.stringify(c).toLowerCase().includes(w))):[];
+  return `<div class="hd"><div><h1>爭議資料庫</h1><p class="lead">收錄 ${num(D.all.length)} 件來自商店評論、PTT 與新聞的爭議事件，每日自動更新。</p></div><div class="acts"><button data-act="addrec">登錄事件</button><button data-act="mine" aria-pressed="${!!F.pick}">我的挑選（${picks.size}）</button><button class="pri" data-act="dbcsv"${L.length?'':' disabled'}>匯出 ${num(L.length)} 件</button></div></div>
+  <div class="db"><aside class="facets" aria-label="篩選">${FACETS.map(facet).join('')}</aside>
+  <section class="panel"><div class="hd" style="align-items:center;margin-bottom:12px"><h2 role="status">${chips.length?`符合 ${num(L.length)} 件`:`全部 ${num(L.length)} 件`}</h2><div class="acts"><button class="lk" data-act="share">複製查詢連結</button><label class="acts fld">排序<select id="srt">${COLS.flatMap(([k,t])=>k==='title'?[]:[[k+',-1',t+(k==='date'?'新到舊':'倒序')],[k+',1',t+(k==='date'?'舊到新':'順序')]]).concat([['stage,-1','處理進度高到低']]).map(([v,t])=>`<option value="${v}"${v===S.sort+','+S.dir?' selected':''}>${t}</option>`).join('')}</select></label>${sel('size','每頁',[25,50,100].map(n=>[n,n+' 件']),S.size,null).replace('class="fld"','class="acts"')}</div></div>
+  ${chips.length?`<div class="chips">${chips.map(([k,v,t])=>`<button data-rm="${k}" data-v="${esc(v)}" aria-label="移除條件 ${esc(t)}">${esc(t)}</button>`).join('')}<button class="lk" style="background:none" data-act="clear">全部清除</button></div>`:''}
+  ${cs.length?`<p class="note">另有 ${cs.length} 件已整理案例符合關鍵字：${cs.slice(0,6).map(c=>`<a href="#cases/${c.id}">${esc(c.title)}</a>`).join('、')}${cs.length>6?'等':''}</p>`:''}
+  ${L.length?`<div class="scroll"><table class="grid"><thead><tr><th><span class="vh">挑選</span></th>${COLS.map(([k,t])=>`<th aria-sort="${S.sort===k?(S.dir>0?'ascending':'descending'):'none'}"><button data-sort="${k}">${t}${S.sort===k?(S.dir>0?' ▲':' ▼'):''}</button></th>`).join('')}</tr></thead><tbody>${L.slice(S.page*S.size,(S.page+1)*S.size).map(r=>`<tr data-row="${esc(r.id)}"><td><input type="checkbox" data-pick="${esc(r.id)}" aria-label="挑選"${picks.has(r.id)?' checked':''}></td><td class="nw">${rocDate(r.date)}</td><td class="nw">${known(r.platform)?esc(r.platform):''}<small>${esc(r.src)}</small></td><td class="sum"><button class="tt" data-open="${esc(r.id)}">${hl(r.title||r.text.slice(0,110)+(r.text.length>110?'…':''))}</button>${r.title&&r.text?`<small>${hl(r.text.slice(0,70))}…</small>`:''}${r.sr||r.caseId||r.reply?`<span>${r.sr?`<span class="tag k">${esc(r.stage)}</span>`:''}${r.reply?'<span class="tag k">業者已回覆</span>':''}${r.caseId?`<span class="tag k">已整理 ${r.caseId}</span>`:''}</span>`:''}</td><td class="cl"><span class="tag">${esc(r.category)}</span>${r.cust.map(c=>`<span class="tag u">${esc(c)}</span>`).join('')}</td></tr>`).join('')}</tbody></table></div>
+  <div class="pager"><span>第 ${num(S.page*S.size+1)} 至 ${num(Math.min(L.length,(S.page+1)*S.size))} 件</span><div class="acts"><button data-pg="-1"${S.page?'':' disabled'}>上一頁</button><span>${S.page+1} / ${mp+1}</span><button data-pg="1"${S.page<mp?'':' disabled'}>下一頁</button></div></div>`:`<p class="empty">${F.pick&&!picks.size?'尚未挑選事件。勾選列表最左側的方框即可加入。':'沒有符合條件的事件。請減少條件或改用較短的關鍵字。'}</p>`}</section></div>`};
+const facetOpen=new Set();
+function openRec(id){const r=D.all.find(x=>x.id===id);if(!r)return;const d=$('#dlg'),gm=t=>{const o=new Set();t=t.replace(/\s/g,'');for(let i=0;i<t.length-1;i++)o.add(t.slice(i,i+2));return o},g0=gm(r.title+r.text),sim=D.all.filter(x=>x!==r&&x.platform===r.platform&&(x.category===r.category||x.cust.some(c=>r.cust.includes(c)))).map(x=>{const g=gm(x.title+x.text);let n=0;g.forEach(z=>g0.has(z)&&n++);return[x,n/Math.sqrt(g.size*g0.size||1)]}).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]);
+d.innerHTML=`<div class="dw"><div class="hd"><h2>${esc(r.title||`${r.platform} ${r.src}`)}</h2><button data-act="close">關閉</button></div>
+<p class="txt">${hl(r.text||r.title)}</p>${r.reply?`<h3>業者回覆${r.reply_date?`（${rocDate(r.reply_date)}）`:''}</h3><blockquote class="txt">${esc(r.reply)}</blockquote>`:''}
+<dl class="kv">${[['日期',rocDate(r.date)],['平台',r.platform],['爭議類型',r.category],['處理進度',r.sr?r.stage:''],['自述結果',r.outcome],['來源',r.src+(r.place?`（${r.place}）`:'')],['評分',r.rating?r.rating+' 星':'']].filter(x=>known(x[1])).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}${r.caseId?`<dt>已整理案例</dt><dd><a href="#cases/${r.caseId}">${r.caseId}</a></dd>`:''}</dl>
+<h3>自訂類別</h3><p class="sub">自動判別不正確時，可在此調整；只影響這台裝置</p><div>${D.cats.map(c=>`<label class="ck"><input type="checkbox" data-man="${esc(c.id)}" data-id="${esc(r.id)}"${r.cust.includes(c.name)?' checked':''}>${esc(c.name)}</label>`).join('')||'<p>尚未建立類別。</p>'}</div>
+${sim.length?`<h3 style="margin-top:20px">相似事件</h3><p class="sub">同平台、同類型，依內容相近程度排列</p><ul>${sim.map(x=>`<li><button class="lk" style="text-align:left;white-space:normal" data-open="${esc(x.id)}">${esc((x.title||x.text).slice(0,44))}</button> <small>${rocDate(x.date)}</small></li>`).join('')}</ul>`:''}<div class="acts" style="margin-top:22px"><button class="pri" data-act="pick1" data-id="${esc(r.id)}">${picks.has(r.id)?'移出我的挑選':'加入我的挑選'}</button>${r.url?`<a class="btn" href="${safe(r.url)}" target="_blank" rel="noopener">查看原始來源</a>`:''}${known(r.platform)?`<a class="btn" href="${platUrl(r.platform)}">平台檔案</a>`:''}${r.own?`<button data-act="delrec" data-id="${esc(r.id)}">刪除登錄</button>`:''}</div></div>`;if(!d.open)d.showModal();d.scrollTop=0}
 
-const SIG=['接洽','業者回應','結果','金額','時序','公部門'];
-function poolRows(){const q=S.pq.trim().toLowerCase();return D.pool.filter(r=>(S.tab!=='mine'||picks.has(r.id))&&(!S.ps||r.source===S.ps)&&(!S.pc||r.category===S.pc)&&(!S.pp||r.platform===S.pp)&&(!S.py||r.date.startsWith(S.py))&&(!S.pg||(S.pg==='full'?['接洽','結果'].every(x=>r.signals.includes(x)):r.signals.includes(S.pg)))&&(!q||(r.title+r.excerpt+r.platform+r.place).toLowerCase().includes(q)))}
-function poolView(){
-  const L=poolRows(),N=20,mx=Math.max(0,Math.ceil(L.length/N)-1);S.pn=Math.min(S.pn,mx);
-  const full=D.pool.filter(r=>['接洽','結果'].every(x=>r.signals.includes(x))).length;
-  const o=k=>ranked(count(D.pool,r=>r[k])).map(x=>x[0]);
-  return `<p class="lead" style="margin:16px 0 0">${S.tab==='mine'?`已挑選 ${picks.size} 件。挑選紀錄存在這台裝置的瀏覽器，請匯出保存。`:`系統每日自動爬取 PTT、新聞與商店評論，目前 ${num(D.pool.length)} 件，其中 ${num(full)} 件看得到接洽與結果。依流程完整度排序，勾選後可匯出調查表。`}</p>
-  <div class="split"><aside class="filters" aria-label="篩選條件"><h3>篩選條件</h3>${sel('pg','流程線索',[['full','接洽與結果俱全'],...SIG.map(x=>[x,'有'+x])],S.pg)}${sel('ps','來源',o('source'),S.ps)}${sel('py','年度',YEARS().map(y=>[y,roc(y)]),S.py)}${sel('pc','爭議類型',TYPES,S.pc)}${sel('pp','平台',o('platform'),S.pp)}<label>關鍵字<input type="search" data-f="pq" value="${esc(S.pq)}" placeholder="例如：退費成功"></label><button class="pri" data-act="pickcsv"${picks.size?'':' disabled'}>匯出已挑選（${picks.size}）</button>${S.tab==='mine'?`<button data-act="pickclear"${picks.size?'':' disabled'}>清空挑選</button>`:''}</aside><div>
-  <p class="result" role="status" style="margin-top:0">${num(L.length)} 件</p>
-  ${L.slice(S.pn*N,S.pn*N+N).map(r=>`<article class="rv pick"><label class="ck"><input type="checkbox" data-pick="${esc(r.id)}"${picks.has(r.id)?' checked':''}><span>挑選</span></label><div><div class="m">${rocDate(r.date)}　${esc(r.source)} ${esc(r.place)}　${esc(r.platform)}　<span class="tag">${esc(r.category)}</span></div>${r.source==='商店評論'?`<p>${esc(r.excerpt||r.title)}</p>`:`<p><strong>${esc(r.title)}</strong></p>${r.excerpt?`<p>${esc(r.excerpt)}</p>`:''}`}<div class="m">看得到：<span class="on">${SIG.filter(x=>r.signals.includes(x)).join('、')||'僅反映問題'}</span>${SIG.some(x=>!r.signals.includes(x))?`　尚缺：${SIG.filter(x=>!r.signals.includes(x)).join('、')}`:''}　<a href="${safe(r.url)}" target="_blank" rel="noopener">查看原始來源</a></div></div></article>`).join('')||`<p class="empty">${S.tab==='mine'?'尚未挑選案件。請到「候選池」勾選。':'沒有符合條件的案件。'}</p>`}
-  <div class="pager"><button data-pn="-1"${S.pn?'':' disabled'}>上一頁</button><span>第 ${S.pn+1} 頁，共 ${mx+1} 頁</span><button data-pn="1"${S.pn<mx?'':' disabled'}>下一頁</button></div>
-  <p class="note">流程線索由關鍵字自動判別，用於縮小人工查閱範圍，可能誤判。正式採用前請開啟原始來源確認。</p></div></div>`}
+/* ---------- 交叉分析 ---------- */
+const DIM={year:['年度',r=>r.date.slice(0,4),roc],month:['月份',r=>r.date.slice(5,7),m=>+m+'月'],quarter:['季別',r=>r.date.slice(0,4)+'Q'+Math.ceil(+r.date.slice(5,7)/3),q=>`${+q.slice(0,4)-1911}年第${q[5]}季`],type:['爭議類型',r=>r.category],cust:['自訂類別',r=>r.cust],plat:['平台',r=>r.platform],src:['來源',r=>r.src],stage:['處理進度',r=>r.stage],outcome:['處理結果',r=>r.outcome,shown],region:['縣市',r=>r.region],age:['年齡',r=>r.age]};
+function xset(){return S.xsrc==='cases'?D.cases.map(c=>({...c,cust:D.cats.filter(k=>hit(k,c.title+c.steps.map(s=>s.text).join(''))).map(k=>k.name),src:'已整理案例',region:'',age:''})):S.xsrc==='upload'?D.upload:D.all.filter(r=>S.xsrc==='all'||r.src===S.xsrc)}
+function dims(A){return Object.keys(DIM).filter(k=>Object.keys(count(A,DIM[k][1])).length>1)}
+function keys(A,k){const c=count(A,DIM[k][1]);if(k==='type')return TYPES.filter(t=>c[t]);if(k==='cust')return D.cats.map(x=>x.name).filter(t=>c[t]);if(['year','month','quarter'].includes(k))return Object.keys(c).sort();return ranked(c).map(x=>x[0])}
+V.cross=()=>{
+  const A0=xset(),ds=dims(A0);if(!ds.includes(S.xr))S.xr=ds.includes('plat')?'plat':ds[0];if(!ds.includes(S.xc)||S.xc===S.xr)S.xc=['type','year','month'].find(k=>k!==S.xr&&ds.includes(k));
+  const A=A0.filter(r=>!S.xy||r.date.startsWith(S.xy)),R=keys(A,S.xr).slice(0,25),C=keys(A,S.xc),fr=DIM[S.xr][1],fc=DIM[S.xc][1],lab=(k,v)=>(DIM[k][2]||(x=>x))(v);
+  const M=R.map(r=>{const s=A.filter(x=>[fr(x)].flat().includes(r));return{r,t:s.length,v:C.map(c=>s.filter(x=>[fc(x)].flat().includes(c)).length)}}),mx=Math.max(1,...M.flatMap(m=>m.v)),dbk={year:'year',type:'type',cust:'cust',plat:'plat',src:'src',stage:'stage'},multi=S.xr==='cust'||S.xc==='cust';
+  const go=(r,c)=>['cases','upload'].includes(S.xsrc)||!dbk[S.xr]||!dbk[S.xc]?null:link({[dbk[S.xr]]:r,[dbk[S.xc]]:c,...(S.xsrc!=='all'?{src:S.xsrc}:{}),...(S.xy&&S.xr!=='year'&&S.xc!=='year'?{year:S.xy}:{})});
+  const pre=[['type','year','類型與年度'],['year','month','分年分月'],['plat','type','平台與類型'],['cust','year','自訂類別與年度'],['plat','cust','平台與自訂類別']].filter(p=>ds.includes(p[0])&&ds.includes(p[1])),ys=[...new Set(A0.map(r=>r.date.slice(0,4)))].sort();
+  const srcs=[['all','全部收錄事件'],...ranked(count(D.all,r=>r.src)).map(x=>[x[0],x[0]]),['cases','已整理案例'],...(D.upload.length?[['upload','匯入的機關資料']]:[])];
+  const tr=ranked(count(A,DIM[S.xr][1])).slice(0,12);
+  return `<div class="hd"><div><h1>交叉分析</h1><p class="lead">任選兩個項目交叉統計。新增自訂類別後，會自動成為可分析的項目。</p></div><div class="acts"><a class="btn" href="#cats">管理類別</a><button class="pri" data-act="xcsv">匯出表格</button></div></div>
+  <section class="panel"><div class="acts" style="align-items:end;gap:16px">${sel('xsrc','資料範圍',srcs,S.xsrc,null)}${sel('xr','列',ds.map(k=>[k,DIM[k][0]]),S.xr,null)}${sel('xc','欄',ds.filter(k=>k!==S.xr).map(k=>[k,DIM[k][0]]),S.xc,null)}${sel('xy','年度',ys.map(y=>[y,roc(y)]),S.xy)}${sel('xm','顯示',[['n','件數'],['p','列百分比']],S.xm,null)}</div>
+  <div class="acts" style="margin-top:16px"><span class="sub" style="margin:0">常用組合</span>${pre.map(p=>`<button class="lk" data-pre="${p[0]},${p[1]}">${p[2]}</button>`).join('')}</div></section>
+  <section class="panel"><h2>${DIM[S.xr][0]}與${DIM[S.xc][0]}</h2><p class="sub">${num(A.length)} 件${S.xy?`，${roc(S.xy)}`:''}${multi?'。一件可屬於多個自訂類別，加總可能超過總件數':''}${S.xsrc==='cases'?'。案例為人工挑選，占比不代表整體':''}</p>
+  ${M.length&&C.length?`<div class="scroll"><table class="x"><thead><tr><th>${DIM[S.xr][0]}</th>${C.map(c=>`<th>${esc(lab(S.xc,c))}</th>`).join('')}<th>合計</th></tr></thead><tbody>${M.map(m=>`<tr><th>${esc(lab(S.xr,m.r))}</th>${m.v.map((v,i)=>{const t=S.xm==='p'?(m.t?(v/m.t*100).toFixed(0)+'%':''):num(v),u=v&&go(m.r,C[i]);return `<td class="c">${u?`<button style="${tone(v,mx)}" data-go="${esc(u)}" data-tip="查看這 ${v} 件">${t}</button>`:`<span style="${tone(v,mx)}">${t}</span>`}</td>`}).join('')}<td class="n"><b>${num(m.t)}</b></td></tr>`).join('')}</tbody>${multi?'':`<tfoot><tr><th>合計</th>${C.map((c,i)=>`<td style="text-align:center">${num(M.reduce((a,m)=>a+m.v[i],0))}</td>`).join('')}<td class="n">${num(M.reduce((a,m)=>a+m.t,0))}</td></tr></tfoot>`}</table></div>`:'<p class="empty">這個組合沒有資料。</p>'}</section>
+  <div class="two"><section class="panel"><h2>${DIM[S.xr][0]}排序</h2><p class="sub">件數由多至少</p>${bars(tr.map(([k,v])=>[lab(S.xr,k),v]),A.length)}</section>
+  <section class="panel"><h2>每千則評論的爭議數</h2><p class="sub">以掃描的商店評論總數為分母，可排除評論量增減的影響</p><div class="scroll"><table><thead><tr><th>年度</th><th class="n">掃描評論</th><th class="n">爭議評論</th><th class="n">每千則</th></tr></thead><tbody>${YEARS().map(y=>{const s=Object.values(D.meta?.scanned_by_month||{}).reduce((a,o)=>a+Object.entries(o).reduce((b,[m,v])=>b+(m.startsWith(y)?v:0),0),0),n=D.all.filter(r=>r.src==='商店評論'&&r.date.startsWith(y)).length;return `<tr><th>${roc(y)}</th><td class="n">${num(s)}</td><td class="n">${num(n)}</td><td class="n"><b>${s?(n/s*1000).toFixed(1):''}</b></td></tr>`}).join('')}</tbody></table></div>
+  <h2 style="margin-top:26px">匯入機關案件</h2><p class="sub">匯入去識別化 CSV 後即可用相同方式分析。資料只在這台裝置處理，不會上傳</p><div class="acts"><a class="btn" href="data/cases_template.csv" download>下載範本</a><input type="file" id="up" accept=".csv,text/csv" aria-label="選擇 CSV 檔案"></div><p id="upmsg" role="alert" style="margin-top:10px"></p></section></div>`};
+
+/* ---------- 類別管理 ---------- */
+V.cats=()=>{
+  const e=S.edit,n=c=>D.all.filter(r=>r.cust.includes(c.name)).length;
+  return `<div class="hd"><div><h1>類別管理</h1><p class="lead">建立新的爭議類別，系統會依關鍵字比對全部 ${num(D.all.length)} 件事件，並立即出現在儀表板、資料庫與交叉分析。</p></div>${e?'':'<button class="pri" data-act="newcat">新增類別</button>'}</div>
+  ${e?`<section class="panel" id="ed"><h2>${e.isNew?'新增類別':'編輯類別'}</h2><form class="form" id="cf" style="margin-top:14px"><label class="fld">類別名稱<input name="name" required maxlength="20" value="${esc(e.name)}" placeholder="例如：兒少誤觸扣款"></label><label class="fld">說明<input name="desc" maxlength="60" value="${esc(e.desc||'')}" placeholder="這個類別包含哪些情形"></label>
+  <label class="fld w">關鍵字（以逗號或換行分隔；用 + 連接表示須同時出現，例如：小孩+扣款）<textarea name="kw" rows="3" required>${esc(e.keywords.join('、'))}</textarea></label><label class="fld">排除字詞（選填）<input name="ex" value="${esc((e.exclude||[]).join('、'))}"></label><label class="fld">對應建議（選填，用於預防檢核）<select name="rec"><option value="">不指定</option>${D.recs.map(r=>`<option value="${r.id}"${(e.recs||[])[0]===r.id?' selected':''}>${r.id} ${esc(r.title)}</option>`).join('')}</select></label>
+  <div class="w prev" id="pv" aria-live="polite"></div><div class="w acts"><button class="pri">儲存類別</button><button type="button" data-act="cancelcat">取消</button></div></form></section>`:''}
+  ${catsChanged()?`<p class="note"><b>你有尚未發布的變更。</b>目前只有這台裝置看得到。要讓所有人看到，請按「複製並前往 GitHub」，在開啟的頁面全選、貼上，再按 Commit changes。<span class="acts" style="margin-top:12px"><button class="pri" data-act="pubcat">複製並前往 GitHub</button><button data-act="resetcat">還原為已發布版本</button></span></p>`:''}
+  <section class="panel"><h2>自訂類別</h2><p class="sub">一件事件可同時屬於多個自訂類別</p>${D.cats.map(c=>`<div class="cat"><div><h3>${esc(c.name)}</h3><p>${esc(c.desc||'')}</p><div style="margin-top:6px">${c.keywords.slice(0,9).map(k=>`<span class="tag u">${esc(k.replace(/[+＋]/g,' 且 '))}</span>`).join('')}${c.keywords.length>9?`<span class="tag u">另 ${c.keywords.length-9} 組</span>`:''}</div></div><div class="num">${num(n(c))}<small>件事件</small></div><div class="acts"><a class="btn" href="${link({cust:c.name})}">查看</a><button data-ec="${esc(c.id)}">編輯</button><button data-dc="${esc(c.id)}">刪除</button></div></div>`).join('')||'<p class="empty">尚未建立自訂類別。按「新增類別」開始。</p>'}</section>
+  <section class="panel"><h2>基本類型</h2><p class="sub">依工作項目設定，每件事件歸入一類，不可刪除</p><div class="scroll"><table><tbody>${DEFS.map(d=>`<tr><th class="nw">${d[0]}</th><td>${d[1]}</td><td class="n">${num(D.all.filter(r=>r.category===d[0]).length)} 件</td></tr>`).join('')}</tbody></table></div></section>`};
+const DEFS=[['自動續訂','試用、優惠或契約期滿後自動扣款，或未同意、重複扣款'],['退費機制不明確','退費條件、計算或申請方式不清，或遭拒絕'],['內容變更下架','影片、頻道或方案內容減少、終止、移轉，或付費後仍有廣告'],['取消訂閱障礙','找不到、無法完成取消，或取消後仍扣款'],['價格調整','調漲、額外付費、幣別或優惠規則不明'],['其他消費爭議','不屬於以上各類之消費爭議']];
+const split=s=>[...new Set(String(s).split(/[,，、\n;；]+/).map(x=>x.trim()).filter(Boolean))];
+function readForm(){const f=new FormData($('#cf'));return{...S.edit,name:f.get('name').trim(),desc:f.get('desc').trim(),keywords:split(f.get('kw')),exclude:split(f.get('ex')),recs:f.get('rec')?[f.get('rec'),...(S.edit.recs||[]).slice(1).filter(x=>x!==f.get('rec'))]:[]}}
+function preview(){const c=readForm(),m=c.keywords.length?D.all.filter(r=>hit(c,r.title+' '+r.text)):[];$('#pv').innerHTML=c.keywords.length?`<b>符合 ${num(m.length)} 件</b>${m.length?`，其中 ${m.filter(r=>r.category==='其他消費爭議').length} 件原屬「其他消費爭議」<ul>${m.slice(0,4).map(r=>`<li>${esc((r.title||r.text).slice(0,56))}</li>`).join('')}</ul>`:'。請換用較短或較口語的字詞。'}`:'輸入關鍵字後，這裡會顯示符合的事件。'}
+
+/* ---------- 案例 ---------- */
 V.cases=open=>{
-  if(open)S.tab='done';
-  const tabs=`<div class="seg" role="group" aria-label="案例檢視">${[['done',`已整理案例 ${D.cases.length}`],['pool',`候選池 ${num(D.pool.length)}`],['mine',`我的挑選 ${picks.size}`]].map(([k,t])=>`<button data-tab="${k}" aria-pressed="${S.tab===k}">${t}</button>`).join('')}</div>`;
-  if(S.tab!=='done')return `<h1>案例處理流程</h1>${tabs}${poolView()}`;
-  const q=S.cq.trim().toLowerCase(),L=D.cases.filter(c=>(!S.cg||(S.cg==='AB'?c.grade!=='C':c.grade===S.cg))&&(!S.cc||c.category===S.cc)&&(!S.co||c.outcome===S.co)&&(!q||JSON.stringify(c).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
-  const n=g=>D.cases.filter(c=>c.grade===g).length;
-  return `<h1>案例處理流程</h1>${tabs}<p class="lead" style="margin:16px 0">已人工整理 ${D.cases.length} 件，其中 ${n('A')+n('B')} 件具備起因、接洽與結果。點選案例可查看時間軸、待改進之處與原始來源。</p>
-  <div class="scroll"><table><thead><tr><th>完整度</th><th>認定標準</th><th class="n">件數</th></tr></thead><tbody><tr><th>A 級</th><td>有行政調查或調解程序，並有官方資料或新聞佐證</td><td class="n">${n('A')}</td></tr><tr><th>B 級</th><td>起因、接洽（或業者主動處理）與結果三段齊備，多為當事人公開陳述</td><td class="n">${n('B')}</td></tr><tr><th>C 級</th><td>尚缺接洽過程或結果，列為待追蹤</td><td class="n">${n('C')}</td></tr></tbody></table></div>
-  <div class="split"><aside class="filters" aria-label="篩選條件"><h3>篩選條件</h3>${sel('cg','完整度',[['AB','A 級與 B 級'],['A','A 級'],['B','B 級'],['C','C 級']],S.cg)}${sel('cc','爭議類型',TYPES,S.cc)}${sel('co','處理結果',ranked(count(D.cases,c=>c.outcome)).map(x=>x[0]),S.co)}<label>關鍵字<input type="search" data-f="cq" value="${esc(S.cq)}" placeholder="例如：電信、奧運"></label><button class="pri" data-act="ccsv">匯出 CSV</button><button data-act="print">展開並列印</button></aside><div>
-  <p class="result" role="status" style="margin:0 0 8px">${L.length} 件</p>
-  <div class="reg"><div class="rowh" aria-hidden="true"><span>編號</span><span>日期</span><span>案由</span><span>平台</span><span>結果</span><span>完整度</span></div>${L.map(c=>`<details class="case" id="case-${c.id}"${open===c.id?' open':''}><summary><span class="id">${c.id}</span><span class="dt">${rocDate(c.date)}</span><span class="t"><strong>${esc(c.title)}</strong><span class="m">${esc(c.category)}<span class="pm">　${esc(c.platform)}</span></span></span><span class="pl">${esc(c.platform)}</span><span class="oc">${esc(c.outcome)}</span><span class="g"><span class="tag ${c.grade==='C'?'c':''}">${c.grade} 級</span></span></summary>
-  <div class="body"><section><h3>處理經過</h3><ol class="tl">${c.steps.map((s,i)=>`<li class="${i===c.steps.length-1?'end':''}"><small>${esc(s.d)}　${esc(s.who)}</small>${esc(s.text)}</li>`).join('')}</ol></section>
-  <section><h3>研析</h3><dl class="kv"><dt>待改進之處</dt><dd>${esc(c.gap)}</dd><dt>對應建議</dt><dd>${c.recs.map(r=>`<a href="#process/${r}">${r} ${esc(D.recs.find(x=>x.id===r)?.title)}</a>`).join('<br>')}</dd><dt>最高處理層級</dt><dd>${esc(c.stage)}</dd><dt>爭議金額</dt><dd>${c.amount==null?ND:num(c.amount)+' 元'}</dd><dt>付費管道</dt><dd>${esc(c.payment)}</dd><dt>歷時</dt><dd>${c.days==null?ND:c.days===0?'當日':c.days+' 日'}</dd><dt>縣市／年齡</dt><dd>${esc(c.region)}／${esc(c.age)}</dd><dt>來源（${esc(c.evidence)}）</dt><dd>${c.sources.map(s=>`<a href="${safe(s.u)}" target="_blank" rel="noopener">${esc(s.t)}</a>`).join('<br>')}</dd>${c.note?`<dt>註記</dt><dd>${esc(c.note)}</dd>`:''}</dl></section></div></details>`).join('')||'<p class="empty">沒有符合條件的案例，請放寬篩選。</p>'}</div></div></div>`;
-};
+  const q=S.cq.trim().toLowerCase(),L=D.cases.filter(c=>(!S.cg||(S.cg==='AB'?c.grade!=='C':c.grade===S.cg))&&(!S.cc||c.category===S.cc)&&(!S.co||c.outcome===S.co)&&(!q||JSON.stringify(c).toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date)),n=g=>D.cases.filter(c=>c.grade===g).length;
+  const kv=c=>[['待改進之處',esc(c.gap)],['對應建議',c.recs.map(r=>`<a href="#process/${r}">${esc(D.recs.find(x=>x.id===r)?.title)}</a>`).join('<br>')],['處理層級',esc(c.stage)],['爭議金額',c.amount?num(c.amount)+' 元':''],['付費管道',known(c.payment)&&c.payment!=='未付款'?esc(c.payment):''],['歷時',c.days==null?'':c.days===0?'當日':c.days+' 日'],['縣市',known(c.region)?esc(c.region):''],['來源',c.sources.map(s=>ext(s.u,s.t)).join('<br>')],['註記',esc(c.note)]].filter(x=>x[1]).map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('');
+  return `<div class="hd"><div><h1>案例流程</h1><p class="lead">已整理 ${D.cases.length} 件案例的處理經過，其中 ${n('A')+n('B')} 件具備起因、接洽與結果。更多事件可到<a href="#db">爭議資料庫</a>挑選。</p></div><div class="acts"><button data-act="print">展開並列印</button><button class="pri" data-act="ccsv">匯出案例</button></div></div>
+  <section class="panel"><div class="acts" style="align-items:end;gap:16px"><label class="fld">關鍵字<input type="search" data-s="cq" value="${esc(S.cq)}" placeholder="例如：電信、奧運"></label>${sel('cc','爭議類型',TYPES,S.cc)}${sel('co','處理結果',ranked(count(D.cases,c=>c.outcome)).map(x=>[x[0],shown(x[0])]),S.co)}${sel('cg','完整度',[['AB','流程完整'],['A','有官方程序'],['C','待追蹤']],S.cg)}</div></section>
+  <section class="panel"><h2 role="status">${L.length} 件</h2><p class="sub">A 級有行政調查或調解程序；B 級具備起因、接洽與結果；C 級尚待追蹤</p>
+  ${L.map(c=>`<details class="case" id="case-${c.id}"${open===c.id?' open':''}><summary><span class="id">${c.id}</span><span class="id">${rocDate(c.date)}</span><span class="t"><strong>${esc(c.title)}</strong><span class="m">${esc(c.platform)}　${esc(c.category)}</span></span><span class="g"><span class="tag">${c.grade} 級</span><br><span class="m">${esc(shown(c.outcome))}</span></span></summary><div class="body"><section><h3>處理經過</h3><ol class="tl">${c.steps.map((s,i)=>`<li class="${i===c.steps.length-1?'end':''}"><small>${esc(s.d)}　${esc(s.who)}</small>${esc(s.text)}</li>`).join('')}</ol></section><section><h3>研析</h3><dl class="kv">${kv(c)}</dl></section></div></details>`).join('')||'<p class="empty">沒有符合條件的案例，請放寬條件。</p>'}</section>`};
 
+/* ---------- 平台檔案 ---------- */
+const evFor=p=>D.events.filter(e=>e.platform===p);
+const caseFor=p=>{const k=p.split(/[ ／+]/)[0].toLowerCase();return D.cases.filter(c=>c.platform.toLowerCase().includes(k))};
+const scanOf=p=>Object.entries(D.meta?.scanned_by_month||{}).reduce((a,[k,o])=>a+(k.split('|')[0]===p?Object.values(o).reduce((x,y)=>x+y,0):0),0);
+V.plat=a=>{
+  const names=ranked(count(D.all,r=>r.platform)).map(x=>x[0]);
+  if(!a||!names.includes(a)){const H=heatRows();return `<h1>平台檔案</h1><p class="lead">彙整單一平台的爭議趨勢、類型、案例與待注意事件，可作為業者訪談或行政指導前的準備資料。</p><section class="panel"><div class="scroll"><table><thead><tr><th>平台</th><th>熱度</th><th class="n">收錄事件</th><th class="n">每千則評論</th><th>最多的類型</th><th class="n">已整理案例</th></tr></thead><tbody>${names.map(p=>{const A=D.all.filter(r=>r.platform===p),sc=scanOf(p),n=A.filter(r=>r.src==='商店評論').length,t=ranked(count(A.filter(r=>r.category!=='其他消費爭議'),r=>r.category))[0],k=caseFor(p).length;return `<tr><th><a href="${platUrl(p)}">${esc(p)}</a></th><td>${badge(heat(H.filter(r=>r.platform===p)).st)}</td><td class="n"><b>${num(A.length)}</b></td><td class="n">${sc>=100?(n/sc*1000).toFixed(1):''}</td><td>${t?`${t[0]}（${t[1]}）`:''}</td><td class="n">${k||''}</td></tr>`}).join('')}</tbody></table></div><p class="sub" style="margin-top:14px">每千則評論僅列出掃描達 100 則的平台。評論者多為不滿意者，不宜作為服務優劣排名。</p></section>`}
+  const A=D.all.filter(r=>r.platform===a),h=heat(A.filter(r=>r.place!=='App Store')),ms=lastMonths(36),cs=caseFor(a),ev=evFor(a),sc=scanOf(a),n=A.filter(r=>r.src==='商店評論').length,rep=A.filter(r=>r.src==='商店評論'&&r.reply).length,ty=ranked(count(A,r=>r.category)),cu=ranked(count(A,r=>r.cust)),top=ty.find(x=>x[0]!=='其他消費爭議');
+  return `<div class="hd"><div><p class="sub" style="margin:0"><a href="#plat">平台檔案</a></p><h1>${esc(a)}</h1></div><div class="acts"><a class="btn" href="${link({plat:a})}">查看全部事件</a><button class="pri" data-act="repplat" data-p="${esc(a)}">產出平台報告</button></div></div>
+  <section class="brief" style="margin-top:14px"><div><h2>概況</h2><p>三年收錄 <b>${num(A.length)}</b> 件爭議${top?`，以 <b>${top[0]}</b>（${top[1]} 件）最多`:''}。近${S.win}天 ${h.now} 件，常態值 ${h.base.toFixed(1)} 件，熱度${ST[h.st]}。</p></div><div><h2>指標</h2><dl>${[sc>=100?['每千則評論爭議數',(n/sc*1000).toFixed(1)]:0,n?['商店評論業者回覆率',pct(rep,n)]:0,cs.length?['已整理案例',cs.length+' 件']:0].filter(Boolean).map(x=>`<dt>${x[0]}</dt><dd>${x[1]}</dd>`).join('')}</dl></div></section>
+  <section class="panel"><h2>每月事件</h2><p class="sub">淺色為未完整月份</p>${columns(ms.map(m=>m.endsWith('-01')?`${+m.slice(0,4)-1911}年1月`:+m.slice(5)+'月'),ms.map(m=>A.filter(r=>r.date.startsWith(m)).length),{tips:ms.map(m=>roc(m.slice(0,4))+(+m.slice(5))+'月'),part:35,label:a+'每月事件'})}</section>
+  <div class="two"><section class="panel"><h2>爭議類型</h2><p class="sub">每件歸入一類</p>${bars(ty,A.length)}</section>${cu.length?`<section class="panel"><h2>自訂類別</h2><p class="sub">可重複歸類</p>${bars(cu)}</section>`:''}</div>
+  ${ev.length?`<section class="panel"><h2>待注意事件</h2><ol class="evs">${ev.map(x=>`<li><div><time>${rocDate(x.date)}</time></div><div><strong>${ext(x.u,x.title)}</strong><p>${esc(x.action)}</p></div></li>`).join('')}</ol></section>`:''}
+  ${cs.length?`<section class="panel"><h2>已整理案例</h2><div class="scroll"><table><tbody>${cs.map(c=>`<tr><th class="nw">${rocDate(c.date)}</th><td><a href="#cases/${c.id}">${esc(c.title)}</a></td><td class="nw">${esc(shown(c.outcome))}</td></tr>`).join('')}</tbody></table></div></section>`:''}
+  <section class="panel"><h2>最新事件</h2><ol class="evs">${A.slice(0,8).map(r=>`<li><div><time>${rocDate(r.date)}</time><small>${esc(r.src)}</small></div><div><button class="lk" style="text-align:left;white-space:normal" data-open="${esc(r.id)}">${esc((r.title||r.text).slice(0,90))}</button><small>${esc(r.category)}</small></div></li>`).join('')}</ol></section>`};
+
+/* ---------- 報告產出 ---------- */
+const SECS=[['type','爭議類型統計'],['plat','平台分布'],['heat','近期熱度與預警'],['case','案例處理流程'],['rec','待改進與強化建議']];
+function reportHTML(){
+  const ok=r=>(!S.ry||r.date.startsWith(S.ry))&&(!S.rp||r.platform===S.rp),A=D.all.filter(ok),ys=[...new Set(A.map(r=>r.date.slice(0,4)))].sort(),per=S.ry?roc(S.ry):`${roc(YEARS()[0])}至${roc(YEARS().at(-1))}`,cs=(S.rp?caseFor(S.rp):D.cases).filter(c=>c.grade!=='C'&&(!S.ry||c.date.startsWith(S.ry)));
+  const T=(h,b)=>`<table border="1" cellspacing="0" cellpadding="6" style="border-collapse:collapse;width:100%;font-size:11pt"><thead><tr>${h.map(x=>`<th style="background:#e9eef9">${esc(x)}</th>`).join('')}</tr></thead><tbody>${b.map(r=>`<tr>${r.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+  const N=['一','二','三','四','五','六','七'];let i=0,h=`<h1>${S.rp?esc(S.rp)+' ':''}網際網路視聽服務消費爭議分析</h1><p>資料期間：${per}　製表日期：${rocDate(new Date(Date.now()+288e5).toISOString().slice(0,10))}</p>`;const H=t=>h+=`<h2>${N[i++]}、${t}</h2>`;
+  if(!A.length)return h+'<p>此範圍沒有資料，請調整條件。</p>';
+  const src=ranked(count(A,r=>r.src)),ty=TYPES.map(t=>[t,...ys.map(y=>A.filter(r=>r.category===t&&r.date.startsWith(y)).length)]).map(r=>[...r,r.slice(1).reduce((a,b)=>a+b,0)]),tt=[...ty].filter(x=>x[0]!=='其他消費爭議').sort((a,b)=>b.at(-1)-a.at(-1));
+  H('資料範圍');h+=`<p>本次分析共收錄 ${num(A.length)} 件爭議事件，來源為${src.map(x=>`${x[0]} ${num(x[1])} 件`).join('、')}。</p>`;
+  if(S.rs.includes('type')){H('爭議類型統計');h+=`<p>可歸類之爭議以「${tt[0][0]}」${tt[0].at(-1)} 件（${pct(tt[0].at(-1),A.length)}）最多，其次為「${tt[1][0]}」${tt[1].at(-1)} 件（${pct(tt[1].at(-1),A.length)}）及「${tt[2][0]}」${tt[2].at(-1)} 件（${pct(tt[2].at(-1),A.length)}）。</p>`+T(['爭議類型',...ys.map(roc),'合計','占比'],ty.map(r=>[...r,pct(r.at(-1),A.length)]));const c=D.cats.map(k=>[k.name,A.filter(r=>r.cust.includes(k.name)).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);if(c.length)h+=`<p>另依自訂類別比對，一件可歸入多類：</p>`+T(['自訂類別','件數','占比'],c.map(x=>[...x,pct(x[1],A.length)]))}
+  if(S.rs.includes('plat')&&!S.rp){H('平台分布');const p=ranked(count(A,r=>r.platform)).slice(0,12);h+=`<p>事件數較多之平台為${p.slice(0,3).map(x=>`${x[0]}（${x[1]} 件）`).join('、')}。件數受各平台用戶規模與評論量影響，不宜作為服務優劣之比較。</p>`+T(['平台','件數','主要類型'],p.map(([k,n])=>[k,n,(ranked(count(A.filter(r=>r.platform===k&&r.category!=='其他消費爭議'),r=>r.category))[0]||[''])[0]]))}
+  if(S.rs.includes('heat')){H('近期熱度與預警');const R=heatRows().filter(r=>!S.rp||r.platform===S.rp),hh=heat(R),t=[...TYPES.slice(0,5).map(k=>[k,heat(R.filter(r=>r.category===k))]),...D.cats.map(c=>[c.name,heat(R.filter(r=>r.cust.includes(c.name)))])].filter(x=>['up','watch'].includes(x[1].st)),e=(S.rp?evFor(S.rp):D.events).filter(x=>x.date>=REF());h+=`<p>截至 ${rocDate(REF())}，近${S.win}天收錄 ${hh.now} 件，前12個月之同期間常態值為 ${hh.base.toFixed(1)} 件。${t.length?`需關注之議題為${t.map(x=>`${x[0]}（${ST[x[1].st]}，${x[1].now} 件）`).join('、')}。`:'目前無達升溫標準之議題。'}</p>`+(e.length?'<p>後續應留意之時點：</p>'+T(['日期','事件','建議作為'],e.map(x=>[rocDate(x.date),x.title,x.action])):'')}
+  if(S.rs.includes('case')&&cs.length){H('案例處理流程');h+=`<p>本期具備起因、接洽與結果之案例共 ${cs.length} 件，處理結果以${ranked(count(cs,c=>c.outcome)).slice(0,3).map(x=>`「${x[0]}」${x[1]} 件`).join('、')}較多。</p>`+T(['編號','日期','平台','案由','處理經過','結果','待改進之處'],cs.map(c=>[c.id,rocDate(c.date),c.platform,c.title,c.steps.map((x,k)=>`${k+1}. ${x.d} ${x.who}：${x.text}`).join(' '),c.outcome,c.gap]))}
+  if(S.rs.includes('rec')){H('待改進與強化建議');const ids=count(cs.length?cs:D.cases,c=>c.recs),rs=[...D.recs].filter(r=>!S.rp||ids[r.id]).sort((a,b)=>(ids[b.id]||0)-(ids[a.id]||0));h+=T(['編號','建議','待改進','建議作法','建議主責','期程'],rs.map(r=>[r.id,r.title,r.problem,r.action,r.owner,r.term]))}
+  H('資料限制');return h+'<p>評論與論壇內容屬當事人自發陳述，未經雙方查證，不代表對業者違法之認定。爭議類型由規則自動判別，自訂類別由關鍵字比對，可能存在誤差；案例為人工挑選，占比不可推論整體市場。法規與主管機關資訊於引用前應再行確認。</p>'}
+V.report=()=>`<div class="hd"><div><h1>報告產出</h1><p class="lead">選擇範圍與章節，系統依最新資料產生可編輯的分析稿。</p></div><div class="acts"><button data-act="copyrep">複製全文</button><button class="pri" data-act="docrep">下載 Word 檔</button></div></div>
+  <section class="panel"><div class="acts" style="align-items:end;gap:16px">${sel('rp','平台',ranked(count(D.all,r=>r.platform)).map(x=>x[0]),S.rp,'全部平台')}${sel('ry','年度',YEARS().map(y=>[y,roc(y)]),S.ry,'全部年度')}</div><div style="margin-top:14px">${SECS.map(([k,t])=>`<label class="ck"><input type="checkbox" data-sec="${k}"${S.rs.includes(k)?' checked':''}>${t}</label>`).join('')}</div></section><section class="panel doc" id="doc">${reportHTML()}</section>`;
+
+/* ---------- 自行登錄與備份 ---------- */
+function own(){return store.get('own',[]).map(o=>({reply:'',cust:[],sr:{'僅反映問題':0,'已聯繫平台客服':1,'申請退費或爭議款':2,'申訴消保單位':3}[o.stage]||0,outcome:'',place:'',src:'自行登錄',own:true,...o}))}
+function mergeOwn(){D.all=[...D.all.filter(r=>!r.own),...own()].sort((a,b)=>b.date.localeCompare(a.date));retag()}
+function addForm(){const d=$('#dlg'),o=a=>a.map(x=>`<option>${esc(x)}</option>`).join('');d.innerHTML=`<div class="dw"><div class="hd"><h2>登錄事件</h2><button data-act="close">關閉</button></div><p class="sub">適合登錄電話申訴、陳情或訪談取得的事件。資料只存在這台裝置，請勿填寫姓名、電話等個人資料。</p><form class="form" id="of"><label class="fld">日期<input type="date" name="date" required max="${new Date(Date.now()+288e5).toISOString().slice(0,10)}"></label><label class="fld">平台<input name="platform" required list="pls"><datalist id="pls">${o(ranked(count(D.all,r=>r.platform)).map(x=>x[0]))}</datalist></label><label class="fld">爭議類型<select name="category">${o(TYPES)}</select></label><label class="fld">處理進度<select name="stage">${o(['僅反映問題','已聯繫平台客服','申請退費或爭議款','申訴消保單位'])}</select></label><label class="fld w">標題<input name="title" required maxlength="60"></label><label class="fld w">內容<textarea name="text" rows="5"></textarea></label><label class="fld w">來源連結（選填）<input type="url" name="url" placeholder="https://"></label><div class="w acts"><button class="pri">儲存事件</button></div></form></div>`;d.open||d.showModal()}
+const KEYS=['picks','manual','cats','own'];
+async function restore(f){try{const o=JSON.parse(await f.text());if(o.app!=='ott-dispute')throw 0;if(!confirm('還原會覆蓋這台裝置目前的挑選、類別與登錄事件，確定繼續？'))return;KEYS.forEach(k=>o[k]?store.set(k,o[k]):localStorage.removeItem('ott-'+k));location.reload()}catch{toast('無法讀取。請選擇由本站匯出的備份檔')}}
+
+/* ---------- 官方、流程、說明 ---------- */
 V.official=()=>{
-  const o=D.off,s=o.series[S.oc],ys=[...new Set(o.months.map(m=>m.slice(0,4)))],y=S.oy,idx=o.months.map((m,i)=>i).filter(i=>!y||o.months[i].startsWith(y));
-  const tot=o.months.map((_,i)=>Object.values(s).reduce((a,v)=>a+v[i],0)),x=D.ctx,all=idx.reduce((a,i)=>a+tot[i],0);
-  const city=Object.entries(s).map(([k,v])=>[k,idx.reduce((a,i)=>a+v[i],0)]).filter(e=>e[1]).sort((a,b)=>b[1]-a[1]);
-  return `<h1>官方統計</h1><p class="lead">行政院消保會各縣市受理第 1 次申訴件數，可分年、分月、分縣市查詢。</p>
-  <p class="note"><b>這不是 OTT 案件數。</b>官方系統沒有 OTT 類別，此處呈現最接近的有線電視與電信，以及服務類合計，僅作背景對照。</p>
-  <div class="filters row">${`<label>類別<select data-f="oc">${Object.keys(o.series).map(k=>`<option${k===S.oc?' selected':''}>${k}</option>`).join('')}</select></label>`}${sel('oy','年度',ys.map(v=>[v,roc(v)]),S.oy)}<button class="pri" data-act="ocsv">匯出 CSV</button></div>
-  <p class="result">${S.oc}　${y?roc(y):`${roc(ys[0])}至${roc(ys.at(-1))}`}合計 <b>${num(all)}</b> 件；資料擷取日 ${rocDate(o.retrieved_at)}，當月尚未完整</p>
-  <h2>逐月件數</h2>${columns(idx.map(i=>{const m=+o.months[i].slice(5);return !y&&m===1?`${+o.months[i].slice(0,4)-1911}年1月`:m+'月'}),idx.map(i=>tot[i]),{tips:idx.map(i=>roc(o.months[i].slice(0,4))+(+o.months[i].slice(5))+'月'),part:o.months[idx.at(-1)]===o.retrieved_at.slice(0,7)?idx.length-1:-1,label:S.oc+'逐月申訴件數'})}
-  <h2>縣市${y?'與月份':'與年度'}</h2><p class="sub">未列縣市為期間內無申報；件數受人口規模影響</p>
-  ${y?matrix(city.map(c=>c[0]),idx,(c,i)=>s[c][i],{corner:'縣市',col:i=>+o.months[i].slice(5)+'月',share:true}):matrix(city.map(c=>c[0]),ys,(c,v)=>s[c].reduce((a,n,i)=>a+(o.months[i].startsWith(v)?n:0),0),{corner:'縣市',col:roc,share:true})}
-  <p class="sub">來源：<a href="${safe(o.url)}" target="_blank" rel="noopener">行政院消費者保護會</a></p>
-  <h2>政府曾公布之 OTT 申訴件數</h2><p class="sub">各期統計範圍與期間不同，不可直接相加或比較趨勢</p>
-  <div class="scroll"><table><thead><tr><th>期間</th><th class="n">件數</th><th>範圍</th><th>來源</th></tr></thead><tbody>${x.ott_official.map(r=>`<tr><th>${r.period}</th><td class="n">${r.count}</td><td>${esc(r.scope)}</td><td><a href="${safe(r.u)}" target="_blank" rel="noopener">${esc(r.s)}</a></td></tr>`).join('')}</tbody></table></div>
-  <h2>OTT 使用者之年齡與地區背景</h2><p class="sub">爭議資料缺乏年齡與地區時，可作為調查設計與宣導對象之參考，不代表爭議發生率。來源：<a href="${safe(x.ncc.u)}" target="_blank" rel="noopener">${esc(x.ncc.source)}</a></p>
-  <div class="figs">${x.ncc.headline.map(h=>`<div><em>${h[0]}</em><b style="font-size:23px">${h[1]}</b><small>${h[2]}</small></div>`).join('')}</div>
-  <div class="cols"><section><h3 style="margin-top:22px">付費訂閱者每月平均花費（元）</h3>${bars(x.ncc.spend_region)}</section><section><h3 style="margin-top:22px">看過 OTT 但未付費之比例</h3>${bars(x.ncc.nonsub_age,0,v=>v+'%')}<p class="sub">${esc(x.ncc.age_note)}</p></section></div>`;
-};
-
+  const o=D.off,s=o.series[S.oc],ys=[...new Set(o.months.map(m=>m.slice(0,4)))],y=S.oy,idx=o.months.map((m,i)=>i).filter(i=>!y||o.months[i].startsWith(y)),tot=o.months.map((_,i)=>Object.values(s).reduce((a,v)=>a+v[i],0)),all=idx.reduce((a,i)=>a+tot[i],0);
+  const cs=y?idx:ys,val=(c,k)=>y?s[c][k]:s[c].reduce((a,n,i)=>a+(o.months[i].startsWith(k)?n:0),0),city=Object.keys(s).map(c=>({c,v:cs.map(k=>val(c,k))})).map(x=>({...x,t:x.v.reduce((a,b)=>a+b,0)})).filter(x=>x.t).sort((a,b)=>b.t-a.t),mx=Math.max(...city.flatMap(x=>x.v),1);
+  return `<div class="hd"><div><h1>官方統計</h1><p class="lead">行政院消保會公布的各縣市第 1 次申訴件數。</p></div><button class="pri" data-act="ocsv">匯出統計</button></div>
+  <p class="note"><b>這不是 OTT 案件數。</b>官方系統沒有 OTT 類別，此處為最接近的有線電視、電信與服務類合計，供背景對照。</p>
+  <section class="panel"><div class="acts" style="gap:16px;align-items:end">${sel('oc','類別',Object.keys(o.series),S.oc,null)}${sel('oy','年度',ys.map(v=>[v,roc(v)]),S.oy)}</div></section>
+  <section class="panel"><h2>${S.oc}逐月件數</h2><p class="sub">合計 ${num(all)} 件，擷取日 ${rocDate(o.retrieved_at)}，淺色為未完整月份</p>${columns(idx.map(i=>{const m=+o.months[i].slice(5);return !y&&m===1?`${+o.months[i].slice(0,4)-1911}年1月`:m+'月'}),idx.map(i=>tot[i]),{tips:idx.map(i=>roc(o.months[i].slice(0,4))+(+o.months[i].slice(5))+'月'),part:o.months[idx.at(-1)]===o.retrieved_at.slice(0,7)?idx.length-1:-1,label:S.oc+'逐月件數'})}</section>
+  <section class="panel"><h2>縣市件數</h2><p class="sub">件數受人口規模影響；期間內無申報的縣市不列出</p><div class="scroll"><table class="x"><thead><tr><th>縣市</th>${cs.map(k=>`<th>${y?+o.months[k].slice(5)+'月':roc(k)}</th>`).join('')}<th>合計</th><th>占比</th></tr></thead><tbody>${city.map(x=>`<tr><th>${x.c}</th>${x.v.map(v=>`<td class="c"><span style="${tone(v,mx)}">${num(v)}</span></td>`).join('')}<td class="n"><b>${num(x.t)}</b></td><td class="n">${pct(x.t,all)}</td></tr>`).join('')}</tbody></table></div><p class="sub" style="margin-top:14px">來源：${ext(o.url,'行政院消費者保護會')}</p></section>
+  <section class="panel"><h2>政府曾公布的 OTT 申訴件數</h2><p class="sub">各期範圍不同，不可直接相加或比較趨勢</p><div class="scroll"><table><thead><tr><th>期間</th><th class="n">件數</th><th>範圍</th><th>來源</th></tr></thead><tbody>${D.ctx.ott_official.map(r=>`<tr><th class="nw">${r.period}</th><td class="n"><b>${r.count}</b></td><td>${esc(r.scope)}</td><td>${ext(r.u,r.s)}</td></tr>`).join('')}</tbody></table></div></section>`};
 V.process=()=>{
-  const st=k=>D.cases.filter(c=>c.stage===k).length,ev=id=>D.cases.filter(c=>c.recs.includes(id));
-  return `<h1>申訴處理流程與強化建議</h1><p class="lead">由 ${D.cases.length} 件案例歸納現行流程的缺口，提出 ${D.recs.length} 項建議。建議內容為幕僚研析意見，尚待主管機關確認。</p>
-  <h2>現行流程</h2><p class="sub">依消費者保護法第 43 條、第 44 條</p>
-  <ol class="flow"><li><b>1 業者客服</b>自行尋找窗口，常無案號或中文客服</li><li><b>2 第 1 次申訴</b>向業者、消保團體或地方消費者服務中心提出，業者應於 15 日內妥適處理</li><li><b>3 第 2 次申訴</b>未獲妥適處理，向直轄市、縣市消保官提出</li><li><b>4 調解</b>向消費爭議調解委員會申請，雙方合意始成立</li><li><b>5 訴訟</b>小額訴訟或由消保團體提起團體訴訟</li></ol>
-  <div class="cols"><section><h3>案例停留的最高層級</h3>${bars(ranked(count(D.cases,c=>c.stage)),D.cases.length)}</section><section><h3>現行流程的主要缺口</h3>${bars(D.recs.map(r=>[r.id+' '+r.title.slice(0,16)+(r.title.length>16?'…':''),ev(r.id).length]).sort((a,b)=>b[1]-a[1]).slice(0,7))}<p class="sub">以涉及案例數排序，一案可對應多項</p></section></div>
-  <h2>建議流程</h2>
-  <ol class="flow new"><li><b>1 事前預防</b>明示同意、續扣前 7 日通知、取消有憑證</li><li><b>2 業者立案</b>給予案號，3 日回覆、15 日結案；代收方首接負責</li><li><b>3 分類受理</b>以 OTT 類別登錄平台、金額、縣市與年齡</li><li><b>4 預警調查</b>同類 30 日達 10 件（建議值）即啟動，並行個案調解</li><li><b>5 回饋修正</b>按季公布統計，修正定型化契約規範</li></ol>
-  <h2>強化建議</h2>
-  ${D.recs.map(r=>{const e=ev(r.id);return `<article class="rec" id="rec-${r.id}"><div class="no">${r.id}</div><div><h3>${esc(r.title)} <span class="tag">${r.term}</span></h3><dl><dt>待改進</dt><dd>${esc(r.problem)}</dd><dt>建議作法</dt><dd>${esc(r.action)}</dd><dt>建議主責</dt><dd>${esc(r.owner)}</dd><dt>參考依據</dt><dd>${esc(r.basis)}</dd><dt>成效指標</dt><dd>${esc(r.kpi)}</dd><dt>案例佐證</dt><dd>${e.length?`${e.length} 件：${e.map(c=>`<a href="#cases/${c.id}" title="${esc(c.title)}">${c.id}</a>`).join('、')}`:'制度性建議，無直接對應案例'}</dd></dl></div></article>`}).join('')}
-  <p class="sub" style="margin-top:20px">短期：6 個月內；中期：6 至 18 個月。數發部電商訂閱制草案於 115 年 6 月報導時仍在審議，是否已核定公告須再確認；適用對象為零售業等網路交易，OTT 能否直接適用尚待釐清。<a href="https://www.cna.com.tw/news/ahel/202606130025.aspx" target="_blank" rel="noopener">中央社報導</a></p>`;
-};
-
+  const ev=id=>D.cases.filter(c=>c.recs.includes(id));
+  return `<h1>流程與建議</h1><p class="lead">由 ${D.cases.length} 件案例歸納申訴流程的缺口，提出 ${D.recs.length} 項強化建議。內容為幕僚研析意見，尚待主管機關確認。</p>
+  <section class="panel"><h2>現行流程</h2><p class="sub">依消費者保護法第 43 條、第 44 條</p><ol class="flow"><li><b>1 業者客服</b>自行尋找窗口，常無案號或中文客服</li><li><b>2 第 1 次申訴</b>向業者、消保團體或消費者服務中心提出，業者應於 15 日內妥適處理</li><li><b>3 第 2 次申訴</b>未獲妥適處理，向消保官提出</li><li><b>4 調解</b>向調解委員會申請，雙方合意始成立</li><li><b>5 訴訟</b>小額訴訟，或由消保團體提起團體訴訟</li></ol></section>
+  <section class="panel"><h2>建議流程</h2><p class="sub">把處理時點往前移，並讓資料回饋規範</p><ol class="flow new"><li><b>1 事前預防</b>明示同意、續扣前 7 日通知、取消有憑證</li><li><b>2 業者立案</b>給予案號，3 日回覆、15 日結案；代收方首接負責</li><li><b>3 分類受理</b>以 OTT 類別登錄平台、類型、金額與結果</li><li><b>4 預警調查</b>同類 30 日達 10 件（建議值）即啟動，並行個案調解</li><li><b>5 回饋修正</b>按季公布統計，修正定型化契約規範</li></ol></section>
+  <div class="two"><section class="panel"><h2>案例停留的最高層級</h2><p class="sub">多數止於業者客服</p>${bars(ranked(count(D.cases,c=>c.stage)),D.cases.length)}</section><section class="panel"><h2>各項缺口涉及案例</h2><p class="sub">一案可對應多項</p>${bars(D.recs.map(r=>[r.title,ev(r.id).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]).slice(0,8))}</section></div>
+  <section class="panel"><h2>強化建議</h2>${D.recs.map(r=>{const e=ev(r.id);return `<article class="rec" id="rec-${r.id}"><div class="no">${r.id}</div><div><h3>${esc(r.title)} <span class="tag">${r.term}</span></h3><dl><dt>待改進</dt><dd>${esc(r.problem)}</dd><dt>建議作法</dt><dd>${esc(r.action)}</dd><dt>建議主責</dt><dd>${esc(r.owner)}</dd><dt>參考依據</dt><dd>${esc(r.basis)}</dd><dt>成效指標</dt><dd>${esc(r.kpi)}</dd>${e.length?`<dt>案例佐證</dt><dd>${e.map(c=>`<a href="#cases/${c.id}" title="${esc(c.title)}">${c.id}</a>`).join('、')}</dd>`:''}</dl></div></article>`}).join('')}
+  <p class="sub" style="margin-top:18px">短期為 6 個月內，中期為 6 至 18 個月。數發部電商訂閱制草案於 115 年 6 月報導時仍在審議，是否已公告須再確認，且 OTT 能否直接適用尚待釐清（${ext('https://www.cna.com.tw/news/ahel/202606130025.aspx','中央社')}）。</p></section>`};
 V.method=()=>{
-  const cov=Object.entries(D.rmeta?.coverage||{});
-  return `<h1>資料說明</h1><p class="lead">說明資料從何而來、可以回答什麼、不能回答什麼。</p>
-  <h2>資料來源與更新</h2><div class="scroll"><table><thead><tr><th>資料</th><th>來源</th><th>更新方式</th><th>最近更新</th></tr></thead><tbody>
-  <tr><th>商店評論</th><td>Google Play 與 App Store 繁體中文 1 至 3 星評論</td><td>每日 06:23 自動抓取、判別</td><td>${D.rmeta?rocDate(D.rmeta.updated_at.slice(0,10))+D.rmeta.updated_at.slice(10):'尚未執行'}</td></tr>
-  <tr><th>候選池</th><td>PTT 17 個看板、Google 新聞，以及具流程線索之商店評論</td><td>每日自動抓取；僅存摘錄與連結</td><td>${D.pmeta?rocDate(D.pmeta.updated_at.slice(0,10))+D.pmeta.updated_at.slice(10):'尚未執行'}</td></tr>
-  <tr><th>官方統計</th><td>行政院消費者保護會</td><td>每日自動檢查，加總不符即不更新</td><td>${rocDate(D.off.retrieved_at)}</td></tr>
-  <tr><th>案例庫</th><td>政府資料、新聞、公開論壇</td><td>由候選池挑選，人工查證後新增</td><td>${rocDate(D.compiled)}</td></tr></tbody></table></div>
-  ${D.pmeta?`<p class="sub">候選池抓取狀態：${Object.entries(D.pmeta.status).map(([k,v])=>`${k}${v.ok?'正常':'無法連線'}${v.pending?`（尚有 ${num(v.pending)} 篇待下次讀取）`:''}`).join('、')}</p>`:''}<h2>各維度可用性</h2><div class="scroll"><table><thead><tr><th>維度</th><th>商店評論</th><th>案例庫</th><th>官方統計</th></tr></thead><tbody>
-  ${[['分年、分月','可','可','可'],['爭議類型','可','可','僅產業類別，無爭議類型'],['平台','可','可','無'],['縣市','來源不提供',`${pct(D.cases.filter(c=>c.region!==ND).length,D.cases.length)} 有揭露`,'可，惟非 OTT'],['年齡','來源不提供',`${pct(D.cases.filter(c=>c.age!==ND).length,D.cases.length)} 有揭露`,'未公布'],['處理結果','僅評論自述','可','未公布']].map(r=>`<tr><th>${r[0]}</th>${r.slice(1).map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
-  <p>要取得完整的年齡、縣市與結案資料，建議函請行政院消保處及地方政府提供去識別化 OTT 申訴案件，再由「<a href="#stats" data-goto="upload">統計分析</a>」匯入。<a href="data/cases_template.csv" download>下載欄位範本</a></p>
-  <h2>判讀限制</h2><ul><li>評論與論壇屬自發陳述，未經雙方查證；案例敘述不代表對業者違法之認定。</li><li>爭議判別可能誤判或漏判，正式引用前應抽樣複核。</li><li>App Store 來源僅提供近期評論且時有中斷，早期資料以 Google Play 為主。</li><li>Google Play 依語言而非所在地提供評論；已依用字排除明顯的港澳用戶，仍可能有少數混入。</li><li>案例庫為立意取樣，占比不可推論市場整體。</li><li>B 級案例如需作為正式報告附件，宜以機關調卷資料補強。</li></ul>
-  <h2>爭議類型定義</h2><div class="scroll"><table><tbody>${[['自動續訂','試用、優惠或契約期滿後自動扣款，或未同意、重複扣款'],['退費機制不明確','退費條件、計算或申請方式不清，或遭拒絕'],['內容變更下架','影片、頻道或方案內容減少、終止、移轉，或付費後仍有廣告'],['取消訂閱障礙','找不到、無法完成取消，或取消後仍扣款'],['價格調整','調漲、額外付費、幣別或優惠規則不明'],['其他消費爭議','付費後無法使用、帳號盜用、服務中斷、同住認定等']].map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div>
-  ${cov.length?`<h2>評論抓取涵蓋範圍</h2><p class="sub">「未回溯至起點」表示評論量超過單次上限，較早月份可能低估</p><div class="scroll"><table><thead><tr><th>平台</th><th>來源</th><th>狀態</th><th>最早</th><th>最新</th><th class="n">掃描則數</th></tr></thead><tbody>${cov.map(([k,c])=>{const[p,s]=k.split('|');return `<tr><th>${esc(p)}</th><td>${esc(s)}</td><td>${c.status==='正常'?(c.complete_to_floor?'正常':'未回溯至起點'):c.status==='無回傳'?'本次無回傳，待下次重試':'抓取失敗，沿用前次'}</td><td>${c.earliest?rocDate(c.earliest):'－'}</td><td>${c.latest?rocDate(c.latest):'－'}</td><td class="n">${num(c.scanned||0)}</td></tr>`}).join('')}</tbody></table></div>`:''}
-  <h2>原始資料下載</h2><p><a href="data/disputes.csv" download>爭議評論 CSV</a>　<a href="data/cases.json" download>案例庫 JSON</a>　<a href="data/official_stats.json" download>官方統計 JSON</a></p>`;
-};
+  const cov=Object.entries(D.meta?.coverage||{}).filter(([,c])=>c.scanned),up=m=>m?rocDate(m.slice(0,10))+m.slice(10):'';
+  return `<h1>資料說明</h1><p class="lead">資料來源、更新方式與判讀限制。</p>
+  <section class="panel"><h2>來源與更新</h2><div class="scroll"><table><thead><tr><th>資料</th><th>來源</th><th>更新方式</th><th>最近更新</th></tr></thead><tbody><tr><th class="nw">商店評論</th><td>Google Play、App Store 繁體中文 1 至 3 星評論</td><td>每日 06:23 自動抓取</td><td class="nw">${up(D.meta?.updated_at)}</td></tr><tr><th class="nw">討論與新聞</th><td>PTT 17 個看板、Google 新聞</td><td>每日自動抓取，僅存摘錄與連結</td><td class="nw">${up(D.pmeta?.updated_at)}</td></tr><tr><th class="nw">官方統計</th><td>行政院消費者保護會</td><td>每日自動檢查，加總不符即不更新</td><td class="nw">${rocDate(D.off.retrieved_at)}</td></tr><tr><th class="nw">案例</th><td>政府資料、新聞、公開論壇</td><td>由資料庫挑選，人工查證後新增</td><td class="nw">${rocDate(D.compiled)}</td></tr><tr><th class="nw">預防行事曆</th><td>業者公告與歷年優惠時點</td><td>人工登錄，${ext(REPO+'/edit/main/docs/data/events.json','編輯事件清單')}</td><td></td></tr></tbody></table></div></section>
+  <section class="panel"><h2>判讀限制</h2><ul><li>評論與論壇屬自發陳述，未經雙方查證，不代表對業者違法之認定。</li><li>爭議類型依規則自動判別，自訂類別依關鍵字比對，都可能誤判或漏判，正式引用前應抽樣複核。</li><li>評論者多為不滿意者，件數不能推論全體用戶，也不宜當作平台優劣排名。</li><li>Google Play 依語言提供評論，已依用字排除明顯的港澳用戶，仍可能有少數混入。</li><li>案例為人工挑選，占比不可推論市場整體；B 級案例作為正式報告附件前，宜調卷補強。</li></ul></section>
+  ${cov.length?`<section class="panel"><h2>評論涵蓋範圍</h2><p class="sub">列出有取得評論的來源</p><div class="scroll"><table><thead><tr><th>平台</th><th>來源</th><th>最早</th><th>最新</th><th class="n">掃描則數</th></tr></thead><tbody>${cov.map(([k,c])=>{const[p,s]=k.split('|');return `<tr><th class="nw">${esc(p)}</th><td>${esc(s)}</td><td>${rocDate(c.earliest)}</td><td>${rocDate(c.latest)}</td><td class="n">${num(c.scanned)}</td></tr>`}).join('')}</tbody></table></div></section>`:''}
+  <section class="panel"><h2>本機資料備份</h2><p class="sub">挑選、類別變更與自行登錄的事件只存在這台裝置。換電腦或交接時，請匯出備份再還原</p><div class="acts"><button data-act="backup">匯出備份</button><label class="btn">還原備份<input class="vh" type="file" id="bk" accept=".json"></label></div></section>
+  <section class="panel"><h2>欄位定義</h2><div class="scroll"><table><tbody>${[['日期','評論或貼文發布日；案例為爭議發生日'],['爭議類型','六類擇一，依最具體的情形歸類'],['自訂類別','依關鍵字比對，可多重歸類，可人工調整'],['處理進度','內容中可見的最高階段：僅反映問題、已聯繫平台客服、申請退費或爭議款、申訴消保單位'],['常態值','觀察期間開始前 12 個月，換算為同天數的平均件數'],['每千則評論','爭議評論數除以同期掃描的全部評論數，乘以 1,000']].map(r=>`<tr><th class="nw">${r[0]}</th><td>${r[1]}</td></tr>`).join('')}</tbody></table></div><h3 style="margin-top:20px">引用格式</h3><p>OTT 消費爭議資料庫（${roc(REF().slice(0,4))}）。資料擷取日 ${rocDate(REF())}。取自 https://ozzie1228-rgb.github.io/ott-dispute-tracker/</p></section>
+  <section class="panel"><h2>原始資料下載</h2><div class="acts" style="margin-top:10px"><a class="btn" href="data/disputes.csv" download>爭議評論 CSV</a><a class="btn" href="data/cases.json" download>案例 JSON</a><a class="btn" href="data/official_stats.json" download>官方統計 JSON</a></div></section>`};
 
-/* ---------- 匯入、匯出 ---------- */
-function download(name,rows){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+/* ---------- 匯入匯出 ---------- */
+function download(name,rows){const q=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'},a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n')],{type:'text/csv'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('已匯出 '+name)}
 function parseCSV(t){const R=[];let r=[],c='',q=false;t=t.replace(/^\ufeff/,'');for(let i=0;i<t.length;i++){const x=t[i];if(q){if(x==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=x}else if(x==='"')q=true;else if(x===','){r.push(c);c=''}else if(x==='\n'){r.push(c.replace(/\r$/,''));R.push(r);r=[];c=''}else c+=x}if(c||r.length){r.push(c);R.push(r)}return R.filter(a=>a.some(v=>v.trim()))}
 const normDate=s=>{const m=String(s).trim().match(/^(\d{2,4})[-/.年](\d{1,2})(?:[-/.月](\d{1,2}))?/);if(!m||+m[2]<1||+m[2]>12)return null;const y=+m[1]<1911?+m[1]+1911:+m[1];return `${y}-${m[2].padStart(2,'0')}-${(m[3]||'1').padStart(2,'0')}`};
-async function importCSV(f){
-  const msg=$('#upmsg'),R=parseCSV(await f.text()),h=(R.shift()||[]).map(x=>x.trim()),ix=n=>h.indexOf(n),need=['受理日期','平台','爭議類型'].filter(n=>ix(n)<0);
-  if(need.length){msg.textContent=`缺少欄位：${need.join('、')}。請依範本調整後再匯入。`;return}
-  const g=(r,n)=>(ix(n)<0?'':r[ix(n)]||'').trim();let bad=0;
-  const L=R.filter(r=>!g(r,'案件編號').startsWith('範例')).map(r=>{const d=normDate(g(r,'受理日期'));if(!d){bad++;return null}const t=g(r,'爭議類型');return{date:d,platform:g(r,'平台')||ND,category:TYPES.includes(t)?t:'其他消費爭議',region:g(r,'縣市')||ND,age:g(r,'年齡級距')||ND,stage:g(r,'處理階段')||ND,outcome:g(r,'處理結果')||ND}}).filter(Boolean);
-  if(!L.length){msg.textContent='沒有可匯入的案件。請確認受理日期格式，例如 2026-01-15 或 115/1/15。';return}
-  D.upload=L;clearF();render();if(bad)$('#upmsg').textContent=`已匯入 ${L.length} 件，另有 ${bad} 列日期無法辨識而略過。`}
-const clearF=()=>Object.assign(S,{y:'',m:'',cat:'',plat:'',region:'',age:'',q:'',page:0});
+async function importCSV(f){const msg=t=>$('#upmsg').textContent=t,R=parseCSV(await f.text()),h=(R.shift()||[]).map(x=>x.trim()),ix=n=>h.indexOf(n),need=['受理日期','平台','爭議類型'].filter(n=>ix(n)<0);if(need.length)return msg(`缺少欄位：${need.join('、')}。請依範本調整後再匯入。`);
+const g=(r,n)=>(ix(n)<0?'':r[ix(n)]||'').trim();let bad=0;const L=R.filter(r=>!g(r,'案件編號').startsWith('範例')).map(r=>{const d=normDate(g(r,'受理日期'));if(!d){bad++;return null}const t=g(r,'爭議類型'),x={date:d,platform:g(r,'平台'),category:TYPES.includes(t)?t:'其他消費爭議',region:g(r,'縣市'),age:g(r,'年齡級距'),stage:g(r,'處理階段'),outcome:g(r,'處理結果'),src:'機關資料'};x.cust=D.cats.filter(c=>hit(c,g(r,'案情摘要')+t)).map(c=>c.name);return x}).filter(Boolean);
+if(!L.length)return msg('沒有可匯入的案件。請確認受理日期格式，例如 2026-01-15 或 115/1/15。');D.upload=L;S.xsrc='upload';S.xy='';render();toast(`已匯入 ${L.length} 件${bad?`，略過 ${bad} 列日期無法辨識`:''}`)}
 
 /* ---------- 路由與事件 ---------- */
-function route(){const[p,a]=location.hash.slice(1).split('/');return[V[p]?p:'overview',a]}
-function render(move){
-  const[p,a]=route();$('#main').innerHTML=V[p](a);
-  $('#nav').innerHTML=PAGES.map(([k,t])=>`<a href="#${k}"${k===p?' aria-current="page"':''}>${t}</a>`).join('');
-  document.title=`${PAGES.find(x=>x[0]===p)[1]}｜OTT 消費爭議分析資料庫`;
-  if(move){const t=a&&(document.getElementById('case-'+a)||document.getElementById('rec-'+a));t?t.scrollIntoView({behavior:'instant'}):scrollTo({top:0,behavior:'instant'})}
-}
-let tm;
-function setF(el){const k=el.dataset.f,y=scrollY;S[k]=el.value;S.page=0;S.pn=0;const pos=el.selectionStart;render();const n=$(`[data-f="${k}"]`);if(n){n.focus({preventScroll:true});if(n.type==='search')n.setSelectionRange(pos,pos)}scrollTo({top:y,behavior:'instant'})}
-document.addEventListener('change',e=>{const pk=e.target.dataset.pick;if(pk){picks[e.target.checked?'add':'delete'](pk);savePicks();const b=$('[data-act=pickcsv]');b.disabled=!picks.size;b.textContent=`匯出已挑選（${picks.size}）`;$('[data-tab=mine]').textContent=`我的挑選 ${picks.size}`;return}if(e.target.id==='up'&&e.target.files[0])importCSV(e.target.files[0]);else if(e.target.matches('select[data-f]'))setF(e.target)});
-document.addEventListener('input',e=>{if(e.target.matches('input[data-f]')&&!e.isComposing){clearTimeout(tm);tm=setTimeout(()=>setF(e.target),250)}});
-document.addEventListener('compositionend',e=>{if(e.target.matches('input[data-f]')){clearTimeout(tm);tm=setTimeout(()=>setF(e.target),250)}});
-document.addEventListener('click',e=>{
-  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset,y=scrollY;
-  if(d.src){S.src=d.src;clearF();render()}
-  else if(d.goto){S.src=d.goto;clearF()}
-  else if(d.pg){S.page+=+d.pg;render();$('#list').scrollIntoView()}
-  else if(d.act==='reset'){clearF();render();scrollTo({top:y,behavior:'instant'})}
-  else if(d.act==='csv')download('OTT爭議統計資料.csv',[['日期','平台','來源','類型','處理階段','處理結果','縣市','年齡','內容','連結'],...source().filter(r=>pass(r)).map(r=>[r.date,r.platform,r.source||'',r.category,r.stage_reached||r.stage,r.outcome,r.region||ND,r.age||ND,r.content||r.title||'',r.url||''])]);
-  else if(d.act==='ccsv')download('OTT爭議案例流程.csv',[['編號','日期','案例','平台','類型','完整度','最高層級','結果','金額','付費管道','歷時日數','縣市','年齡','處理經過','待改進之處','對應建議','來源','註記'],...D.cases.map(c=>[c.id,c.date,c.title,c.platform,c.category,c.grade,c.stage,c.outcome,c.amount,c.payment,c.days,c.region,c.age,c.steps.map((s,i)=>`${i+1}. ${s.d} ${s.who}：${s.text}`).join('\n'),c.gap,c.recs.join('、'),c.sources.map(s=>s.u).join('\n'),c.note])]);
-  else if(d.act==='ocsv')download(`官方申訴統計_${S.oc}.csv`,[['縣市',...D.off.months],...Object.entries(D.off.series[S.oc]).map(([k,v])=>[k,...v])]);
-  else if(d.tab){S.tab=d.tab;S.pn=0;if(location.hash.split('/')[1])history.replaceState(null,'','#cases');render()}
-  else if(d.pn){S.pn+=+d.pn;render();scrollTo(0,0)}
-  else if(d.act==='pickclear'){if(confirm(`確定清空 ${picks.size} 件挑選紀錄？`)){picks.clear();savePicks();render()}}
-  else if(d.act==='pickcsv')download('OTT爭議候選案例調查表.csv',[['日期','來源','版面或媒體','平台','爭議類型','標題','摘錄','流程線索','自述結果','連結','查證：業者回應','查證：處理結果','查證：歷時日數','縣市','年齡級距','待改進之處','承辦備註'],...D.pool.filter(r=>picks.has(r.id)).map(r=>[r.date,r.source,r.place,r.platform,r.category,r.title,r.excerpt,r.signals.join('、'),r.outcome,r.url,'','','','','','',''])]);
-  else if(d.act==='print'){$$('.case').forEach(x=>x.open=true);print()}
-});
-document.addEventListener('mousemove',e=>{const g=e.target.closest&&e.target.closest('[data-tip]'),t=$('#tip');if(!g){t.style.opacity=0;return}t.textContent=g.dataset.tip;t.style.opacity=1;t.style.left=Math.min(e.clientX+12,innerWidth-t.offsetWidth-8)+'px';t.style.top=e.clientY-38+'px'});
-history.scrollRestoration='manual';
-addEventListener('hashchange',()=>render(true));
-(async()=>{
-  try{
-    const[c,o,r,x,d,p]=await Promise.all([get('cases.json'),get('official_stats.json'),get('recommendations.json'),get('context.json'),get('disputes.json',true),get('candidates.json',true)]);
-    Object.assign(D,{cases:c.cases,compiled:c.compiled_at,off:o,recs:r,ctx:x,rmeta:d,reviews:d?.records||[]});D.pmeta=p;
-    // 評論中看得到接洽且有結果者，一併納入候選池
-    const rv=D.reviews.filter(r=>r.stage_reached!=='僅反映問題').map(r=>{const t=r.content,s=['接洽'];if(r.reply||/客服.{0,14}(說|回|表示|告知)|罐頭/.test(t))s.push('業者回應');if(r.outcome!==ND)s.push('結果');if(/\d[\d,]*\s*(元|塊)|\$\s*\d{2,}/.test(t))s.push('金額');if(/\d{1,2}\/\d{1,2}|\d+月|隔天|隔月|下個月/.test(t))s.push('時序');if(r.stage_reached==='申訴消保單位')s.push('公部門');return{id:r.id,date:r.date,source:'商店評論',place:r.source,platform:r.platform,title:r.summary,excerpt:t.length>40?t:'',category:r.category,stage:r.stage_reached,outcome:r.outcome,signals:s,url:r.url}});
-    const w=r=>r.signals.reduce((a,x)=>a+({接洽:2,業者回應:2,結果:3}[x]||1),0);
-    D.pool=[...(p?.records||[]),...rv].sort((a,b)=>w(b)-w(a)||b.date.localeCompare(a.date));
-    if(!D.reviews.length)S.src='cases';
-    $('#stamp').innerHTML=`資料期間 ${rocDate(YEARS()[0]+'-01')} 至 ${rocDate(lastMonth())}<br>最近更新 ${d?rocDate(d.updated_at.slice(0,10))+d.updated_at.slice(10):rocDate(c.compiled_at)}`;
-    $('#foot').textContent='本網站為研究分析用途，非政府機關官方網站。案例與評論為公開資料整理，不代表對特定業者之違法認定；申訴請至行政院消費者保護會。';
-    render(true);
-  }catch(e){$('#main').innerHTML='<h1>資料載入失敗</h1><p>請重新整理頁面。若以檔案直接開啟，請改用網頁伺服器瀏覽。</p>';console.error(e)}
-})();
+function route(){const[path,qs]=location.hash.slice(1).split('?'),[p,a]=path.split('/');return[V[p]?p:'dash',a&&decodeURIComponent(a),qs]}
+const platUrl=p=>'#plat/'+encodeURIComponent(p);
+function syncHash(){const o=new URLSearchParams();Object.entries(F).forEach(([k,v])=>Array.isArray(v)?v.forEach(x=>o.append(k,x)):v&&o.set(k,v));const s=o.toString();history.replaceState(null,'','#db'+(s?'?'+s:''))}
+function render(move){const[p,a]=route();$('#main').innerHTML=V[p](a);$('#nav').innerHTML=PAGES.map(x=>x?`<a href="#${x[0]}"${x[0]===p?' aria-current="page"':''}>${x[1]}${x[0]==='db'?`<b>${num(D.all.length)}</b>`:x[0]==='cases'?`<b>${D.cases.length}</b>`:x[0]==='cats'?`<b>${D.cats.length}</b>`:''}</a>`:'<hr>').join('');
+document.title=`${PAGES.find(x=>x&&x[0]===p)[1]}｜OTT 消費爭議資料庫`;$('#gq').value=p==='db'?F.q:'';if(p==='cats'&&S.edit)preview();const sc=$('.strip')?.parentElement;if(sc)sc.scrollLeft=sc.scrollWidth;if(move){const t=a&&(document.getElementById('case-'+a)||document.getElementById('rec-'+a));t?t.scrollIntoView():scrollTo(0,0)}}
+function keep(){const y=scrollY;render();scrollTo(0,y)}
+function onRoute(){const[p,,qs]=route();$('#side').classList.remove('on');$('#menu').setAttribute('aria-expanded','false');if($('#dlg').open)$('#dlg').close();if(p==='db'){F=F0();S.page=0;new URLSearchParams(qs||'').forEach((v,k)=>{if(LIST.includes(k))F[k].push(v);else if(['q','ym','from','pick'].includes(k))F[k]=v})}if(p!=='cats')S.edit=null;render(true)}
+let tm;function setS(el){const k=el.dataset.s,pos=el.selectionStart;S[k]=k==='size'?+el.value:el.value;S.page=0;if(k==='xsrc')S.xy='';keep();const n=$(`[data-s="${k}"]`);if(n){n.focus({preventScroll:true});if(n.type==='search')n.setSelectionRange(pos,pos)}}
+function togglePick(id,on){picks[on?'add':'delete'](id);store.set('picks',[...picks]);const b=$('[data-act=mine]');if(b)b.textContent=`我的挑選（${picks.size}）`}
+document.addEventListener('change',e=>{const t=e.target,d=t.dataset;
+  if(d.pick){togglePick(d.pick,t.checked)}
+  else if(d.fk){const y=scrollY;F[d.fk]=t.checked?[...F[d.fk],t.value]:F[d.fk].filter(x=>x!==t.value);S.page=0;syncHash();render();scrollTo(0,y);const n=$$(`[data-fk="${d.fk}"]`).find(x=>x.value===t.value);n&&n.focus({preventScroll:true})}
+  else if(d.man){const c=D.cats.find(x=>x.id===d.man);(manual[d.id]??={})[d.man]=t.checked;if(t.checked===hit(c,(r=>r.title+' '+r.text)(D.all.find(x=>x.id===d.id))))delete manual[d.id][d.man];store.set('manual',manual);retag();keep();toast('已更新類別')}
+  else if(t.id==='srt'){const[k,d]=t.value.split(',');S.sort=k;S.dir=+d;S.page=0;keep()}
+  else if(t.id==='bk'&&t.files[0])restore(t.files[0]);else if(d.sec){S.rs=t.checked?[...S.rs,d.sec]:S.rs.filter(x=>x!==d.sec);keep()}
+  else if(t.id==='up'&&t.files[0])importCSV(t.files[0]);else if(t.matches('select[data-s]'))setS(t);else if(t.closest('#cf'))preview()});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.fd;if(k)facetOpen[e.target.open?'add':'delete'](k)},true);
+const typed=e=>{const t=e.target;if(t.matches('input[data-s]')){clearTimeout(tm);tm=setTimeout(()=>setS(t),250)}else if(t.closest?.('#cf')){clearTimeout(tm);tm=setTimeout(preview,200)}};
+document.addEventListener('input',e=>{if(!e.isComposing)typed(e)});document.addEventListener('compositionend',typed);
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='gs'){const q=$('#gq').value.trim();location.hash==='#db?'+new URLSearchParams({q})?render(true):location.hash='#db'+(q?'?'+new URLSearchParams({q}):'')}
+  if(e.target.id==='of'){const o=Object.fromEntries(new FormData(e.target));o.id='own-'+Date.now().toString(36);store.set('own',[...store.get('own',[]),o]);mergeOwn();$('#dlg').close();render();toast('已儲存事件')}
+  if(e.target.id==='cf'){const c=readForm();if(D.cats.some(x=>x.id!==c.id&&x.name===c.name)||TYPES.includes(c.name))return toast('已有相同名稱的類別，請換一個名稱');if(!c.keywords.length)return toast('請至少輸入一個關鍵字');const nw=c.isNew;delete c.isNew;nw?D.cats.push(c):D.cats=D.cats.map(x=>x.id===c.id?c:x);S.edit=null;saveCats();render(true);toast(`已儲存「${c.name}」`)}});
+document.addEventListener('click',e=>{const row=e.target.closest('tr[data-row]'),b=e.target.closest('button,a');if(!b){if(row&&!e.target.closest('input'))openRec(row.dataset.row);if(e.target.id==='dlg')e.target.close();return}const d=b.dataset;
+  if(d.open)openRec(d.open);else if(d.go)location.hash=d.go;else if(d.win){S.win=+d.win;keep()}
+  else if(d.sort){S.sort===d.sort?S.dir*=-1:(S.sort=d.sort,S.dir=['date','stage'].includes(d.sort)?-1:1);S.page=0;keep()}
+  else if(d.pg){S.page+=+d.pg;render(true)}
+  else if(d.rm){Array.isArray(F[d.rm])?F[d.rm]=F[d.rm].filter(x=>x!==d.v):F[d.rm]='';S.page=0;syncHash();render()}
+  else if(d.pre){[S.xr,S.xc]=d.pre.split(',');keep()}
+  else if(d.ec){S.edit=structuredClone(D.cats.find(c=>c.id===d.ec));render(true)}
+  else if(d.dc){const c=D.cats.find(x=>x.id===d.dc);if(confirm(`確定刪除「${c.name}」？原始事件不會受影響。`)){D.cats=D.cats.filter(x=>x!==c);saveCats();keep();toast('已刪除類別')}}
+  else if(b.id==='menu'){const o=$('#side').classList.toggle('on');b.setAttribute('aria-expanded',o)}
+  else ACT[d.act]?.(d)});
+const ACT={addrec:addForm,share(){navigator.clipboard.writeText(location.href).then(()=>toast('已複製查詢連結'),()=>toast('無法複製，請由網址列複製'))},
+  delrec(d){if(confirm('確定刪除這筆登錄？')){store.set('own',store.get('own',[]).filter(x=>x.id!==d.id));mergeOwn();$('#dlg').close();keep();toast('已刪除登錄')}},
+  repplat(d){S.rp=d.p;S.ry='';location.hash='#report'},
+  async copyrep(){const h=$('#doc');try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([h.innerHTML],{type:'text/html'}),'text/plain':new Blob([h.innerText],{type:'text/plain'})})]);toast('已複製，可直接貼到 Word')}catch{toast('無法複製，請改用下載 Word 檔')}},
+  docrep(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff<html><head><meta charset="utf-8"><style>@page{size:A4;margin:2.2cm}body{font-family:"標楷體","Microsoft JhengHei";font-size:12pt;line-height:1.6}h1{font-size:18pt}h2{font-size:14pt}td,th{vertical-align:top}</style></head><body>'+$('#doc').innerHTML+'</body></html>'],{type:'application/msword'}));a.download=`OTT消費爭議分析${S.rp?'_'+S.rp.replace(/[^\w\u4e00-\u9fff]/g,''):''}${S.ry?'_'+roc(S.ry):''}.doc`;a.click();toast('已下載 Word 檔')},
+  backup(){const o={app:'ott-dispute',saved:new Date().toISOString()};KEYS.forEach(k=>o[k]=store.get(k,null));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o)],{type:'application/json'}));a.download='OTT資料庫_本機備份.json';a.click();toast('已匯出備份')},
+  close:()=>$('#dlg').close(),clear(){F=F0();S.page=0;syncHash();render()},mine(){F.pick=F.pick?'':'1';S.page=0;syncHash();render()},
+  pick1(d){togglePick(d.id,!picks.has(d.id));keep();openRec(d.id)},
+  dbcsv(){download('OTT爭議事件.csv',[['日期','平台','爭議類型','自訂類別','標題','內容','業者回覆','處理進度','自述結果','來源','版面或商店','連結','查證結果','承辦備註'],...rows().map(r=>[r.date,r.platform,r.category,r.cust.join('、'),r.title,r.text,r.reply,r.stage,known(r.outcome)?r.outcome:'',r.src,r.place,r.url,'',''])])},
+  xcsv(){const t=$('.x');if(t)download(`交叉分析_${DIM[S.xr][0]}_${DIM[S.xc][0]}.csv`,[...t.rows].map(r=>[...r.cells].map(c=>c.textContent.trim())))},
+  ccsv(){download('OTT爭議案例流程.csv',[['編號','日期','案例','平台','類型','完整度','處理層級','結果','金額','付費管道','歷時日數','處理經過','待改進之處','對應建議','來源','註記'],...D.cases.map(c=>[c.id,c.date,c.title,c.platform,c.category,c.grade,c.stage,shown(c.outcome),c.amount||'',known(c.payment)?c.payment:'',c.days,c.steps.map((s,i)=>`${i+1}. ${s.d} ${s.who}：${s.text}`).join('\n'),c.gap,c.recs.join('、'),c.sources.map(s=>s.u).join('\n'),c.note])])},
+  ocsv(){download(`官方申訴統計_${S.oc}.csv`,[['縣市',...D.off.months],...Object.entries(D.off.series[S.oc]).map(([k,v])=>[k,...v])])},
+  print(){$$('.case').forEach(x=>x.open=true);print()},
+  newcat(){S.edit={id:'c'+Date.now().toString(36),name:'',desc:'',keywords:[],exclude:[],recs:[],isNew:true};render(true);$('#cf [name=name]').focus()},cancelcat(){S.edit=null;render(true)},
+  resetcat(){if(confirm('確定還原？這台裝置上未發布的類別變更會消失。')){D.cats=structuredClone(D.pub);saveCats();render(true)}},
+  async pubcat(){const t='[\n'+D.cats.map(c=>JSON.stringify(c)).join(',\n')+'\n]\n';try{await navigator.clipboard.writeText(t);open(REPO+'/edit/main/docs/data/categories.json','_blank','noopener');toast('已複製，請在 GitHub 頁面全選後貼上')}catch{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:'application/json'}));a.download='categories.json';a.click();toast('無法存取剪貼簿，已改為下載 categories.json')}}};
+document.addEventListener('mousemove',e=>{const g=e.target.closest?.('[data-tip]'),t=$('#tip');if(!g){t.style.opacity=0;return}t.textContent=g.dataset.tip;t.style.opacity=1;t.style.left=Math.max(6,Math.min(e.clientX+14,innerWidth-t.offsetWidth-8))+'px';t.style.top=(e.clientY>60?e.clientY-46:e.clientY+20)+'px'});
+history.scrollRestoration='manual';addEventListener('hashchange',onRoute);
+(async()=>{try{
+  const[c,o,r,x,ev,cats,d,p]=await Promise.all([get('cases.json'),get('official_stats.json'),get('recommendations.json'),get('context.json'),get('events.json',[]),get('categories.json',[]),get('disputes.json',null),get('candidates.json',null)]);
+  const RANK={'僅反映問題':0,'已聯繫平台客服':1,'申請退費或爭議款':2,'申訴消保單位':3},byUrl={};c.cases.forEach(k=>k.sources.forEach(s=>byUrl[s.u]=k.id));
+  const mk=(z,o)=>({id:z.id,date:z.date,platform:z.platform,category:z.category,stage:z.stage_reached||z.stage,sr:RANK[z.stage_reached||z.stage]||0,outcome:z.outcome,url:z.url,reply:'',cust:[],caseId:byUrl[z.url],...o});
+  Object.assign(D,{cases:c.cases,compiled:c.compiled_at,off:o,recs:r,ctx:x,events:ev,pub:cats,cats:store.get('cats',null)||structuredClone(cats),meta:d,pmeta:p,all:[...(d?.records||[]).map(z=>mk(z,{src:'商店評論',place:z.source,title:'',text:z.content,reply:z.reply,reply_date:z.reply_date,rating:z.rating})),...(p?.records||[]).map(z=>mk(z,{src:z.source==='PTT'?'PTT 討論':'新聞',place:z.place,title:z.title,text:z.excerpt||''}))].sort((a,b)=>b.date.localeCompare(a.date))});
+  mergeOwn();$('#stamp').innerHTML=`資料期間<br>${rocDate(D.meta?.window?.[0]||'2024-01-01')} 至 ${rocDate(REF())}<br>更新於 ${D.meta?rocDate(D.meta.updated_at.slice(0,10))+D.meta.updated_at.slice(10):''}`;
+  $('#foot').textContent='研究分析用途，非政府機關官方網站。內容整理自公開資料，不代表對特定業者之違法認定。如需申訴，請洽行政院消費者保護會。';onRoute()
+}catch(e){$('#main').innerHTML='<h1>資料載入失敗</h1><p>請重新整理頁面。若以檔案直接開啟，請改用網頁伺服器瀏覽。</p>';console.error(e)}})();
