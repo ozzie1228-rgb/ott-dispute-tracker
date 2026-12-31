@@ -115,3 +115,4 @@ dialog{border:0;padding:0;margin:0 0 0 auto;height:100dvh;max-height:none;width:
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 
 .acts.fld{display:flex;align-items:center}
+.strip tbody th,.strip thead th:first-child,.strip thead td:first-child{position:sticky;left:0;background:#fff;z-index:2;padding-right:10px}
