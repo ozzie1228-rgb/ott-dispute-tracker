@@ -1,11 +1,12 @@
 {
-"updated_at": "2026-12-31 16:15",
+"rules_version": 3,
+"updated_at": "2026-12-31 16:26",
 "window": [
 "2024-01-01",
 "2026-12-31"
 ],
-"total_count": 670,
-"added_last_run": 670,
+"total_count": 622,
+"added_last_run": 622,
 "coverage": {
 "Netflix|Google Play": {
 "status": "正常",
@@ -16,10 +17,7 @@
 "checked_at": "2026-12-31"
 },
 "Netflix|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -32,10 +30,7 @@
 "checked_at": "2026-12-31"
 },
 "Disney+|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -48,10 +43,7 @@
 "checked_at": "2026-12-31"
 },
 "HBO Max|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -64,10 +56,7 @@
 "checked_at": "2026-12-31"
 },
 "Prime Video|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -80,10 +69,7 @@
 "checked_at": "2026-12-31"
 },
 "愛奇藝 iQIYI|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -96,10 +82,7 @@
 "checked_at": "2026-12-31"
 },
 "WeTV|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -112,10 +95,7 @@
 "checked_at": "2026-12-31"
 },
 "LINE TV|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -128,10 +108,7 @@
 "checked_at": "2026-12-31"
 },
 "KKTV|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -144,10 +121,7 @@
 "checked_at": "2026-12-31"
 },
 "friDay影音|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -160,10 +134,7 @@
 "checked_at": "2026-12-31"
 },
 "Hami Video|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -176,10 +147,7 @@
 "checked_at": "2026-12-31"
 },
 "MyVideo|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -192,10 +160,7 @@
 "checked_at": "2026-12-31"
 },
 "LiTV|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -208,10 +173,7 @@
 "checked_at": "2026-12-31"
 },
 "CATCHPLAY+|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -224,10 +186,7 @@
 "checked_at": "2026-12-31"
 },
 "巴哈姆特動畫瘋|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -240,10 +199,7 @@
 "checked_at": "2026-12-31"
 },
 "愛爾達 ELTA.tv|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -256,10 +212,7 @@
 "checked_at": "2026-12-31"
 },
 "Magic Hour／GP+|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 },
@@ -272,10 +225,7 @@
 "checked_at": "2026-12-31"
 },
 "四季線上|App Store": {
-"status": "正常",
-"complete_to_floor": true,
-"earliest": "",
-"latest": "",
+"status": "無回傳",
 "scanned": 0,
 "checked_at": "2026-12-31"
 }
@@ -1138,26 +1088,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_7b3fbca0-9a71-4daa-b32a-a87be6bc8d3c",
-"date": "2026-12-16",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "分類不夠明確 不好找影片 想看的又沒有 之前取消付費 暫停 會員資格保留三個月 …",
-"method": "規則",
-"content": "分類不夠明確 不好找影片 想看的又沒有 之前取消付費 暫停 會員資格保留三個月 後 沒明確提醒又強制收費",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_037968e5-bcf9-453e-b960-1be23faee334",
 "date": "2026-12-15",
 "platform": "Disney+",
@@ -1178,26 +1108,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_1d76ef00-f555-4dcd-a22a-bff646021fdc",
-"date": "2026-12-14",
-"platform": "friDay影音",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "真的很擾民。為什麼取消還要去電信公司用。讓不知情的人白白被收了一年的費用。看都沒…",
-"method": "規則",
-"content": "真的很擾民。為什麼取消還要去電信公司用。讓不知情的人白白被收了一年的費用。看都沒看。都已經跑一趟取消了。還是不給人取消照常收費。到底要投訴你們還是電信人員，firday 拒絕往來戶。氣死",
-"reply": "很抱歉造成困擾，如有收費上的問題, 建議來電客服，讓我們協助您處理！ 0800-058-885(免費) 遠傳手機直撥 888(免費) 市話撥 449-5888(市話計費) *市話請直撥不加區碼，手機撥打請加 02。",
-"reply_date": "2026-12-15",
-"url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_c2f39e80-9c84-4e10-b131-ebbfe10e79ec",
 "date": "2026-12-13",
 "platform": "MyVideo",
@@ -1216,26 +1126,6 @@
 "reply": "您好，由於透過評論無法確認您的帳號細節，若仍需要幫助，請再透過[ MyVideo APP →客服中心→我要發問]與我們聯繫，謝謝。",
 "reply_date": "2026-12-16",
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_e7bdb415-8d62-4862-b295-844a2e769310",
-"date": "2026-12-10",
-"platform": "愛奇藝 iQIYI",
-"source": "Google Play",
-"rating": 1,
-"category": "自動續訂",
-"tags": [
-"自動續訂"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "取消訂閱點可以取消？自動續費後冇法取消訂閱",
-"method": "規則",
-"content": "取消訂閱點可以取消？自動續費後冇法取消訂閱",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_2374b5d2-d34b-4994-bdc4-0132d1b23b39",
@@ -1622,26 +1512,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_858e6cca-8ba2-427b-ac25-258eb9dd79bc",
-"date": "2026-10-21",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 2,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "無法進入訂閱畫面，想取消訂閱，請問怎麼處理?",
-"method": "規則",
-"content": "無法進入訂閱畫面，想取消訂閱，請問怎麼處理?",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_66b4f8d2-0ab2-4393-81a0-9faa607024c2",
 "date": "2026-10-21",
 "platform": "friDay影音",
@@ -1662,74 +1532,13 @@
 "url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_5edc2dc6-64ad-4691-84a8-ea70f6b6cf0f",
-"date": "2026-10-18",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "蠻爛的 原本想訂閱一個月看蘭香如故而已 結果給我綁定半年 當時也選標準方案而已 …",
-"method": "規則",
-"content": "蠻爛的 原本想訂閱一個月看蘭香如故而已 結果給我綁定半年 當時也選標準方案而已 說隨時可以取消 結果是可以取消 但還是要付半年的錢 跟詐騙一樣 還是Netflix 好點",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_89a9ef6a-ae7c-4fdb-9862-22e804e3c9dd",
-"date": "2026-10-16",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "退費機制不明確",
-"tags": [
-"退費機制不明確"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "完全睇唔到任何影片，只知被扣款，快還錢！",
-"method": "規則",
-"content": "完全睇唔到任何影片，只知被扣款，快還錢！",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_059c2830-f438-4fe2-b64d-dd8ce98e6eb0",
-"date": "2026-10-12",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "爛死了。騙錢的東西",
-"method": "規則",
-"content": "爛死了。騙錢的東西",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_afd27def-6329-49e6-a8fc-6c5e8a6e159d",
 "date": "2026-10-11",
 "platform": "Hami Video",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "自動續訂",
 "tags": [
-"取消訂閱障礙",
 "自動續訂",
 "退費機制不明確"
 ],
@@ -1824,26 +1633,6 @@
 "reply": "尊敬的 Yi Qi Ho 你好，我們理解你在觀看HBO Max時會遇到影片不清晰的困擾，以及提供節目的反饋。\n\n對於你在觀賞 HBO Max 時所帶來的困擾我們感到非常抱歉，同時也非常感謝你所提供的意見以及反饋，請放心我們將會協助你。請你點擊這個鏈接 https://help.hbomax.com/hk-zh/appreview/Index，並提供你的 Google Play Store 用戶名 - Yi Qi Ho，讓我們為你做跟進一步的幫助。\n\n如若有其它建議，你也可以透過 https://help.hbomax.com/hk-zh/Feedback/index 與我們分享，我們將會提交給相關部門進行優化。\n\n謝謝你的支持與諒解！- HBO Max 客服團隊",
 "reply_date": "2026-10-06",
 "url": "https://play.google.com/store/apps/details?id=com.wbd.stream&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_ff249559-6407-4174-9d27-df6947b471a4",
-"date": "2026-10-01",
-"platform": "Prime Video",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "剛辦帳號，服了費就被鎖，還不給申訴解鎖，垃圾到不行",
-"method": "規則",
-"content": "剛辦帳號，服了費就被鎖，還不給申訴解鎖，垃圾到不行",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.amazon.avod.thirdpartyclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_c9bf232f-3a00-41f4-b41e-ff65ad73c84b",
@@ -1993,8 +1782,7 @@
 "rating": 1,
 "category": "內容變更下架",
 "tags": [
-"內容變更下架",
-"其他消費爭議"
+"內容變更下架"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -2488,26 +2276,6 @@
 "url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_9735de58-0fdd-44c8-b7e0-830ecf52e6e9",
-"date": "2026-07-11",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 2,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "系統一直問我要不要升級方案， 已經點不需要了， 還給我自動升級成多人方案！ 然後…",
-"method": "規則",
-"content": "系統一直問我要不要升級方案， 已經點不需要了， 還給我自動升級成多人方案！ 然後調回原本方案的連結找老半天找不到，直接取消訂閱了！",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_fc7c648b-98b0-4b17-9df4-511d61100ffe",
 "date": "2026-07-07",
 "platform": "Disney+",
@@ -2526,26 +2294,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_cb117555-c73b-4f0f-8ff3-275aaea0ac7a",
-"date": "2026-07-07",
-"platform": "friDay影音",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "影片根本跑不出來騙錢還我199×12",
-"method": "規則",
-"content": "影片根本跑不出來騙錢還我199×12",
-"reply": "您好, 如有使用上的問題, 建議來電客服，讓我們協助您處理，謝謝您！ 0800-058-885(免費) 遠傳手機直撥 888(免費) 市話撥 449-5888(市話計費) *市話請直撥不加區碼，手機撥打請加 02。",
-"reply_date": "2026-07-08",
-"url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_666912e0-d917-4dfa-b9fa-ad0177b03ef4",
@@ -2653,9 +2401,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "其他消費爭議",
 "tags": [
-"取消訂閱障礙",
 "其他消費爭議"
 ],
 "stage_reached": "僅反映問題",
@@ -2696,8 +2443,7 @@
 "rating": 1,
 "category": "取消訂閱障礙",
 "tags": [
-"取消訂閱障礙",
-"其他消費爭議"
+"取消訂閱障礙"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -2768,26 +2514,6 @@
 "reply": "很抱歉對您造成的困擾，您可以透過 iQIYI APP 進行【意見反映】，會有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2026-06-10",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_36cfe855-6720-45d6-b2ba-8475eec6b43f",
-"date": "2026-06-01",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "沒辦法退訂很奇怪.電信業者說不行要到app去退，找了一堆帳號就是沒有netfli…",
-"method": "規則",
-"content": "沒辦法退訂很奇怪.電信業者說不行要到app去退，找了一堆帳號就是沒有netflix的選項。",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_50182d21-bf22-4331-ae9a-98275496a613",
@@ -3361,8 +3087,7 @@
 "rating": 1,
 "category": "退費機制不明確",
 "tags": [
-"退費機制不明確",
-"其他消費爭議"
+"退費機制不明確"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -3421,9 +3146,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "其他消費爭議",
 "tags": [
-"取消訂閱障礙",
 "其他消費爭議"
 ],
 "stage_reached": "僅反映問題",
@@ -3604,8 +3328,7 @@
 "rating": 1,
 "category": "退費機制不明確",
 "tags": [
-"退費機制不明確",
-"其他消費爭議"
+"退費機制不明確"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -3960,26 +3683,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_b39ac84b-ecfa-4530-ae11-e3f79a78cd66",
-"date": "2026-01-29",
-"platform": "Prime Video",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "有想看的影片訂閱.收費只能登入一次看了一集，後面要看在登入就一直出現帳號有問題，…",
-"method": "規則",
-"content": "有想看的影片訂閱.收費只能登入一次看了一集，後面要看在登入就一直出現帳號有問題，手機帳號沒問題都收到OTP 也輸入沒有問題，最後卻顯示帳號被鎖，看一級被收170的費用，還鎖帳號，變向騙錢",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.amazon.avod.thirdpartyclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_4995c6a8-9803-4d87-9296-07304f6c6480",
 "date": "2026-01-29",
 "platform": "Netflix",
@@ -3998,46 +3701,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_d66ae0f5-ffee-43a1-897c-a9c62054dedc",
-"date": "2026-01-28",
-"platform": "Prime Video",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "畫面很暗，無法改善 取消訂閱後不會保存當月的訂閱，會直接失去訂閱",
-"method": "規則",
-"content": "畫面很暗，無法改善 取消訂閱後不會保存當月的訂閱，會直接失去訂閱",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.amazon.avod.thirdpartyclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_beb815e9-8848-4728-b1fd-876bfde89265",
-"date": "2026-01-28",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "已聯繫平台客服",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "2年前下載的，因為家裡有買，用分享器，我自己本身沒有購買，只是下載用家裡帳號看而…",
-"method": "規則",
-"content": "2年前下載的，因為家裡有買，用分享器，我自己本身沒有購買，只是下載用家裡帳號看而已，但後來沒有再使用了，至少超過1年以上都沒用。沒想到我上個月的帳單突然多2790？？？ 去電話門市尋問才知道我在12月20號在完全不知情的情況下，而且完全沒有開app的去買東西的狀況下被該系統強制購買這麼昂貴的會費？？？😡😡😡🤬🤬🤬 根本是詐騙",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_b2e78953-d80c-42ec-8cb9-be704ed09d4d",
@@ -4078,26 +3741,6 @@
 "reply": "部份頻道因版權規範或暫無合作計畫，感謝您的評論。",
 "reply_date": "2023-01-30",
 "url": "https://play.google.com/store/apps/details?id=tv.fourgtv.mobile&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_93a34078-0c3b-44eb-a64d-9e993eecc1c9",
-"date": "2026-01-23",
-"platform": "愛奇藝 iQIYI",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "申請退費或爭議款",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "這個App我只是下載看了內容就刪除了，並且沒有看過任何劇集。他們就強行透過銀行轉…",
-"method": "規則",
-"content": "這個App我只是下載看了內容就刪除了，並且沒有看過任何劇集。他們就強行透過銀行轉帳收了我381.78的錢。這真奇怪？他們怎樣計算出來的？這不是透過網絡明搶嗎？我的確只是在手機無意中下載了這個App很快就刪除了，如要看劇集在手機有什麼好看？我為什麼不用電腦上網慢慢看？店大欺人，除便在網絡上搶、騙錢。😡😡😡",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_fc9cb764-1ef0-4fef-bcd2-139911437691",
@@ -4168,8 +3811,7 @@
 "rating": 1,
 "category": "內容變更下架",
 "tags": [
-"內容變更下架",
-"其他消費爭議"
+"內容變更下架"
 ],
 "stage_reached": "已聯繫平台客服",
 "outcome": "未揭露",
@@ -4287,9 +3929,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 3,
-"category": "取消訂閱障礙",
+"category": "退費機制不明確",
 "tags": [
-"取消訂閱障礙",
 "退費機制不明確"
 ],
 "stage_reached": "僅反映問題",
@@ -4341,46 +3982,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_0bb94334-a7e3-43ea-97d1-44bffcbabac8",
-"date": "2025-12-25",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "我用最高級的可以四人同看，明明我這邊才3人在看，整天要我立即啟用在額外加人頭費用…",
-"method": "規則",
-"content": "我用最高級的可以四人同看，明明我這邊才3人在看，整天要我立即啟用在額外加人頭費用是怎樣！詐騙集團！ 騙到我現在才發現我家人被套路多繳1年多的費用",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_151e1e0b-3fff-442f-b677-cb278f503863",
-"date": "2025-12-23",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "不能直接設計略過介紹嗎？ 還要在那邊一直按！ 明明就沒人在看， 時不時在顯示多個…",
-"method": "規則",
-"content": "不能直接設計略過介紹嗎？ 還要在那邊一直按！ 明明就沒人在看， 時不時在顯示多個瀏覽器觀賞， 是在騙錢嗎？",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_271b593f-994f-4e26-be9c-f53966a33541",
@@ -4544,26 +4145,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_f0dbef24-0dac-47b9-9d6a-d44f17c9054c",
-"date": "2025-11-28",
-"platform": "MyVideo",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "付了豪華月租費，影片無法播放，爛。馬上退租，",
-"method": "規則",
-"content": "付了豪華月租費，影片無法播放，爛。馬上退租，",
-"reply": "您好，透過評論無法得知您使用的帳號，若仍需要幫助，請再透過[ MyVideo APP →客服中心→我要發問]與我們聯繫，謝謝。",
-"reply_date": "2025-12-05",
-"url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_66ef00ee-3bc5-436e-a96e-66d72e42be22",
 "date": "2025-11-28",
 "platform": "Hami Video",
@@ -4571,8 +4152,7 @@
 "rating": 1,
 "category": "自動續訂",
 "tags": [
-"自動續訂",
-"其他消費爭議"
+"自動續訂"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -4603,26 +4183,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_bd0570d0-2b92-4b26-a4d7-8f313a5a82c0",
-"date": "2025-11-25",
-"platform": "愛奇藝 iQIYI",
-"source": "Google Play",
-"rating": 1,
-"category": "自動續訂",
-"tags": [
-"自動續訂"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "我想請問，我之前原本是以每月續期個動扣款，但我在11月中，購買了VIP的年咭$3…",
-"method": "規則",
-"content": "我想請問，我之前原本是以每月續期個動扣款，但我在11月中，購買了VIP的年咭$318.優惠，註明:到期不會自動續費的。 但我看到該App註有，如是原本是自動每月扣款賬户，是需要停止該訂閱，但我取消後自動續期扣款後，祇看見及收到多次e-mail說此訂閱會在原本1 1月27到期取消停止訂閱，說要在到期前，再次按訂閱扣费，才能繼續提供服務。 但我付了年費$318，祈是見到程式內是改了(2026年)11月27日到期續費，我Goole管理賬户內，但沒有顯示到年咭的其他資料，我覺得很亂，究竟本月11月27日會否就停止我此App的服務，沒有清楚的通知，令我感覺很煩",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_6bec3986-508f-42bc-8a4e-824eb27f8805",
@@ -5050,8 +4610,9 @@
 "platform": "愛奇藝 iQIYI",
 "source": "Google Play",
 "rating": 1,
-"category": "自動續訂",
+"category": "取消訂閱障礙",
 "tags": [
+"取消訂閱障礙",
 "自動續訂"
 ],
 "stage_reached": "僅反映問題",
@@ -5110,9 +4671,8 @@
 "platform": "Magic Hour／GP+",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "自動續訂",
 "tags": [
-"取消訂閱障礙",
 "自動續訂"
 ],
 "stage_reached": "僅反映問題",
@@ -5174,8 +4734,7 @@
 "category": "自動續訂",
 "tags": [
 "自動續訂",
-"退費機制不明確",
-"其他消費爭議"
+"退費機制不明確"
 ],
 "stage_reached": "申請退費或爭議款",
 "outcome": "消費者稱遭拒退",
@@ -5206,26 +4765,6 @@
 "reply": "很抱歉對您造成的困擾，您可選擇加入 iQIYI 黃金會員，即可享有跳廣告權益。若您在使用中遇到其他問題，歡迎透過 iQIYI APP 進行【意見反映】，會\n有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2025-10-13",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_04520d2e-1564-415e-b385-fff7a4dcb674",
-"date": "2025-10-04",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "又話免費程式實際上就係收錢、是否欺騙？",
-"method": "規則",
-"content": "又話免費程式實際上就係收錢、是否欺騙？",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_2dcf04ee-7f16-48e8-ba56-8e8f6a4f8f74",
@@ -5633,46 +5172,6 @@
 "url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_843e7552-df89-47cb-b41c-6bb593d09780",
-"date": "2025-08-25",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "退費機制不明確",
-"tags": [
-"退費機制不明確"
-],
-"stage_reached": "申請退費或爭議款",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "付年費後，電視初時首3個月睇是正常，現在睇唔到，登入後loading跟住冇嘢睇，…",
-"method": "規則",
-"content": "付年費後，電視初時首3個月睇是正常，現在睇唔到，登入後loading跟住冇嘢睇，我要求退款。",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_564245db-cb53-4a9d-ab86-3150e54df708",
-"date": "2025-08-23",
-"platform": "friDay影音",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "真的爛爆，史上最爛，完全就是騙錢軟體！用電視看的時候跳出「有券可用」，我還以為是…",
-"method": "規則",
-"content": "真的爛爆，史上最爛，完全就是騙錢軟體！用電視看的時候跳出「有券可用」，我還以為是免費的，結果一點就直接播，完全沒顯示要付錢，超賤。 最後收到帳單才知道每次用都要錢，笑死，乾脆直接去當詐騙集團算了。",
-"reply": "您好, 若有使用上的問題，請來電客服0800-058-885(免費) /遠傳手機直撥 888(免費)/市話撥 449-5888(市話計費, 市話請直撥不加區碼，手機撥打請加 02)，讓我們協助您！",
-"reply_date": "2025-08-23",
-"url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_78986b15-aac3-41fb-8517-5012cae78661",
 "date": "2025-08-22",
 "platform": "MyVideo",
@@ -5711,26 +5210,6 @@
 "reply": "很抱歉對您造成的困擾，您可以透過 iQIYI APP 進行【意見反映】，會有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2025-08-16",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_d56cfdaa-f333-464b-916f-051e9e0b4961",
-"date": "2025-08-20",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "已聯繫平台客服",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "非常爛，隨意扣款，無法申訴，客服完全不理會問題，只會一直關閉對話，所以消費者根本…",
-"method": "規則",
-"content": "非常爛，隨意扣款，無法申訴，客服完全不理會問題，只會一直關閉對話，所以消費者根本投訴無門",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_cac03593-f3b0-4e91-8788-72231a171edb",
@@ -6072,26 +5551,6 @@
 "reply": "很抱歉對您造成的困擾，為了提供您更優質的影片觀賞與服務質量，我們會不斷努力，請您持續關注！若您在使用中遇到其他問題，歡迎透過 iQIYI\nAPP 進行【意見反映】，會有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2025-07-26",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_93be1d65-8fdd-4d2f-a57b-21667a760736",
-"date": "2025-07-21",
-"platform": "friDay影音",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "超級爛的app騙錢的爛東西，每個月浪費199元，集到點數要兌換觀看影片時，確認兌…",
-"method": "規則",
-"content": "超級爛的app騙錢的爛東西，每個月浪費199元，集到點數要兌換觀看影片時，確認兌換的按鍵故意設定在右下角，被手機原本的回上頁鍵擋住，導致不能按兌換鍵，那我幹嘛浪費錢集點數，要不是手機綁約不然早就退掉，明年合約到期絕不續約退掉。還不如去大陸的網頁可以看更多影片還免費的。",
-"reply": "您好, 針對三星手機的softkey問題, 請更新APP版本 6.3.153.1!!!",
-"reply_date": "2025-07-23",
-"url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_d90cc83b-a0a6-449e-99d8-f23283b730e2",
@@ -6966,9 +6425,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "其他消費爭議",
 "tags": [
-"取消訂閱障礙",
 "其他消費爭議"
 ],
 "stage_reached": "僅反映問題",
@@ -7084,26 +6542,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_dbfef54f-143b-471a-ad10-840bfed07a73",
-"date": "2025-05-03",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "手機為什麼點不開app，一片漆黑，在騙錢哦",
-"method": "規則",
-"content": "手機為什麼點不開app，一片漆黑，在騙錢哦",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_27b9ca63-2423-4045-8ae2-f0d78a4f7e73",
 "date": "2025-05-02",
 "platform": "WeTV",
@@ -7122,6 +6560,26 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
+},
+{
+"id": "gp_bb155e34-6490-4160-928c-bd509929b7b9",
+"date": "2025-04-30",
+"platform": "LINE TV",
+"source": "Google Play",
+"rating": 3,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "由GOOGLE PLAY訂購LINE TV要如何退訂？",
+"method": "規則",
+"content": "由GOOGLE PLAY訂購LINE TV要如何退訂？",
+"reply": "",
+"reply_date": "",
+"url": "https://play.google.com/store/apps/details?id=com.chocolabs.app.chocotv&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_aaefcb0d-49d7-4d99-bd90-74df6fc86956",
@@ -7426,24 +6884,24 @@
 "url": "https://play.google.com/store/apps/details?id=com.litv.mobile.gp.litv&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_c3691ef7-a06c-4664-8a19-dbb6ceae859a",
-"date": "2025-04-05",
-"platform": "愛奇藝 iQIYI",
+"id": "gp_61096ce2-2468-4c7d-a24f-99ede8482943",
+"date": "2025-04-06",
+"platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "內容變更下架",
+"category": "取消訂閱障礙",
 "tags": [
-"內容變更下架"
+"取消訂閱障礙"
 ],
-"stage_reached": "已聯繫平台客服",
+"stage_reached": "僅反映問題",
 "outcome": "未揭露",
 "has_full_process": false,
-"summary": "付費VIP按暫停播放會跳出廣告，可以不要這麼垃圾嗎？ 回覆的人眼睛瞎了嗎？都加入…",
+"summary": "如何取消訂閱，每個月都扣款",
 "method": "規則",
-"content": "付費VIP按暫停播放會跳出廣告，可以不要這麼垃圾嗎？ 回覆的人眼睛瞎了嗎？都加入VIP了還要加什麼VIP？",
-"reply": "您好，非常抱歉帶來不便。您可以訂閱成為VIP，VIP除了影片無廣告，還可以享受影片搶先看、和1080P高畫質，請您繼續體驗喔!謝謝您!若您肯定我們的努力，請不吝給予5顆星鼓勵。我們將繼續努力為您提供更好的內容及服務。",
-"reply_date": "2021-01-11",
-"url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
+"content": "如何取消訂閱，每個月都扣款",
+"reply": "",
+"reply_date": "",
+"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_dd974be1-305f-461c-9c00-f6a575020bed",
@@ -7608,6 +7066,26 @@
 "url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
+"id": "gp_97592f7c-9ba5-45ce-92c1-70e6e889ab1c",
+"date": "2025-03-15",
+"platform": "HBO Max",
+"source": "Google Play",
+"rating": 2,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "請問要如何取消訂閱？",
+"method": "規則",
+"content": "請問要如何取消訂閱？",
+"reply": "親愛的用戶您好，非常遺憾得知您有意要取消您的訂閱。\n您可以點擊此鏈接 https://help.max.com/hk-zh/Answer/Detail/000002526 根據文章內的步驟進行取消訂閱的操作。\n希望在不久的將來，我們能夠再次為您服務。\n如果您還有其他的疑問，您可以隨時聯繫我們的客服團隊，我們非常樂意為您服務。謝謝。\n-Max 客服團隊",
+"reply_date": "2025-03-15",
+"url": "https://play.google.com/store/apps/details?id=com.wbd.stream&hl=zh_TW&gl=TW"
+},
+{
 "id": "gp_225be4c3-b34c-438e-9440-8b214ac78b47",
 "date": "2025-03-13",
 "platform": "四季線上",
@@ -7655,8 +7133,7 @@
 "rating": 1,
 "category": "自動續訂",
 "tags": [
-"自動續訂",
-"其他消費爭議"
+"自動續訂"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -7815,9 +7292,8 @@
 "platform": "四季線上",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "自動續訂",
 "tags": [
-"取消訂閱障礙",
 "自動續訂"
 ],
 "stage_reached": "僅反映問題",
@@ -7972,26 +7448,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_56eb9820-a74e-4667-b21f-8174f6862c95",
-"date": "2025-02-12",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "突然不支援，是在騙錢嗎？",
-"method": "規則",
-"content": "突然不支援，是在騙錢嗎？",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_e742018a-9412-4a81-9f67-0e4632f52be2",
 "date": "2025-02-09",
 "platform": "愛奇藝 iQIYI",
@@ -8010,26 +7466,6 @@
 "reply": "很抱歉對您造成的困擾，您可以透過 iQIYI APP 進行【意見反映】，會有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2025-03-07",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_6e065ddd-25d6-4599-8ed1-162e25977904",
-"date": "2025-02-08",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "更換手機後，新手機就無法使用該帳號，即便把舊手機的帳號登出也無用，感覺被騙錢！",
-"method": "規則",
-"content": "更換手機後，新手機就無法使用該帳號，即便把舊手機的帳號登出也無用，感覺被騙錢！",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_219acc12-d30b-4e3a-be22-11a2610c6fa5",
@@ -8341,8 +7777,7 @@
 "rating": 1,
 "category": "價格調整",
 "tags": [
-"價格調整",
-"其他消費爭議"
+"價格調整"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
@@ -8618,26 +8053,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_5a8e5982-7b7b-4549-8143-402d63563070",
-"date": "2025-01-01",
-"platform": "WeTV",
-"source": "Google Play",
-"rating": 1,
-"category": "自動續訂",
-"tags": [
-"自動續訂"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "千其唔好安裝及購買！亂收費用之後又不比VIP比人！我會唱衰你公司及叫身邊的人不安…",
-"method": "規則",
-"content": "千其唔好安裝及購買！亂收費用之後又不比VIP比人！我會唱衰你公司及叫身邊的人不安裝 爛鬼app",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_66bfc6ca-1267-48c3-ba39-19e0ee87891c",
 "date": "2024-12-31",
 "platform": "Magic Hour／GP+",
@@ -8738,6 +8153,26 @@
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
+"id": "gp_d4c43c95-4fa6-4431-b9dc-f1d373188462",
+"date": "2024-12-25",
+"platform": "愛奇藝 iQIYI",
+"source": "Google Play",
+"rating": 2,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "如何取消訂閱，每個月小額付款240元",
+"method": "規則",
+"content": "如何取消訂閱，每個月小額付款240元",
+"reply": "",
+"reply_date": "",
+"url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
+},
+{
 "id": "gp_d78ede68-a993-4bd6-b2f6-5b47f3ce1cc1",
 "date": "2024-12-23",
 "platform": "WeTV",
@@ -8763,9 +8198,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "其他消費爭議",
 "tags": [
-"取消訂閱障礙",
 "其他消費爭議"
 ],
 "stage_reached": "僅反映問題",
@@ -8904,8 +8338,9 @@
 "platform": "Magic Hour／GP+",
 "source": "Google Play",
 "rating": 1,
-"category": "自動續訂",
+"category": "取消訂閱障礙",
 "tags": [
+"取消訂閱障礙",
 "自動續訂",
 "其他消費爭議"
 ],
@@ -9246,26 +8681,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_61c20319-d547-4370-8d88-a3f1c71ef93d",
-"date": "2024-11-24",
-"platform": "Hami Video",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "說是免費看直播，結果騙人下載+註冊後給你搞一個過期無法用，限額還一堆話術，天才詐…",
-"method": "規則",
-"content": "說是免費看直播，結果騙人下載+註冊後給你搞一個過期無法用，限額還一堆話術，天才詐騙王國",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.cht.ottPlayer&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_58ed660c-1ef4-4f27-9659-dcd9605769ce",
 "date": "2024-11-24",
 "platform": "Hami Video",
@@ -9284,26 +8699,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.cht.ottPlayer&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_1f1d3387-61ed-47f6-ba65-d42ad5b707bd",
-"date": "2024-11-24",
-"platform": "Disney+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "在Google TV上面根本無法使用買月租根本是騙錢啊",
-"method": "規則",
-"content": "在Google TV上面根本無法使用買月租根本是騙錢啊",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_eac126b5-6046-4513-b837-dc603f3b55dc",
@@ -9515,9 +8910,8 @@
 "platform": "Netflix",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "其他消費爭議",
 "tags": [
-"取消訂閱障礙",
 "其他消費爭議"
 ],
 "stage_reached": "僅反映問題",
@@ -9590,26 +8984,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_c7f4b527-246a-44bc-b271-27c34212b68c",
-"date": "2024-11-14",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "他屬於引導式騙人，只給你一組訂票號碼另一組要訂購他們才會給真的不要為了免費或是低…",
-"method": "規則",
-"content": "他屬於引導式騙人，只給你一組訂票號碼另一組要訂購他們才會給真的不要為了免費或是低價的電影票而來下載,說好的免費不是要消費才能獲得免費，那樣就不叫免費好嗎？這樣還不算欺騙嗎？",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-11-14",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_880c4d2e-94bb-4761-b1b4-cb221161a7d7",
@@ -9792,66 +9166,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_6953f74f-19ba-43db-b7c0-dd86827db498",
-"date": "2024-11-04",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "很爛，去查新聞都可以看到連高嘉瑜都上當。 用廉價電影票，讓你加入會員，沒有即時取…",
-"method": "規則",
-"content": "很爛，去查新聞都可以看到連高嘉瑜都上當。 用廉價電影票，讓你加入會員，沒有即時取消就扣款。",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您",
-"reply_date": "2024-11-14",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_3503b3b8-6e05-4328-ba31-140cf14e980b",
-"date": "2024-11-04",
-"platform": "LiTV",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "已聯繫平台客服",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "就是因為你們系統不能播放 才會退訂又訂購 不修正也不優化系統 自認自己都沒問題 …",
-"method": "規則",
-"content": "就是因為你們系統不能播放 才會退訂又訂購 不修正也不優化系統 自認自己都沒問題 都推給消費者自己去處理 要怪消費者沒有等你們隔天上班在處理嗎？怪我自己活該退訂嗎？請問晚上不能看 要怎麼打客服聯繫？你們怎麼證明不是自己系統的問題？晚上不能看要怎麼聯繫客服呢？你們客服當下又不能及時打通電話 結果客服回我說請等到明天客服聯繫再說 但你們聯繫已經是隔天下午的事情 那這段不能收看的問題你要怎麼調查說為什麼不能看？你要如何證明自己的系統沒問題呢？只會說要消費者等客服打電話來 拜託等你們打來都隔天了 那我一個晚上不能看時你要如何證明不是你們系統出問題呢？通通都是消費者不自己等待客服打電話的錯！",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.litv.mobile.gp.litv&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_d0c001d9-aa67-428a-8d24-f0aff5506597",
-"date": "2024-11-02",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 2,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "電影更新週期，確是拿老片上架，10～20年前都有，會不會太欺騙消費者呢！？請檢討…",
-"method": "規則",
-"content": "電影更新週期，確是拿老片上架，10～20年前都有，會不會太欺騙消費者呢！？請檢討改善。",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_ce1ab752-0930-4f2d-b2fa-fd9d4b589c7f",
 "date": "2024-11-02",
 "platform": "LINE TV",
@@ -9955,26 +9269,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_f844327d-3086-4072-a574-2ebcf5476347",
-"date": "2024-10-27",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "既然我已經花錢購買這個軟體 為什麼看得電影都很老舊 這個軟體是騙錢的嗎？",
-"method": "規則",
-"content": "既然我已經花錢購買這個軟體 為什麼看得電影都很老舊 這個軟體是騙錢的嗎？",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_e735b91f-d038-42d9-8a67-39cc5503119d",
 "date": "2024-10-27",
 "platform": "Disney+",
@@ -9993,26 +9287,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_b8efd1e0-987f-4117-9392-246d4ccd84d3",
-"date": "2024-10-25",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "退訂還繼續收款，詐騙啊",
-"method": "規則",
-"content": "退訂還繼續收款，詐騙啊",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_4b429b4f-2c6b-427c-964c-e6ececeb7ac8",
@@ -10461,26 +9735,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_75031c5b-b150-4d0a-9381-08b17149347f",
-"date": "2024-09-19",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "那我再問你們，已經過了首映日期的票券為什麼還可以用你們的點數購買並可以去超商付錢…",
-"method": "規則",
-"content": "那我再問你們，已經過了首映日期的票券為什麼還可以用你們的點數購買並可以去超商付錢購買？這不是詐欺是什麼？ 已經過期不能去電影院看的票還開放讓人購買這樣對嗎？",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。也可隨時自行取消MAGIC HOUR Premium續訂，取消續訂方式於APP及官網都有QA說明。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您",
-"reply_date": "2024-09-18",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_4556e808-f2d0-4eed-98ef-9bff406fa9a8",
 "date": "2024-09-19",
 "platform": "Magic Hour／GP+",
@@ -10600,26 +9854,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_644f4c54-4c5b-4c82-a536-1a97d7dab41b",
-"date": "2024-09-11",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "非常爛來騙錢的一個平台，請消費者注意",
-"method": "規則",
-"content": "非常爛來騙錢的一個平台，請消費者注意",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-09-11",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_e16bdf91-f433-446a-980c-e337ea60977d",
@@ -10842,26 +10076,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_cdb847c9-2851-4bf1-a4c6-038fde252b71",
-"date": "2024-08-29",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "自行續訂 破爛詐騙軟體",
-"method": "規則",
-"content": "自行續訂 破爛詐騙軟體",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-09-02",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_398dc032-8fbf-46de-a378-ca4a9b7d24d7",
@@ -11145,6 +10359,26 @@
 "reply": "當日收視爆量導致影響收視的狀況，目前平台處已對Hami系統完成優化確保容納更多用戶收視，造成不便敬請見諒。",
 "reply_date": "2024-08-14",
 "url": "https://play.google.com/store/apps/details?id=com.cht.ottPlayer&hl=zh_TW&gl=TW"
+},
+{
+"id": "gp_714ee6b6-280e-49ee-9f97-59ae013ad0fb",
+"date": "2024-08-14",
+"platform": "Magic Hour／GP+",
+"source": "Google Play",
+"rating": 1,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "如何取消付費會員",
+"method": "規則",
+"content": "如何取消付費會員",
+"reply": "您好，您可隨時自行取消MAGIC HOUR Premium續訂，取消續訂方式於APP及官網都有QA說明。",
+"reply_date": "2024-08-21",
+"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_6b1cccc5-97b4-45fe-b3ea-9ec3622e6b1c",
@@ -11731,26 +10965,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.cht.ottPlayer&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_1236ed47-dda1-46cb-8ab0-7bf13dd686e0",
-"date": "2024-08-04",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "哈哈哈哈哈哈哈有夠難用 騙錢軟體",
-"method": "規則",
-"content": "哈哈哈哈哈哈哈有夠難用 騙錢軟體",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-08-04",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_f30e7d5e-f83a-4977-a441-f7c46cff6b39",
 "date": "2024-08-03",
 "platform": "Magic Hour／GP+",
@@ -11839,9 +11053,8 @@
 "platform": "Magic Hour／GP+",
 "source": "Google Play",
 "rating": 1,
-"category": "取消訂閱障礙",
+"category": "退費機制不明確",
 "tags": [
-"取消訂閱障礙",
 "退費機制不明確"
 ],
 "stage_reached": "已聯繫平台客服",
@@ -12258,26 +11471,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.cht.ottPlayer&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_3ec0b0b6-09df-425b-92ba-00fc83abe0ee",
-"date": "2024-08-01",
-"platform": "LINE TV",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "特地進來留言。貼圖任務根本在騙！看了好幾個任務要求的影片至少都六分鐘以上了竟然還…",
-"method": "規則",
-"content": "特地進來留言。貼圖任務根本在騙！看了好幾個任務要求的影片至少都六分鐘以上了竟然還完成不了。回到貼圖小舖也一樣不能下載，什麼破爛東西，我寧願繼續花錢看Netflix也不要這種惡意欺騙的程式占空間。",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.chocolabs.app.chocotv&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_2f756ec9-0be5-455b-bd96-e5aff33c8bd8",
 "date": "2024-08-01",
 "platform": "Hami Video",
@@ -12494,26 +11687,6 @@
 "summary": "扣款不會先告知嗎？跟小偷什麼兩樣？只為了看一部劇所以試用一個月，後面要再扣款不用…",
 "method": "規則",
 "content": "扣款不會先告知嗎？跟小偷什麼兩樣？只為了看一部劇所以試用一個月，後面要再扣款不用先告知嗎？我一收到通知就要求退款結果不讓退！什麼道理我就問",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_77bd5e5f-6684-4ad7-b862-60eda7651a78",
-"date": "2024-07-26",
-"platform": "MyVideo",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "要小心，明明有看片金可以用，看影片付款時卻設小陷阱，沒選看片金系統直接扣你電話費…",
-"method": "規則",
-"content": "要小心，明明有看片金可以用，看影片付款時卻設小陷阱，沒選看片金系統直接扣你電話費，申訴也沒用，訂購myvideo真的要很小心",
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
@@ -12861,64 +12034,24 @@
 "url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_7e397be6-de0c-42e9-a69d-602a64dab36e",
-"date": "2024-07-05",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "無法認證手機，請幫忙處理 ，不要只是回報給公司，或你們會改進，而且卡都刷了！這樣…",
-"method": "規則",
-"content": "無法認證手機，請幫忙處理 ，不要只是回報給公司，或你們會改進，而且卡都刷了！這樣很像被騙錢！！！謝謝",
-"reply": "您好，驗證或使用上若有遇到問題，歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-08-01",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_5306a010-c3b2-4ba9-8b22-32609cf786e3",
-"date": "2024-07-05",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "已聯繫平台客服",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "晚上八點多透過FB宣傳網頁付款買了優惠票，購票完成信件說明ibon取票的序號需下…",
-"method": "規則",
-"content": "晚上八點多透過FB宣傳網頁付款買了優惠票，購票完成信件說明ibon取票的序號需下載App才能取得，下載完APP一直顯示網路連線異常，也無法取得序號取票，一般購票確認信件就可以提供的取票序號，非得要人下載APP取得就算了，結果號稱最大的電影社群APP在晚上八點多無法使用，寫信給客服這時間也不可能馬上回覆解決，很傻眼耶！拿不到序號也無法取票去看電影，感覺被騙錢了",
-"reply": "您好，當時APP在進行更新，目前已可正常使用，使用上若有遇到問題，歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-08-01",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_72fa02f9-fb8b-422c-8872-818db0c178d7",
+"id": "gp_432dc420-ca88-4e36-86ef-d45f3ee78bc3",
 "date": "2024-07-02",
-"platform": "LiTV",
+"platform": "四季線上",
 "source": "Google Play",
-"rating": 2,
-"category": "內容變更下架",
+"rating": 3,
+"category": "取消訂閱障礙",
 "tags": [
-"內容變更下架"
+"取消訂閱障礙"
 ],
 "stage_reached": "僅反映問題",
 "outcome": "未揭露",
 "has_full_process": false,
-"summary": "請問電視頻道的整套看，怎麼暫停播放跟快轉或快退？",
+"summary": "中華電信扣款的用戶如何退租？",
 "method": "規則",
-"content": "請問電視頻道的整套看，怎麼暫停播放跟快轉或快退？",
-"reply": "您好，「電視頻道」跟一般收看傳統電視頻道一樣無法快轉或倒退、暫停。如要觀看【整套看】的內容，建議可至「隨選影片區」搜尋該影片播放，這樣就可以快轉或倒退、暫停播放喔！",
-"reply_date": "2024-07-09",
-"url": "https://play.google.com/store/apps/details?id=com.litv.mobile.gp.litv&hl=zh_TW&gl=TW"
+"content": "中華電信扣款的用戶如何退租？",
+"reply": "您好，請您在客服時間週一至週五：10:00~19:00提供您的會員帳號及扣款設備寄到客服信箱 [電子郵件已遮蔽]-8601-8068。感謝~",
+"reply_date": "2024-07-02",
+"url": "https://play.google.com/store/apps/details?id=tv.fourgtv.mobile&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_fa6010ea-3286-4d12-a6d2-7a775f862b70",
@@ -13122,26 +12255,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_47b01af3-74e8-4834-8808-741f40e6178e",
-"date": "2024-06-08",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "騙錢絕對不要付錢買",
-"method": "規則",
-"content": "騙錢絕對不要付錢買",
-"reply": "您好，所有您購買的品項都有在您購買過程中明確告知所有購買品項，並經過您的同意後由您付款，從未有欺騙之情事。若您使用上有遇到問題，或不清楚的地方，也歡迎來信客服，將會有專人盡快為您處理，謝謝您！",
-"reply_date": "2024-08-01",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_daf28523-59b1-4e80-9fdf-daf89dff1e09",
 "date": "2024-06-07",
 "platform": "Magic Hour／GP+",
@@ -13321,27 +12434,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_b615758d-6992-4527-8a02-60fd318ae4a0",
-"date": "2024-06-01",
-"platform": "Magic Hour／GP+",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙",
-"其他消費爭議"
-],
-"stage_reached": "已聯繫平台客服",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "不好用!!! 剛註冊就收到很多詐騙電話。手機認證一直有問題，還搞到跑去跟電信業者…",
-"method": "規則",
-"content": "不好用!!! 剛註冊就收到很多詐騙電話。手機認證一直有問題，還搞到跑去跟電信業者確認，才知道是app的問題。app沒有取消訂單的功能，會員能購買的票數在app上也不會顯示。等到後來發現只能買一張票，另一張還得用別的票價買，想取消訂單也沒有取消功能。發信請客服處理，還被數落說:要確認看電影再買票。(當初就是決定要看這部電影才上app買票的，只是沒想到只能買1張，ap上也沒提示或顯示會員有限定的購買張數)。網上廣告說加入會員買1張票送1張，最後發現點數根本換不到同場次的電影票，限制也多。真的整體觀感很不好~",
-"reply": "我們絕不會主動撥打電話給會員！近來電信詐騙事件層出不窮，行騙手法不斷更新。\n依據媒體報導，本公司以外的其他線上售票系統、影城會員系統及商城購物平台，\n近期已發生多起遭駭客入侵會員資料遭詐騙集團非法使用的事件，如您使用的密碼是常用密碼，\n或與其他影城、商城平台是共用密碼，建議您盡快修改密碼，以維護您的權益。也謝謝您的告知，我們會再加強宣導！",
-"reply_date": "2024-06-07",
-"url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_31e6e081-3dd8-4d72-a32f-15e183121b68",
@@ -13605,26 +12697,6 @@
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_a6a38963-0770-46e7-9393-b83e881c79f4",
-"date": "2024-04-08",
-"platform": "MyVideo",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "我是好幾年客戶 應為改了我電視不支援這平台 只有聲音沒有影像 所以我退租",
-"method": "規則",
-"content": "我是好幾年客戶 應為改了我電視不支援這平台 只有聲音沒有影像 所以我退租",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_044f031d-478d-4544-abb0-9cae37170e22",
 "date": "2024-04-08",
 "platform": "KKTV",
@@ -13862,26 +12934,6 @@
 "summary": "嗯...兩顆星你們自己心裡有數吧？ 搞了個額外成員付費，操作錯誤還不能取消...…",
 "method": "規則",
 "content": "嗯...兩顆星你們自己心裡有數吧？ 搞了個額外成員付費，操作錯誤還不能取消.... 其實你們可以很直接老老實實的跟YouTube 一樣，就明白了當的說，要增加訂閱的費用就好了。 偏偏搞這樣的小動作反而讓人不爽，放著不管還阻擋人觀看，那我就取消訂閱吧！ 沒錯，少我一個不會怎樣！但就看看這次你們這個小動作會少訂閱多少人。 雖然過了兩天後，你們大概發現問題了，不會強制阻擋了。 但是我已經在用YouTube 看了，還有Disney 。 所以等我之後YouTube 跟Disney，看到沒東西看了，然後你們又有出我想看的，我在訂閱吧！ 另外，我就是故意提你們的對手，YouTube跟Disney的！順便讓你們知道訂閱他們，取消你們的。 誰叫你們要先搞小動作，讓我不爽。",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_4fd85bbc-1fb6-4e0c-8a27-051101c97f68",
-"date": "2024-03-23",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "我的手機不支援HDR? 我用S23 Ultra 我用Note 10可以 然後S2…",
-"method": "規則",
-"content": "我的手機不支援HDR? 我用S23 Ultra 我用Note 10可以 然後S23不能，我購買的是最高級的方案，你們這樣算不算詐騙啊！",
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
@@ -14190,26 +13242,6 @@
 "url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
-"id": "gp_8458d7ba-7cfa-4cfb-9d9d-b978bcff3746",
-"date": "2024-02-11",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "取消訂閱障礙",
-"tags": [
-"取消訂閱障礙"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "無法取消信用卡訊息，已經取消續訂，還會突然訂閱",
-"method": "規則",
-"content": "無法取消信用卡訊息，已經取消續訂，還會突然訂閱",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
 "id": "gp_c1e7c991-ae31-483a-87ac-9fd0840c945b",
 "date": "2024-02-07",
 "platform": "Netflix",
@@ -14225,46 +13257,6 @@
 "summary": "我自己訂閱的帳號然後我不能看是三小 什麼叫作手機要認證同居住戶 然後認證過後還只…",
 "method": "規則",
 "content": "我自己訂閱的帳號然後我不能看是三小 什麼叫作手機要認證同居住戶 然後認證過後還只能14天是怎樣 要錢也不是這樣欸 我自己有三隻手機 那你是不是三隻手機都要收費",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_89b0beef-5abd-49eb-b5a9-bb70a40d9806",
-"date": "2024-02-06",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "根本進不去，付錢詐騙嗎？",
-"method": "規則",
-"content": "根本進不去，付錢詐騙嗎？",
-"reply": "",
-"reply_date": "",
-"url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_f9f11dd6-5e72-49dd-bacf-79bf7d8b866c",
-"date": "2024-02-04",
-"platform": "Netflix",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "騙錢垃圾 用WiFi數據也看不到片 只會說播放影片發生問題",
-"method": "規則",
-"content": "騙錢垃圾 用WiFi數據也看不到片 只會說播放影片發生問題",
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
@@ -14388,26 +13380,6 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
-},
-{
-"id": "gp_c5ad53ff-fe9d-488b-b572-a885c1404593",
-"date": "2024-01-24",
-"platform": "KKTV",
-"source": "Google Play",
-"rating": 1,
-"category": "其他消費爭議",
-"tags": [
-"其他消費爭議"
-],
-"stage_reached": "僅反映問題",
-"outcome": "未揭露",
-"has_full_process": false,
-"summary": "說填問卷送七天vip，填完後啥都沒有，詐欺欸",
-"method": "規則",
-"content": "說填問卷送七天vip，填完後啥都沒有，詐欺欸",
-"reply": "您好，為了能盡快釐清問題， 請透過服務中心：https://kktvhelp.zendesk.com/hc/zh-tw/requests/new『提交請求』，提供您的 KKTV 帳號及問題描述給我們，客服團隊將儘速查詢確認，謝謝。",
-"reply_date": "2024-01-25",
-"url": "https://play.google.com/store/apps/details?id=com.kktv.kktv&hl=zh_TW&gl=TW"
 },
 {
 "id": "gp_de7b64e1-d64c-439e-a5b4-68130822423d",
