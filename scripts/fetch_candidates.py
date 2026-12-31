@@ -113,7 +113,7 @@ def ptt_article(href):
     b = re.split(r'<div class="push">|<span class="f2">※ (?:發信站|文章網址)', m[1])[0]
     b = re.sub(r'<div class="article-metaline.*?</div>', " ", b, flags=re.S)
     b = re.sub(r'<span class="f[26]">.*?</span>', " ", b, flags=re.S)       # 引言
-    return strip(b).split("Sent from")[0]
+    return re.sub(r"[\s-]+$", "", strip(b).split("Sent from")[0])
 
 
 def excerpt(text, n=110):

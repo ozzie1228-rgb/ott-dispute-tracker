@@ -12,7 +12,7 @@ a{color:var(--mid);text-underline-offset:3px}
 nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-left:auto}
 nav a{color:#cfe2e2;text-decoration:none;padding:18px 12px 15px;white-space:nowrap;border-bottom:3px solid transparent;font-size:15px}
 nav a:hover{color:#fff}nav a[aria-current]{color:#fff;border-color:#e7a56f;font-weight:700}
-main{padding-top:40px;padding-bottom:72px;outline:0;min-height:70vh}
+main.wrap{padding-top:40px;padding-bottom:72px;outline:0;min-height:70vh}
 h1{font-size:30px;line-height:1.4;margin:0 0 10px;letter-spacing:.01em;text-wrap:balance;max-width:24em}
 h2{font-size:21px;line-height:1.5;margin:52px 0 6px}
 h3{font-size:16.5px;margin:0 0 4px;line-height:1.6}
@@ -70,12 +70,12 @@ dl{margin:0;font-size:14.5px}dt{color:var(--mute);font-size:13.5px;margin-top:10
 .rec{display:grid;grid-template-columns:3.4em 1fr;gap:12px;padding:24px 0;border-bottom:1px solid var(--line)}
 .rec .no{font-weight:700;color:var(--mark);font-size:18px}.rec dl{display:grid;grid-template-columns:6.4em 1fr;gap:6px 12px;margin-top:8px}.rec dt{margin:0;font-size:14px}
 .rv{border-bottom:1px solid var(--line);padding:14px 0}.rv p{margin:4px 0;font-size:15px;max-width:60em}.rv .m{font-size:13.5px;color:var(--mute)}.rv blockquote{margin:6px 0 0;padding:8px 14px;background:var(--soft);font-size:14px;border-radius:5px}
-.pick{display:grid;grid-template-columns:4.6em 1fr;gap:10px}.ck{display:flex;gap:6px;align-items:start;font-size:14px;cursor:pointer;padding-top:2px}.ck input{width:20px;height:20px;accent-color:var(--mid)}.on{color:var(--deep);font-weight:700}.off{color:#6f7f80;text-decoration:line-through}
+.pick{display:grid;grid-template-columns:4.6em 1fr;gap:10px}.ck{display:flex;gap:6px;align-items:start;font-size:14px;cursor:pointer;padding-top:2px}.ck input{width:20px;height:20px;accent-color:var(--mid)}.on{color:var(--deep);font-weight:700}
 .pager{display:flex;gap:10px;align-items:center;margin-top:16px;font-size:14.5px}
-.foot{border-top:1px solid var(--line);padding-top:18px;padding-bottom:36px;font-size:13.5px;color:var(--mute)}
+.foot.wrap{border-top:1px solid var(--line);padding-top:18px;padding-bottom:36px;font-size:13.5px;color:var(--mute)}
 #tip{position:fixed;z-index:9;background:var(--ink);color:#fff;font-size:13.5px;padding:6px 10px;border-radius:5px;pointer-events:none;opacity:0;white-space:pre-line}
 .empty{padding:28px 0;color:var(--mute)}
-@media(max-width:860px){.wrap{padding:0 16px}.bar{display:block;padding-top:10px}nav{margin:0 -16px;padding:0 8px}nav a{padding:10px 9px 9px}h1{font-size:25px}.figs{grid-template-columns:1fr 1fr}.figs>div:nth-child(3){padding-left:0;border-left:0}.figs>div:nth-child(n+3){border-top:1px solid var(--line)}.cols,.body{grid-template-columns:1fr;gap:18px}.body{margin-left:0}
+@media(max-width:860px){.wrap{padding:0 16px}.bar{display:block;padding-top:10px}main.wrap{padding-top:26px}nav{margin:0 -16px;padding:0 8px}nav a{padding:10px 9px 9px}h1{font-size:25px}.figs{grid-template-columns:1fr 1fr}.figs>div:nth-child(3){padding-left:0;border-left:0}.figs>div:nth-child(n+3){border-top:1px solid var(--line)}.cols,.body{grid-template-columns:1fr;gap:18px}.body{margin-left:0}
 .case summary{grid-template-columns:1fr auto;gap:2px 10px}.case summary .t{grid-column:1/-1;grid-row:2}.case summary .dt{display:none}.flow{grid-template-columns:1fr;gap:6px}.flow li,.flow li:first-child{clip-path:none;margin:0;border-radius:6px;padding:12px 16px}.filters label,.filters select,.filters input[type=search]{width:100%}.filters label{flex:1 1 44%}.rec{grid-template-columns:1fr;gap:2px}.rec dl{grid-template-columns:1fr;gap:0}.rec dt{margin-top:8px}.bars li{grid-template-columns:38% 1fr 5.4em;gap:8px}html{scroll-padding-top:110px}}
-@media print{.top,.filters,.pager,.foot,button,.btn{display:none!important}main{padding:0}.case,.rec,table{break-inside:avoid}body{font-size:11pt}}
+@media print{.top,.filters,.pager,.foot,button,.btn{display:none!important}main.wrap{padding:0}.case,.rec,table{break-inside:avoid}body{font-size:11pt}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
