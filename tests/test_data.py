@@ -44,6 +44,20 @@ class Official(unittest.TestCase):
         self.assertEqual(parse(p.rows), (["2026-01"], {"臺北市": [8], "新北市": [2]}))
 
 
+class Counting(unittest.TestCase):
+    def test_rerun_is_idempotent(self):
+        from fetch_and_classify import count_new
+        for src in ("Google Play", "App Store"):
+            rows = [{"id": "a", "date": "2026-10-04"}, {"id": "b", "date": "2026-09-01"}]
+            sc, ct = {}, {}
+            count_new(src, "k", rows, {}, sc, ct)
+            for _ in range(3):
+                count_new(src, "k", rows, {"latest": "2026-10-04"}, sc, ct)
+            self.assertEqual(sum(sc["k"].values()), 2, src)
+            count_new(src, "k", [{"id": "c", "date": "2026-10-04"}, *rows], {"latest": "2026-10-04"}, sc, ct)
+            self.assertEqual(sum(sc["k"].values()), 3, src)
+
+
 class Data(unittest.TestCase):
     def test_cases(self):
         d, recs = load("cases.json"), {r["id"] for r in load("recommendations.json")}

@@ -22,6 +22,7 @@ TPE = timezone(timedelta(hours=8))
 OUT = Path(__file__).resolve().parent.parent / "docs" / "data"
 JSON_PATH, CSV_PATH = OUT / "disputes.json", OUT / "disputes.csv"
 YEARS_BACK = 3
+SCAN_VERSION = 2                                       # 計數方式改版時加 1，會重新掃描
 CAP = int(os.getenv("MAX_REVIEWS_PER_APP", "12000"))   # 單一平台單次掃描上限
 OVERLAP_DAYS = 14                                      # 增量更新時往回重疊的天數
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-2.5-flash")
@@ -112,6 +113,11 @@ def app_store(term: str, since: datetime):
     rows = []
     for page in range(1, 11):
         feed = get_json(f"https://itunes.apple.com/tw/rss/customerreviews/page={page}/id={app['trackId']}/sortby=mostrecent/json")
+        for _ in range(3):                                  # 來源常間歇回傳空白，重試
+            if feed.get("feed", {}).get("entry"):
+                break
+            time.sleep(1.5)
+            feed = get_json(f"https://itunes.apple.com/tw/rss/customerreviews/page={page}/id={app['trackId']}/sortby=mostrecent/json")
         entries = feed.get("feed", {}).get("entry", [])
         entries = entries if isinstance(entries, list) else [entries]
         entries = [e for e in entries if "im:rating" in e]
@@ -125,6 +131,29 @@ def app_store(term: str, since: datetime):
                          "content": f'{e["title"]["label"]}。{e["content"]["label"]}'.strip(), "reply": "", "reply_date": ""})
         time.sleep(0.4)
     return rows, app["trackId"]
+
+
+def count_new(source, key, rows, prev, scanned, counted):
+    """累計各月掃描則數，確保重複執行不會重複計數。
+
+    App Store：保存全部已計 ID。Google Play：評論量大，只保存「最新一日」的 ID，
+    之後僅計入較新日期，或同日但未計過者。
+    """
+    from collections import Counter as C
+    if source == "App Store":
+        done, tally = counted.setdefault(key, set()), scanned.setdefault(key, C())
+        for r in rows:
+            if r["id"] not in done:
+                done.add(r["id"])
+                tally[r["date"][:7]] += 1
+        return
+    edge, last = counted.get(key, set()), prev.get("latest", "")
+    tally = scanned.setdefault(key, C()) if last else scanned.__setitem__(key, C()) or scanned[key]
+    for r in rows:
+        if r["date"] > last or (r["date"] == last and r["id"] not in edge):
+            tally[r["date"][:7]] += 1
+    newest = max([last, *(r["date"] for r in rows)])
+    counted[key] = {r["id"] for r in rows if r["date"] == newest} | (edge if newest == last else set())
 
 
 def make_llm():
@@ -152,22 +181,22 @@ def main():
     now = datetime.now(TPE)
     floor = datetime(now.year - YEARS_BACK + 1, 1, 1)      # 近三個完整年度（例：2026 年執行 → 自 2024-01-01）
     db = load()
-    if db.get("rules_version") != VERSION:                 # 規則改版：重新掃描全部期間
-        db = {**db, "coverage": {}, "scanned_by_month": {}, "recent_ids": [],
+    if (db.get("rules_version"), db.get("scan_version")) != (VERSION, SCAN_VERSION):                 # 規則改版：重新掃描全部期間
+        db = {**db, "coverage": {}, "scanned_by_month": {}, "counted_ids": {},
               "records": [r for r in db.get("records", []) if r.get("method") == "LLM"]}
     records = {r["id"]: r for r in db.get("records", [])}
     coverage = db.get("coverage", {})
     scanned = {k: Counter(v) for k, v in db.get("scanned_by_month", {}).items()}
-    seen_ids = set(db.get("recent_ids", []))
+    counted = {k: set(v) for k, v in db.get("counted_ids", {}).items()}
     llm, llm_used, added, ok = make_llm(), 0, 0, 0
-    recent_cut = (now - timedelta(days=OVERLAP_DAYS + 7)).strftime("%Y-%m-%d")
-    recent_ids = {}
 
     for platform, (gp, as_term) in APPS.items():
         for source in ("Google Play", "App Store"):
             key = f"{platform}|{source}"
             prev = coverage.get(key, {})
             full_before = prev.get("complete_to_floor") and prev.get("latest")
+            if source == "App Store":
+                full_before = False                         # 來源時有時無且只給近期評論，每次全抓、以 ID 去重
             since = max(floor, datetime.fromisoformat(prev["latest"]) - timedelta(days=OVERLAP_DAYS)) if full_before else floor
             try:
                 if source == "Google Play":
@@ -183,13 +212,8 @@ def main():
                 continue
             ok += 1
             hit = 0
-            if not full_before:
-                scanned[key] = Counter()                    # 回溯未完成者整段重算，避免重複計數
+            count_new(source, key, rows, prev if full_before else {}, scanned, counted)
             for r in rows:
-                if r["date"] >= recent_cut:
-                    recent_ids[r["id"]] = r["date"]
-                if not full_before or (r["id"] not in seen_ids and r["date"] >= prev["latest"]):
-                    scanned[key][r["date"][:7]] += 1
                 if r["rating"] > 3 or len(r["content"]) < 8:
                     continue
                 text = mask(r["content"])
@@ -224,7 +248,7 @@ def main():
                 continue
             coverage[key] = {
                 "status": "正常", "complete_to_floor": bool(complete) if source == "Google Play" else True,
-                "earliest": min([d for d in [prev.get("earliest") if full_before else None, *dates] if d], default=""),
+                "earliest": min([d for d in [prev.get("earliest") if full_before or source == "App Store" else None, *dates] if d], default=""),
                 "latest": max([d for d in [prev.get("latest"), *dates] if d], default=""),
                 "scanned": sum(scanned.get(key, Counter()).values()), "checked_at": now.strftime("%Y-%m-%d")}
             print(f"[完成] {key}: 本次掃描 {len(rows)}，命中 {hit}，回溯完整={complete}")
@@ -234,10 +258,10 @@ def main():
     floor_s = floor.strftime("%Y-%m-%d")
     recs = sorted((r for r in records.values() if r["date"] >= floor_s), key=lambda r: (r["date"], r["id"]), reverse=True)
     OUT.mkdir(parents=True, exist_ok=True)
-    payload = {"rules_version": VERSION, "updated_at": now.strftime("%Y-%m-%d %H:%M"), "window": [floor_s, now.strftime("%Y-%m-%d")],
+    payload = {"rules_version": VERSION, "scan_version": SCAN_VERSION, "updated_at": now.strftime("%Y-%m-%d %H:%M"), "window": [floor_s, now.strftime("%Y-%m-%d")],
                "total_count": len(recs), "added_last_run": added, "coverage": coverage,
                "scanned_by_month": {k: dict(sorted(v.items())) for k, v in scanned.items()},
-               "recent_ids": sorted(recent_ids), "records": recs}
+               "counted_ids": {k: sorted(v) for k, v in counted.items()}, "records": recs}
     JSON_PATH.write_text(json.dumps(payload, ensure_ascii=False, indent=0), encoding="utf-8")
     fields = ["id", "date", "platform", "source", "rating", "category", "tags", "stage_reached", "outcome", "has_full_process",
               "method", "summary", "content", "reply", "reply_date", "url"]
