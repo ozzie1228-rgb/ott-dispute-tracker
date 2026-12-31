@@ -1,0 +1,50 @@
+name: 自動更新爭議資料
+
+on:
+  schedule:
+    - cron: "23 22 * * *"        # 每日 06:23（台灣時間）
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/update_data.yml"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-data
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: 分類規則與資料檢核
+        run: python -m unittest discover -s tests -v
+      - name: 更新官方統計（行政院消保會）
+        run: python scripts/fetch_official.py
+      - name: 抓取並分類評論
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL || 'gemini-2.5-flash' }}
+        run: python scripts/fetch_and_classify.py
+      - name: 更新候選案例池（PTT、新聞）
+        run: python scripts/fetch_candidates.py
+      - name: 更新後檢核
+        run: python -m unittest discover -s tests
+      - name: 提交更新
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/
+          if git diff --staged --quiet; then echo "無變動"; exit 0; fi
+          git commit -m "data: 自動更新 $(TZ=Asia/Taipei date +'%Y-%m-%d')"
+          git pull --rebase origin main
+          git push
