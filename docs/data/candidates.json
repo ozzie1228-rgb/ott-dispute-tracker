@@ -1,12 +1,12 @@
 {
 "rules_version": 3,
-"updated_at": "2026-12-31 16:28",
-"added_last_run": 129,
+"updated_at": "2026-12-31 16:54",
+"added_last_run": 1,
 "status": {
 "PTT": {
 "ok": true,
 "found": 3021,
-"fetched": 1982,
+"fetched": 0,
 "pending": 0,
 "error": ""
 },
@@ -4133,6 +4133,23 @@
 ],
 "score": 0,
 "url": "https://www.ptt.cc/bbs/OTT/M.1763648691.A.3C6.html"
+},
+{
+"id": "news:家屬訂閱愛奇藝會員25年河南男崩潰求退費只比房貸少5年",
+"date": "2025-12-29",
+"source": "新聞",
+"place": "香港01",
+"platform": "愛奇藝 iQIYI",
+"title": "家屬訂閱愛奇藝會員25年 河南男崩潰求退費：只比房貸少5年",
+"excerpt": "",
+"category": "退費機制不明確",
+"stage": "僅反映問題",
+"outcome": "未揭露",
+"signals": [
+"起因"
+],
+"score": 0,
+"url": "https://news.google.com/rss/articles/CBMinANBVV95cUxPNVVVU3VNQ0pGVi1MZXAyMXJUMzMxTi1tMzJiMVRGTDRST2xuZUhpellmQ2FzWkc2eUgwUEtxUloxUXh2YjVTSm0zVEtvT3JXVkljT3RhdE5xZl9lSWgxNEJIVWRRMGFuT05keFJYaFNXdzZlT0ZHMzdPZ1pHd2MtSU9JUGtjT3hCUHdPMlVycmtMai1XZ29URkYyTXdHbmxDWUJBdEU0WndYSFktbFpDZnpZTlBCcFlnc1FybDVxNnpUcG9uS2ZuZnduMFN5NXVQYW5GcFJ0RWs0WW9MM2JfQVhiLVBYa3NLVjhVLTNZeWltNmxVUWxYV2pZbUNUNUgxXzl6SEJ5VFpLb05oeDRBODlJa0prX3REV25GMmVfNlRDWFRKM3FtMlpfNEVPbHU4TEwwQTY0QXpVT3VOT1lJblpKajlVaVRNQm9mSnZNVUhJQWdPUzhDdy1hQ0hyVl90UXhCdXFwYm9oemt1UEJ2VWlzSFMwV0pFTVZlb2hNUzRUeEFWUTVHdW85SEcxdE1oWkRCYjRJT1dUQVdz?oc=5"
 },
 {
 "id": "news:OTT漲價潮意外帶動剪線族回流凱擘攜手韓KT深化內容護城河",

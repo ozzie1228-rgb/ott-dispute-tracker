@@ -1,12 +1,12 @@
 {
 "rules_version": 3,
-"updated_at": "2026-12-31 16:26",
+"updated_at": "2026-12-31 16:54",
 "window": [
 "2024-01-01",
 "2026-12-31"
 ],
-"total_count": 622,
-"added_last_run": 622,
+"total_count": 640,
+"added_last_run": 18,
 "coverage": {
 "Netflix|Google Play": {
 "status": "正常",
@@ -17,8 +17,11 @@
 "checked_at": "2026-12-31"
 },
 "Netflix|App Store": {
-"status": "無回傳",
-"scanned": 0,
+"status": "正常",
+"complete_to_floor": true,
+"earliest": "2026-11-21",
+"latest": "2026-12-28",
+"scanned": 50,
 "checked_at": "2026-12-31"
 },
 "Disney+|Google Play": {
@@ -30,8 +33,11 @@
 "checked_at": "2026-12-31"
 },
 "Disney+|App Store": {
-"status": "無回傳",
-"scanned": 0,
+"status": "正常",
+"complete_to_floor": true,
+"earliest": "2026-10-08",
+"latest": "2026-12-29",
+"scanned": 50,
 "checked_at": "2026-12-31"
 },
 "HBO Max|Google Play": {
@@ -95,8 +101,11 @@
 "checked_at": "2026-12-31"
 },
 "LINE TV|App Store": {
-"status": "無回傳",
-"scanned": 0,
+"status": "正常",
+"complete_to_floor": true,
+"earliest": "2026-01-25",
+"latest": "2026-12-27",
+"scanned": 150,
 "checked_at": "2026-12-31"
 },
 "KKTV|Google Play": {
@@ -104,7 +113,7 @@
 "complete_to_floor": true,
 "earliest": "2024-01-10",
 "latest": "2026-10-04",
-"scanned": 204,
+"scanned": 205,
 "checked_at": "2026-12-31"
 },
 "KKTV|App Store": {
@@ -186,8 +195,11 @@
 "checked_at": "2026-12-31"
 },
 "巴哈姆特動畫瘋|App Store": {
-"status": "無回傳",
-"scanned": 0,
+"status": "正常",
+"complete_to_floor": true,
+"earliest": "2026-09-02",
+"latest": "2026-12-19",
+"scanned": 50,
 "checked_at": "2026-12-31"
 },
 "愛爾達 ELTA.tv|Google Play": {
@@ -225,8 +237,11 @@
 "checked_at": "2026-12-31"
 },
 "四季線上|App Store": {
-"status": "無回傳",
-"scanned": 0,
+"status": "正常",
+"complete_to_floor": true,
+"earliest": "2024-06-05",
+"latest": "2026-12-28",
+"scanned": 50,
 "checked_at": "2026-12-31"
 }
 },
@@ -269,7 +284,10 @@
 "2026-11": 65,
 "2026-12": 65
 },
-"Netflix|App Store": {},
+"Netflix|App Store": {
+"2026-11": 12,
+"2026-12": 38
+},
 "Disney+|Google Play": {
 "2024-01": 47,
 "2024-02": 51,
@@ -308,7 +326,11 @@
 "2026-11": 27,
 "2026-12": 15
 },
-"Disney+|App Store": {},
+"Disney+|App Store": {
+"2026-10": 14,
+"2026-11": 19,
+"2026-12": 17
+},
 "HBO Max|Google Play": {
 "2024-01": 1,
 "2024-06": 1,
@@ -496,7 +518,20 @@
 "2026-11": 11,
 "2026-12": 11
 },
-"LINE TV|App Store": {},
+"LINE TV|App Store": {
+"2026-01": 5,
+"2026-02": 21,
+"2026-03": 9,
+"2026-04": 11,
+"2026-05": 19,
+"2026-06": 5,
+"2026-07": 14,
+"2026-08": 14,
+"2026-09": 7,
+"2026-10": 18,
+"2026-11": 10,
+"2026-12": 17
+},
 "KKTV|Google Play": {
 "2024-01": 15,
 "2024-02": 14,
@@ -522,7 +557,7 @@
 "2026-04": 1,
 "2026-06": 1,
 "2026-08": 1,
-"2026-10": 1
+"2026-10": 2
 },
 "KKTV|App Store": {},
 "friDay影音|Google Play": {
@@ -757,7 +792,12 @@
 "2026-11": 90,
 "2026-12": 68
 },
-"巴哈姆特動畫瘋|App Store": {},
+"巴哈姆特動畫瘋|App Store": {
+"2026-09": 13,
+"2026-10": 12,
+"2026-11": 11,
+"2026-12": 14
+},
 "愛爾達 ELTA.tv|Google Play": {
 "2026-02": 192,
 "2026-03": 75,
@@ -849,11 +889,95 @@
 "2026-11": 3,
 "2026-12": 2
 },
-"四季線上|App Store": {}
+"四季線上|App Store": {
+"2024-06": 2,
+"2024-07": 3,
+"2024-08": 1,
+"2024-12": 6,
+"2025-01": 3,
+"2025-02": 2,
+"2025-03": 4,
+"2025-05": 4,
+"2025-07": 2,
+"2025-09": 1,
+"2025-10": 3,
+"2025-11": 2,
+"2026-01": 2,
+"2026-02": 1,
+"2026-04": 1,
+"2026-05": 3,
+"2026-07": 3,
+"2026-08": 1,
+"2026-09": 3,
+"2026-11": 1,
+"2026-12": 2
+}
 },
 "recent_ids": [
+"as_14895020867",
+"as_14895191707",
+"as_14899574891",
+"as_14899755333",
+"as_14903153715",
+"as_14903190269",
+"as_14903496212",
+"as_14904105478",
+"as_14905942266",
+"as_14908224880",
+"as_14908387527",
+"as_14910444822",
+"as_14910947483",
+"as_14912237073",
+"as_14916783071",
+"as_14922766074",
+"as_14923513597",
+"as_14925608973",
+"as_14926329880",
+"as_14926829416",
+"as_14927214791",
+"as_14931527209",
+"as_14933095875",
+"as_14933515137",
+"as_14934931593",
+"as_14935085947",
+"as_14935407888",
+"as_14935608088",
+"as_14936175845",
+"as_14936787425",
+"as_14937134718",
+"as_14937510955",
+"as_14938823789",
+"as_14939414823",
+"as_14940219210",
+"as_14940602406",
+"as_14941039570",
+"as_14941287547",
+"as_14943549293",
+"as_14944195961",
+"as_14944663936",
+"as_14947941016",
+"as_14947975818",
+"as_14948277793",
+"as_14951685938",
+"as_14955183138",
+"as_14956130174",
+"as_14956420506",
+"as_14957570577",
+"as_14959495104",
+"as_14961085049",
+"as_14961403828",
+"as_14961455726",
+"as_14962041405",
+"as_14964023691",
+"as_14964613835",
+"as_14964819112",
+"as_14966108358",
+"as_14966168753",
+"as_14967416118",
+"as_14969368546",
+"as_14971998295",
+"as_14973665790",
 "gp_00f8ebc5-b910-496a-8bd7-f7462798ffeb",
-"gp_022f6db2-a577-4ebf-899d-0c43e14c0bb1",
 "gp_037968e5-bcf9-453e-b960-1be23faee334",
 "gp_0448bbe6-aeca-4b17-be30-bf40964ce8b6",
 "gp_05479f8b-a5b0-4165-9360-21598833c994",
@@ -870,7 +994,6 @@
 "gp_158fc64d-6221-4798-9ad0-01a55e5c8f02",
 "gp_15dd06fb-f200-455b-b1d7-7dc5319aa692",
 "gp_18ca5852-25ab-4ea5-8fea-f2ad5a183be2",
-"gp_18d972c6-9481-40c1-9363-3a65f6f4f0e2",
 "gp_190c4e97-f927-4388-a783-c5e9c5c9a4c1",
 "gp_1b713b76-e75a-41c4-917a-4a6f648bc40c",
 "gp_1b7e3d65-3f3a-46cd-ad95-e6353d00d58b",
@@ -878,28 +1001,20 @@
 "gp_1c0ef461-849b-4162-ac85-7daf4feef38e",
 "gp_1d76ef00-f555-4dcd-a22a-bff646021fdc",
 "gp_1ef6115f-aa4f-4d19-a6ac-23e15aa3885f",
-"gp_2374b5d2-d34b-4994-bdc4-0132d1b23b39",
-"gp_244ef7ac-2d0b-4e93-9cd8-993d04e2bcfd",
 "gp_2529290f-6678-4e0f-a5ad-41e7769df9ad",
 "gp_2763f13b-b138-4237-94ba-b774371c0679",
 "gp_28481d60-75fe-46df-a064-bf35a3b58b10",
-"gp_28fea48c-a5e8-48d9-8070-7c670e5f86e6",
 "gp_2b379db3-28e7-484b-bd16-8fb7cd04f800",
-"gp_2eda2e65-4772-492c-9788-bd554700f098",
 "gp_32cc68ae-50ce-45d9-bfdf-72e66852bdd0",
-"gp_333d750e-2665-4946-8323-d4be59717f41",
 "gp_35f50e99-26b3-4db1-93eb-a6902ea64971",
 "gp_37bb5160-9e35-4755-9960-c916a763538f",
 "gp_388dcbcb-1811-4862-8f89-5b822769ac1c",
-"gp_39efac99-3cb4-406d-802a-73a62b8869d0",
 "gp_3a878d95-4e97-420c-997c-92cb2af543d1",
-"gp_3aeaaaf7-f428-4a90-adcf-6e548a987c53",
 "gp_3dc6238c-c909-45c7-9a78-2c7b7c019f7b",
 "gp_3fe2a209-f799-4e87-8d42-4fa1f7f0f9d4",
 "gp_40846947-fccc-4afb-8baa-d65ef8ce66c8",
 "gp_425016ee-661a-4050-942f-deb6d9a60e5a",
 "gp_43e3b801-2dc0-4329-a120-3cb37e5ccc1f",
-"gp_492daa4e-bc72-4655-97ec-084413c98a01",
 "gp_49328643-f9b0-4108-9383-41f0949f9317",
 "gp_4bbf2fb3-effc-475e-8b2f-b0d19340ba4e",
 "gp_4e8d8337-fee3-4a41-bc1e-eda8a1f60f47",
@@ -909,18 +1024,13 @@
 "gp_58672f39-48ac-43b0-94f2-80b5ca93d519",
 "gp_59e39eab-b46b-43f1-91c4-08b3a0ed8d17",
 "gp_5a0ae7c9-c706-493e-bbaf-a9dd8f840a35",
-"gp_5a548405-c312-4040-8d6b-01397050d851",
 "gp_5b099948-d897-4933-9716-98746885b51f",
 "gp_5c181d05-1a5e-4d20-9f38-93bb4ae7f5f0",
 "gp_5c869128-9e58-4d92-9ec8-344023b9502f",
 "gp_5d914f11-f3a0-4c9c-8dbf-495145598217",
-"gp_5dc87e6f-53a1-4672-885d-a12a665a8d8f",
-"gp_5e6aea7f-0be8-4a18-9033-d7a222c691e2",
 "gp_605150a7-af00-495a-b629-42628e2d0009",
 "gp_60cf78ab-e7c3-4653-95dd-61565eb89331",
 "gp_639cbb53-cd63-4ada-a2fa-c7dc78ab4951",
-"gp_64ae2490-6adf-4433-b5c5-b7d9eac5e8da",
-"gp_664a3761-561a-4833-be74-04b40dd8379b",
 "gp_66966994-8001-4333-903d-88a85b8c1eb9",
 "gp_67e0c66e-ee2c-4aa2-8b53-9165964bb4b0",
 "gp_68b02d8a-dcba-45ea-aec9-075a42737f9c",
@@ -929,21 +1039,15 @@
 "gp_6c505bbe-9169-4a23-85fb-d6dbcf56f3e5",
 "gp_7022cdad-610d-4910-a582-359ab8c98299",
 "gp_70f2a844-9349-4222-999d-cd3723bd888a",
-"gp_71f1af38-be02-4bbb-9d6d-706876f0e753",
-"gp_736f087d-6fe7-4107-90b4-14151708ca78",
 "gp_73cba2f8-b9df-4cd2-86d7-7fdbc5e5423f",
 "gp_7560bcf8-0b2b-4817-8f1f-4c082ff29c4b",
 "gp_78586865-b67e-4414-8098-b424c98ed77c",
 "gp_7b3fbca0-9a71-4daa-b32a-a87be6bc8d3c",
-"gp_7d143025-0146-4fa3-b8fe-228582cf02d3",
 "gp_7f07d5f8-d3fa-4819-8b96-a6e876763693",
 "gp_8235446d-171c-425f-8c7f-7479c99b25e0",
-"gp_8599d7fb-e67e-45ed-8f4c-7bce739f87c2",
 "gp_86a58a44-c221-4ef4-bdf8-d385df8ac43a",
 "gp_8737d1a9-9b68-45d1-8f59-334c0a72214b",
-"gp_88dcffa0-6b8e-41ec-b061-f8a285883068",
 "gp_8a04660d-742d-43fa-adee-e7fac8d7553b",
-"gp_8c65b215-a923-4570-a549-b98346f12d31",
 "gp_8d66ca00-a4e3-4fdb-bc43-ba95d3df138d",
 "gp_91d5a499-0ad8-4068-9661-ce8a05474b1e",
 "gp_9210e0db-1dcd-4dec-8dd5-7c73a1c63dfb",
@@ -952,12 +1056,10 @@
 "gp_93a7a50e-9fa0-42df-9a51-13fd0b74e2aa",
 "gp_948638c9-c119-47c5-82bb-ec6d8609012b",
 "gp_94b8b734-09ff-40d0-89a2-462ce6ed745b",
-"gp_951363b8-af77-4e9d-9b08-88013d1914a3",
 "gp_960a5f3b-ba09-47f4-9586-999fdcab338d",
 "gp_98bfc3f6-d72c-4d2b-b5ae-25877216ac0b",
 "gp_98d37ef2-01dc-4927-b8c2-b43b8f72ce29",
 "gp_9ba43b4b-cd5b-46ea-8a31-b004aab25c9b",
-"gp_9c89daf4-1a29-48de-baff-4874c9c6f239",
 "gp_9d679405-7e4b-4e78-aee8-ddef4441eaee",
 "gp_9f189c65-60dc-43bf-b733-8b8d86f24f00",
 "gp_9ff519d7-299d-425e-a9d9-50b888672a26",
@@ -967,7 +1069,6 @@
 "gp_a520e36d-4244-4d89-8daf-f1f8ea1e707a",
 "gp_a656dc7d-726d-40f2-8226-09b3b5048708",
 "gp_a7b1793d-5f93-4e0e-a6bf-8cc7c97f3555",
-"gp_aaa52d20-31c6-4499-b250-3e16379974ef",
 "gp_acf1ba6f-9dd3-4518-9810-20319b6e6ebf",
 "gp_ade28ef0-37ff-49ce-8e19-f16a77887247",
 "gp_b09cd72e-09f5-402f-b0c3-005cb6f38253",
@@ -975,23 +1076,16 @@
 "gp_b0f08d34-dfff-4b98-be76-a54f958ed657",
 "gp_b143caa9-c5a8-4050-8de4-199efd429f9b",
 "gp_b1546ef4-a75c-4dc0-82cc-0daaa0058d64",
-"gp_b3520bd3-6a77-47bc-a451-02d866da07e4",
 "gp_b464211d-e172-45d2-9535-41305c54ab48",
 "gp_b49de672-d1d2-4047-a462-c10a0aeb9be3",
-"gp_b59d814f-8b32-474b-8016-a77e98e8984a",
 "gp_b64160ce-aebc-40ba-a331-a581e186908f",
 "gp_b7d90a97-0b34-4478-af4a-8c1452b39eef",
-"gp_b808eda2-2175-431e-88dc-5f7b49ae565b",
 "gp_bbb4f3a0-950e-4d1e-9e7c-3251f28020d5",
-"gp_bf7c3240-fe05-4fb5-99c1-30248e6fed39",
 "gp_bff4ccdb-7278-4840-a0c5-c9a8102481e6",
 "gp_c0a77d45-45d9-4b3e-ae69-8c931ac3236c",
-"gp_c1a91c99-e7b5-4180-b558-4702aa3617c8",
-"gp_c2f39e80-9c84-4e10-b131-ebbfe10e79ec",
 "gp_c3811053-a700-4869-ab43-6446a1948758",
 "gp_c558617b-7ad8-4fe0-b775-c5d323c9aa54",
 "gp_c605244a-cb56-4f3f-83f9-11db937cee8a",
-"gp_c6e551fb-020e-4aef-b06a-c66e76d37781",
 "gp_c8a9c2e2-647e-42e3-b17a-6f8ce3b4f0cd",
 "gp_c8f5fe7f-eb5d-4696-b181-744ecb17e853",
 "gp_ca98c055-570d-4935-82de-c7153736f280",
@@ -1001,27 +1095,20 @@
 "gp_cfd22597-e8c2-4f47-86df-88f4cdf9fab8",
 "gp_d0fd20d1-9120-4914-b51d-a7e2ac11e622",
 "gp_d34dd66c-a9ff-45b5-81b7-14310e85963e",
-"gp_d737899a-060f-464c-b3bb-2fa08cacd5be",
 "gp_d7f27346-3121-45d6-a687-7c10c55e49f1",
 "gp_d869652f-58e0-45d7-b121-c850199f25fa",
 "gp_d9e4132f-963d-4d80-bcd1-09f3737bd81b",
 "gp_dc8437cc-b750-4426-b205-493ec7540017",
 "gp_dfd5edcd-af27-4b0a-bd1e-edce45fcec1a",
 "gp_e127a685-2ecf-4ac0-a0dd-543d4197ec46",
-"gp_e168fa1e-777c-4c47-9367-e4dff8bde6ca",
 "gp_e4308b64-7bc8-4b7b-a1f1-2f8e17b6ae47",
 "gp_e4d12ee2-4953-41e6-9596-cf2e7febebe7",
-"gp_e7bdb415-8d62-4862-b295-844a2e769310",
 "gp_e88034eb-ec0c-40d1-a92f-8f4ff0e7ba20",
 "gp_ec666d90-213e-498d-be54-df10f3d3b3dc",
 "gp_ed612997-1925-48e4-b0a9-2fb51751d0ce",
-"gp_edc25afa-c7cd-47b7-af0f-8c8d37cf97ec",
-"gp_f0349f1c-6db6-42c4-9c52-a649989c7e70",
 "gp_f2d34f9f-92fc-463a-aefc-300467ebf730",
 "gp_f364ee50-40aa-4328-892d-93e48aff7c35",
-"gp_f485d644-5264-4926-9c93-8a7e5a4edb26",
 "gp_f641bb0b-81b4-4db3-8c94-8a808df0b532",
-"gp_fa385588-8954-4841-92e9-6a8dbb592cb3",
 "gp_fdc28893-81fa-49dc-bd6a-bc985cd83bef",
 "gp_ff1c288a-18f3-4425-b12f-d8a1bf8bd1d5",
 "gp_ff5ad61a-4e67-47e1-8247-515213ae600e"
@@ -1088,6 +1175,46 @@
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_14927214791",
+"date": "2026-12-17",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "自動續訂",
+"tags": [
+"自動續訂"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "選擇單月訂閱 但未充分告知持續扣款。既然消費者選擇單月訂閱，並支付較高的單月費用…",
+"method": "規則",
+"content": "選擇單月訂閱 但未充分告知持續扣款。既然消費者選擇單月訂閱，並支付較高的單月費用，Disney+ 就應清楚揭露續訂及自動扣款規則，而非在未收到任何 Email 通知、App 亦無訂閱狀態或扣款提醒的情況下，直接每月持續扣款。\n在消費者完全未使用服務的情況下，連續數月遭到扣款，直到查看帳單才發現。如此不透明的扣款機制，令人質疑是否有刻意利用消費者疏忽、持續收取費用，甚至誤導消費者之嫌。",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
+},
+{
+"id": "as_14922766074",
+"date": "2026-12-16",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "爛到不行。過期了一年還繼續被扣甚至都沒辦法線上取消",
+"method": "規則",
+"content": "爛到不行。過期了一年還繼續被扣甚至都沒辦法線上取消",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
+},
+{
 "id": "gp_037968e5-bcf9-453e-b960-1be23faee334",
 "date": "2026-12-15",
 "platform": "Disney+",
@@ -1128,6 +1255,27 @@
 "url": "https://play.google.com/store/apps/details?id=com.taiwanmobile.myVideo&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_14903190269",
+"date": "2026-12-12",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "自動續訂",
+"tags": [
+"自動續訂",
+"退費機制不明確"
+],
+"stage_reached": "僅反映問題",
+"outcome": "消費者稱遭拒退",
+"has_full_process": false,
+"summary": "小心自動續訂。不會給你退款呵呵",
+"method": "規則",
+"content": "小心自動續訂。不會給你退款呵呵",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
+},
+{
 "id": "gp_2374b5d2-d34b-4994-bdc4-0132d1b23b39",
 "date": "2026-12-10",
 "platform": "愛奇藝 iQIYI",
@@ -1146,6 +1294,27 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_14893890116",
+"date": "2026-12-09",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙",
+"自動續訂"
+],
+"stage_reached": "已聯繫平台客服",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "無言。已經取消訂閱還自動續訂一年，還第一天就打給客服說無法取消，玩文字遊戲，爛～",
+"method": "規則",
+"content": "無言。已經取消訂閱還自動續訂一年，還第一天就打給客服說無法取消，玩文字遊戲，爛～",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
 },
 {
 "id": "gp_736e3205-2242-4562-8fd5-39ce67668cac",
@@ -1208,6 +1377,46 @@
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_14828483663",
+"date": "2026-11-24",
+"platform": "Netflix",
+"source": "App Store",
+"rating": 3,
+"category": "價格調整",
+"tags": [
+"價格調整"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "價格。月租費越來越貴，新片很多都沒有",
+"method": "規則",
+"content": "價格。月租費越來越貴，新片很多都沒有",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id363590051?see-all=reviews"
+},
+{
+"id": "as_14820602081",
+"date": "2026-11-22",
+"platform": "Netflix",
+"source": "App Store",
+"rating": 1,
+"category": "退費機制不明確",
+"tags": [
+"退費機制不明確"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "問題一堆的爛服務。您今天不能再索取代碼了 浪費一天你要補給我嗎？ 這什麼爛設計，…",
+"method": "規則",
+"content": "問題一堆的爛服務。您今天不能再索取代碼了\n浪費一天你要補給我嗎？\n這什麼爛設計，電子信箱重寄又不用錢。\n退錢啦！",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id363590051?see-all=reviews"
+},
+{
 "id": "gp_41f879eb-9141-4102-be5d-b773660ff36b",
 "date": "2026-11-20",
 "platform": "愛奇藝 iQIYI",
@@ -1226,6 +1435,26 @@
 "reply": "很抱歉對您造成的困擾，您可以透過 iQIYI APP 進行【意見反映】，會有客服人員給到您處理回覆，感謝您對 iQIYI 的選擇與愛用！",
 "reply_date": "2026-11-30",
 "url": "https://play.google.com/store/apps/details?id=com.iqiyi.i18n&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_14812866963",
+"date": "2026-11-20",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "其他消費爭議",
+"tags": [
+"其他消費爭議"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "這是詐騙不要下載。官方下載付了會員費 到現在每天打開完全登入不了 買到現在一次也…",
+"method": "規則",
+"content": "這是詐騙不要下載。官方下載付了會員費 到現在每天打開完全登入不了 買到現在一次也沒看到過",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
 },
 {
 "id": "gp_96b85f69-eac0-4fd6-9461-64873fc85df1",
@@ -1532,6 +1761,47 @@
 "url": "https://play.google.com/store/apps/details?id=net.fetnet.fetvod&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_14680096091",
+"date": "2026-10-17",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "賺錢嘴臉很難看。訂閱搞文字遊戲噁心，取消訂閱繼續扣錢",
+"method": "規則",
+"content": "賺錢嘴臉很難看。訂閱搞文字遊戲噁心，取消訂閱繼續扣錢",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
+},
+{
+"id": "as_14670166286",
+"date": "2026-10-15",
+"platform": "Disney+",
+"source": "App Store",
+"rating": 1,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙",
+"自動續訂"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "惡意自動續訂 超級噁心。不讓人直接退訂 一直綁著幾週後再續 根本是打著使用者會忘…",
+"method": "規則",
+"content": "惡意自動續訂 超級噁心。不讓人直接退訂\n一直綁著幾週後再續\n根本是打著使用者會忘記\n超級生氣\n已經直接刪帳號了",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1446075923?see-all=reviews"
+},
+{
 "id": "gp_afd27def-6329-49e6-a8fc-6c5e8a6e159d",
 "date": "2026-10-11",
 "platform": "Hami Video",
@@ -1813,6 +2083,26 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_14497420491",
+"date": "2026-09-01",
+"platform": "LINE TV",
+"source": "App Store",
+"rating": 1,
+"category": "其他消費爭議",
+"tags": [
+"其他消費爭議"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "使用兌換嗎。我們用點數兌換Line TV的會員體驗兌換嗎，沒想到使用兌換時，要先…",
+"method": "規則",
+"content": "使用兌換嗎。我們用點數兌換Line TV的會員體驗兌換嗎，沒想到使用兌換時，要先加入續費方案，根本就是詐騙",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1005557642?see-all=reviews"
 },
 {
 "id": "gp_3cb391b0-4ebc-42d3-8ca1-5e7982934a66",
@@ -2879,6 +3169,46 @@
 "url": "https://play.google.com/store/apps/details?id=tw.com.gamer.android.animad&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_13961017563",
+"date": "2026-04-15",
+"platform": "四季線上",
+"source": "App Store",
+"rating": 1,
+"category": "內容變更下架",
+"tags": [
+"內容變更下架"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "買會員了還是會在戲劇正在播的時候硬插廣告😡😡😡。已經花錢買會員了，在廣告時段置成…",
+"method": "規則",
+"content": "買會員了還是會在戲劇正在播的時候硬插廣告😡😡😡。已經花錢買會員了，在廣告時段置成你們四季接的廣告沒關係，但是最近這幾個月開始連戲劇正在做的時侯也播放廣告，尤其因為系統網路不通轉個台讓他重新讀取地時候就又開始播廣告（這時候戲劇還在播 不是電視台的廣告時段），精彩部分老是這樣就錯過，請問會員是在辦心酸的嗎？🤬🤬🤬🤬🤬🤬🤬🤬🤬🤬🤬",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1206365569?see-all=reviews"
+},
+{
+"id": "as_13953898685",
+"date": "2026-04-13",
+"platform": "LINE TV",
+"source": "App Store",
+"rating": 1,
+"category": "退費機制不明確",
+"tags": [
+"退費機制不明確"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "無法收看。沒買VIP還可以看 買了VIP就只會轉圈完全無法收看 可以退錢嗎( ｰ…",
+"method": "規則",
+"content": "無法收看。沒買VIP還可以看 \n買了VIP就只會轉圈完全無法收看\n可以退錢嗎( ｰ̀дｰ́ )",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1005557642?see-all=reviews"
+},
+{
 "id": "gp_fe43ef11-b44b-4f3a-bb21-1159edc9e749",
 "date": "2026-04-12",
 "platform": "Disney+",
@@ -3179,6 +3509,26 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_13857026167",
+"date": "2026-03-17",
+"platform": "LINE TV",
+"source": "App Store",
+"rating": 1,
+"category": "自動續訂",
+"tags": [
+"自動續訂"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "爛⋯。片源少又爛⋯還會自動續訂⋯超爛",
+"method": "規則",
+"content": "爛⋯。片源少又爛⋯還會自動續訂⋯超爛",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1005557642?see-all=reviews"
 },
 {
 "id": "gp_b07365e4-4c0c-4d13-81c7-8b955f75afa4",
@@ -3580,6 +3930,26 @@
 "reply": "",
 "reply_date": "",
 "url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_13736428681",
+"date": "2026-02-10",
+"platform": "LINE TV",
+"source": "App Store",
+"rating": 1,
+"category": "內容變更下架",
+"tags": [
+"內容變更下架"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "VIP 還是有廣告。就算付錢了，還是有打開App時的全版廣告、一般使用時的橫幅廣…",
+"method": "規則",
+"content": "VIP 還是有廣告。就算付錢了，還是有打開App時的全版廣告、一般使用時的橫幅廣告、影片暫停時的大廣告",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1005557642?see-all=reviews"
 },
 {
 "id": "gp_ab772b73-cded-4160-b1d4-015b52f72465",
@@ -6460,6 +6830,26 @@
 "url": "https://play.google.com/store/apps/details?id=com.netflix.mediaclient&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_12644640592",
+"date": "2025-05-11",
+"platform": "四季線上",
+"source": "App Store",
+"rating": 1,
+"category": "內容變更下架",
+"tags": [
+"內容變更下架"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "免費電視頻道消失了。原本這app還有免費頻道可看….結果不知道為什麼及什麼時候就…",
+"method": "規則",
+"content": "免費電視頻道消失了。原本這app還有免費頻道可看….結果不知道為什麼及什麼時候就不見了，若要看…還要付費….想問什麼時候才能再有免費的頻道 有台視等？",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1206365569?see-all=reviews"
+},
+{
 "id": "gp_c64bc500-ad02-4c46-9072-646d4d308b02",
 "date": "2025-05-10",
 "platform": "愛奇藝 iQIYI",
@@ -7106,6 +7496,26 @@
 "url": "https://play.google.com/store/apps/details?id=tv.fourgtv.mobile&hl=zh_TW&gl=TW"
 },
 {
+"id": "as_12403159713",
+"date": "2025-03-09",
+"platform": "四季線上",
+"source": "App Store",
+"rating": 1,
+"category": "價格調整",
+"tags": [
+"價格調整"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "太扯新聞訂閱方案被取消….。漲價可以接受, 被取消就不行😡",
+"method": "規則",
+"content": "太扯新聞訂閱方案被取消….。漲價可以接受, 被取消就不行😡",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1206365569?see-all=reviews"
+},
+{
 "id": "gp_2f7dc47e-ef81-4b69-8501-99c857bfce47",
 "date": "2025-03-08",
 "platform": "愛奇藝 iQIYI",
@@ -7546,6 +7956,26 @@
 "reply": "尊敬的用戶您好，很遺憾得知您在 Max 的觀感體驗未能達到您的期望，部分 Max 節目和電影是有提供翻譯字幕。\n\n您可以點擊以下連結以了解更多關於翻譯字幕的詳情：\nhttps://help.max.com/hk-zh/Answer/Detail/000002515\n\n如果上述文章連結無法協助您解決這個問題或您有其他疑問，您可以透過 https://help.max.com/ 右下角的「聯絡我們」按鈕以聯繫我們，我們隨時為您提供協助。謝謝。- Max 客服團隊",
 "reply_date": "2025-02-08",
 "url": "https://play.google.com/store/apps/details?id=com.wbd.stream&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_12255509344",
+"date": "2025-01-31",
+"platform": "四季線上",
+"source": "App Store",
+"rating": 2,
+"category": "取消訂閱障礙",
+"tags": [
+"取消訂閱障礙"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "節目普普，廣告一堆。要取消訂閱還找不到選項",
+"method": "規則",
+"content": "節目普普，廣告一堆。要取消訂閱還找不到選項",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1206365569?see-all=reviews"
 },
 {
 "id": "gp_dcd3d100-067c-4459-9d1a-6fe899335dae",
@@ -12233,6 +12663,26 @@
 "reply": "您好，使用上若有遇到問題，歡迎來信客服，將會有專人盡快為您查詢，感謝！",
 "reply_date": "2024-06-14",
 "url": "https://play.google.com/store/apps/details?id=tw.com.studiow.magichour&hl=zh_TW&gl=TW"
+},
+{
+"id": "as_11369587894",
+"date": "2024-06-11",
+"platform": "四季線上",
+"source": "App Store",
+"rating": 1,
+"category": "退費機制不明確",
+"tags": [
+"退費機制不明確"
+],
+"stage_reached": "僅反映問題",
+"outcome": "消費者稱遭拒退",
+"has_full_process": false,
+"summary": "非常的爛。買了會員還有滿滿廣告 目前最差的影視app 然後也別叫別人一直寄信去 …",
+"method": "規則",
+"content": "非常的爛。買了會員還有滿滿廣告 目前最差的影視app\n\n然後也別叫別人一直寄信去\n你自己用個付費帳號按一按 你就知道廣告超級無敵多 還不能退費",
+"reply": "",
+"reply_date": "",
+"url": "https://apps.apple.com/tw/app/id1206365569?see-all=reviews"
 },
 {
 "id": "gp_a841f83c-83db-483e-a2e5-7271e19fcaf5",
