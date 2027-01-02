@@ -1,12 +1,12 @@
 {
 "rules_version": 3,
-"updated_at": "2027-01-01 10:57",
-"added_last_run": 2,
+"updated_at": "2027-01-02 10:48",
+"added_last_run": 0,
 "status": {
 "PTT": {
 "ok": true,
-"found": 1811,
-"fetched": 6,
+"found": 1812,
+"fetched": 0,
 "pending": 0,
 "error": ""
 },

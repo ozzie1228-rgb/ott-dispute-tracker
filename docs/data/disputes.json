@@ -1,37 +1,37 @@
 {
 "rules_version": 3,
 "scan_version": 2,
-"updated_at": "2027-01-01 10:56",
+"updated_at": "2027-01-02 10:47",
 "window": [
 "2025-01-01",
-"2027-01-01"
+"2027-01-02"
 ],
-"total_count": 642,
-"added_last_run": 273,
+"total_count": 644,
+"added_last_run": 2,
 "coverage": {
 "Netflix|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-01",
-"latest": "2026-12-30",
-"scanned": 2439,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 2444,
+"checked_at": "2027-01-02"
 },
 "Netflix|App Store": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2026-03-02",
-"latest": "2026-12-28",
-"scanned": 500,
-"checked_at": "2027-01-01"
+"latest": "2026-12-30",
+"scanned": 501,
+"checked_at": "2027-01-02"
 },
 "Disney+|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-01",
-"latest": "2026-12-28",
-"scanned": 1249,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 1250,
+"checked_at": "2027-01-02"
 },
 "Disney+|App Store": {
 "status": "正常",
@@ -39,23 +39,23 @@
 "earliest": "2025-01-02",
 "latest": "2026-12-29",
 "scanned": 495,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "HBO Max|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-19",
-"latest": "2026-12-30",
-"scanned": 715,
-"checked_at": "2027-01-01"
+"latest": "2027-01-01",
+"scanned": 717,
+"checked_at": "2027-01-02"
 },
 "HBO Max|App Store": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2025-01-01",
-"latest": "2026-12-29",
-"scanned": 352,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 354,
+"checked_at": "2027-01-02"
 },
 "Prime Video|Google Play": {
 "status": "正常",
@@ -63,7 +63,7 @@
 "earliest": "2024-01-01",
 "latest": "2026-12-26",
 "scanned": 253,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "Prime Video|App Store": {
 "status": "正常",
@@ -71,7 +71,7 @@
 "earliest": "2025-01-04",
 "latest": "2026-12-28",
 "scanned": 95,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "愛奇藝 iQIYI|Google Play": {
 "status": "正常",
@@ -79,7 +79,7 @@
 "earliest": "2024-01-01",
 "latest": "2026-12-30",
 "scanned": 1162,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "愛奇藝 iQIYI|App Store": {
 "status": "正常",
@@ -87,15 +87,15 @@
 "earliest": "2025-01-05",
 "latest": "2026-12-30",
 "scanned": 346,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "WeTV|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-02",
-"latest": "2026-12-27",
-"scanned": 330,
-"checked_at": "2027-01-01"
+"latest": "2027-01-01",
+"scanned": 331,
+"checked_at": "2027-01-02"
 },
 "WeTV|App Store": {
 "status": "正常",
@@ -103,7 +103,7 @@
 "earliest": "2025-01-05",
 "latest": "2026-12-23",
 "scanned": 94,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "LINE TV|Google Play": {
 "status": "正常",
@@ -111,7 +111,7 @@
 "earliest": "2024-01-02",
 "latest": "2026-12-29",
 "scanned": 567,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "LINE TV|App Store": {
 "status": "正常",
@@ -119,7 +119,7 @@
 "earliest": "2025-01-05",
 "latest": "2026-12-29",
 "scanned": 311,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "KKTV|Google Play": {
 "status": "正常",
@@ -127,7 +127,7 @@
 "earliest": "2024-01-10",
 "latest": "2026-10-04",
 "scanned": 204,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "KKTV|App Store": {
 "status": "正常",
@@ -135,15 +135,15 @@
 "earliest": "2025-01-11",
 "latest": "2026-04-14",
 "scanned": 49,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "friDay影音|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-02",
-"latest": "2026-12-25",
-"scanned": 1135,
-"checked_at": "2027-01-01"
+"latest": "2027-01-01",
+"scanned": 1136,
+"checked_at": "2027-01-02"
 },
 "friDay影音|App Store": {
 "status": "正常",
@@ -151,15 +151,15 @@
 "earliest": "2025-01-06",
 "latest": "2026-12-20",
 "scanned": 220,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "Hami Video|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-06",
-"latest": "2026-12-26",
-"scanned": 1369,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 1370,
+"checked_at": "2027-01-02"
 },
 "Hami Video|App Store": {
 "status": "正常",
@@ -167,7 +167,7 @@
 "earliest": "2025-07-02",
 "latest": "2026-12-29",
 "scanned": 500,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "MyVideo|Google Play": {
 "status": "正常",
@@ -175,7 +175,7 @@
 "earliest": "2024-01-02",
 "latest": "2026-12-29",
 "scanned": 512,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "MyVideo|App Store": {
 "status": "正常",
@@ -183,7 +183,7 @@
 "earliest": "2025-01-08",
 "latest": "2026-12-28",
 "scanned": 181,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "LiTV|Google Play": {
 "status": "正常",
@@ -191,7 +191,7 @@
 "earliest": "2024-01-10",
 "latest": "2026-12-25",
 "scanned": 428,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "LiTV|App Store": {
 "status": "正常",
@@ -199,7 +199,7 @@
 "earliest": "2025-01-15",
 "latest": "2026-12-14",
 "scanned": 98,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "CATCHPLAY+|Google Play": {
 "status": "正常",
@@ -207,23 +207,23 @@
 "earliest": "2024-01-02",
 "latest": "2026-12-29",
 "scanned": 112,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "CATCHPLAY+|App Store": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2025-01-05",
-"latest": "2026-12-29",
-"scanned": 49,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 50,
+"checked_at": "2027-01-02"
 },
 "巴哈姆特動畫瘋|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-01",
-"latest": "2026-12-30",
-"scanned": 4419,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 4421,
+"checked_at": "2027-01-02"
 },
 "巴哈姆特動畫瘋|App Store": {
 "status": "正常",
@@ -231,7 +231,7 @@
 "earliest": "2025-01-01",
 "latest": "2026-12-19",
 "scanned": 384,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "愛爾達 ELTA.tv|Google Play": {
 "status": "正常",
@@ -239,7 +239,7 @@
 "earliest": "2026-02-18",
 "latest": "2026-12-21",
 "scanned": 356,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "愛爾達 ELTA.tv|App Store": {
 "status": "正常",
@@ -247,15 +247,15 @@
 "earliest": "2026-01-28",
 "latest": "2026-12-06",
 "scanned": 208,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "Magic Hour／GP+|Google Play": {
 "status": "正常",
 "complete_to_floor": true,
 "earliest": "2024-01-05",
-"latest": "2026-12-30",
-"scanned": 600,
-"checked_at": "2027-01-01"
+"latest": "2026-12-31",
+"scanned": 601,
+"checked_at": "2027-01-02"
 },
 "Magic Hour／GP+|App Store": {
 "status": "正常",
@@ -263,7 +263,7 @@
 "earliest": "2025-01-02",
 "latest": "2026-12-25",
 "scanned": 301,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "四季線上|Google Play": {
 "status": "正常",
@@ -271,7 +271,7 @@
 "earliest": "2024-01-03",
 "latest": "2026-12-27",
 "scanned": 188,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 },
 "四季線上|App Store": {
 "status": "正常",
@@ -279,7 +279,7 @@
 "earliest": "2025-01-01",
 "latest": "2026-12-28",
 "scanned": 38,
-"checked_at": "2027-01-01"
+"checked_at": "2027-01-02"
 }
 },
 "scanned_by_month": {
@@ -319,7 +319,7 @@
 "2026-09": 101,
 "2026-10": 74,
 "2026-11": 65,
-"2026-12": 67
+"2026-12": 72
 },
 "Netflix|App Store": {
 "2026-03": 80,
@@ -331,7 +331,7 @@
 "2026-09": 39,
 "2026-10": 50,
 "2026-11": 46,
-"2026-12": 38
+"2026-12": 39
 },
 "Disney+|Google Play": {
 "2024-01": 47,
@@ -369,7 +369,7 @@
 "2026-09": 17,
 "2026-10": 28,
 "2026-11": 27,
-"2026-12": 15
+"2026-12": 16
 },
 "Disney+|App Store": {
 "2025-01": 21,
@@ -426,7 +426,8 @@
 "2026-09": 20,
 "2026-10": 14,
 "2026-11": 22,
-"2026-12": 15
+"2026-12": 16,
+"2027-01": 1
 },
 "HBO Max|App Store": {
 "2025-01": 28,
@@ -452,7 +453,7 @@
 "2026-09": 6,
 "2026-10": 7,
 "2026-11": 20,
-"2026-12": 23
+"2026-12": 25
 },
 "Prime Video|Google Play": {
 "2024-01": 9,
@@ -617,7 +618,8 @@
 "2026-09": 10,
 "2026-10": 6,
 "2026-11": 13,
-"2026-12": 9
+"2026-12": 9,
+"2027-01": 1
 },
 "WeTV|App Store": {
 "2025-01": 4,
@@ -788,7 +790,8 @@
 "2026-09": 21,
 "2026-10": 24,
 "2026-11": 17,
-"2026-12": 13
+"2026-12": 13,
+"2027-01": 1
 },
 "friDay影音|App Store": {
 "2025-01": 9,
@@ -852,7 +855,7 @@
 "2026-09": 20,
 "2026-10": 21,
 "2026-11": 32,
-"2026-12": 6
+"2026-12": 7
 },
 "Hami Video|App Store": {
 "2025-07": 22,
@@ -1059,7 +1062,7 @@
 "2026-09": 2,
 "2026-10": 4,
 "2026-11": 2,
-"2026-12": 3
+"2026-12": 4
 },
 "巴哈姆特動畫瘋|Google Play": {
 "2024-01": 163,
@@ -1097,7 +1100,7 @@
 "2026-09": 85,
 "2026-10": 102,
 "2026-11": 90,
-"2026-12": 69
+"2026-12": 71
 },
 "巴哈姆特動畫瘋|App Store": {
 "2025-01": 19,
@@ -1188,7 +1191,7 @@
 "2026-09": 5,
 "2026-10": 10,
 "2026-11": 14,
-"2026-12": 14
+"2026-12": 15
 },
 "Magic Hour／GP+|App Store": {
 "2025-01": 13,
@@ -1276,9 +1279,11 @@
 },
 "counted_ids": {
 "Netflix|Google Play": [
-"gp_2b379db3-28e7-484b-bd16-8fb7cd04f800",
-"gp_6ba1888a-238c-4d45-88c1-66816dd950bc",
-"gp_6fa39612-58e8-4043-b2a0-5f2e41ba170e"
+"gp_1fbbffaf-cf9f-476d-be5e-6220eb282d08",
+"gp_3a666b3e-a906-4c07-aa8a-b382f36611a9",
+"gp_995ed8bb-accf-4ef6-ba0e-572512c700f6",
+"gp_9d14be3f-48a4-4eba-aa81-49e806d7fc3a",
+"gp_a2663f9b-49d8-4121-926b-fc4021d9ecc8"
 ],
 "Netflix|App Store": [
 "as_13807840701",
@@ -1780,10 +1785,11 @@
 "as_14962041405",
 "as_14964023691",
 "as_14964819112",
-"as_14969368546"
+"as_14969368546",
+"as_14980122640"
 ],
 "Disney+|Google Play": [
-"gp_f2d34f9f-92fc-463a-aefc-300467ebf730"
+"gp_fae42310-fc98-47bb-a451-7079bc0ed70e"
 ],
 "Disney+|App Store": [
 "as_12134679467",
@@ -2283,7 +2289,7 @@
 "as_14973665790"
 ],
 "HBO Max|Google Play": [
-"gp_6d699b0e-c614-48be-b752-910b45699436"
+"gp_377d23d1-1283-4c4f-a22c-c56e7334fd24"
 ],
 "HBO Max|App Store": [
 "as_12131491044",
@@ -2637,7 +2643,9 @@
 "as_14962089206",
 "as_14966048254",
 "as_14973255340",
-"as_14976274168"
+"as_14976274168",
+"as_14980811828",
+"as_14981424954"
 ],
 "Prime Video|Google Play": [
 "gp_0a3d25ff-27ae-4e3d-bc4a-abdabe7f6e29"
@@ -3092,7 +3100,7 @@
 "as_14978976207"
 ],
 "WeTV|Google Play": [
-"gp_86a58a44-c221-4ef4-bdf8-d385df8ac43a"
+"gp_c926b55c-fb13-4a47-90f0-919798667095"
 ],
 "WeTV|App Store": [
 "as_12150033101",
@@ -3561,7 +3569,7 @@
 "as_13957043315"
 ],
 "friDay影音|Google Play": [
-"gp_1c0ef461-849b-4162-ac85-7daf4feef38e"
+"gp_4fcd9d7f-1a79-46cb-b4ae-dbf5443d9f74"
 ],
 "friDay影音|App Store": [
 "as_12152398173",
@@ -3786,7 +3794,7 @@
 "as_14937496061"
 ],
 "Hami Video|Google Play": [
-"gp_08cb0cfe-3c12-4fcd-97c0-a3856576fb4a"
+"gp_b5da2357-242f-4f72-9414-96c82db40524"
 ],
 "Hami Video|App Store": [
 "as_12843318948",
@@ -4631,10 +4639,12 @@
 "as_14818670388",
 "as_14948383855",
 "as_14952271048",
-"as_14972790918"
+"as_14972790918",
+"as_14981887549"
 ],
 "巴哈姆特動畫瘋|Google Play": [
-"gp_b369a78b-1ff1-48dc-bbe4-218aaa22123c"
+"gp_804d9eca-43a4-485d-92a1-280b2a71cc46",
+"gp_a7802afe-6860-4f0f-9831-a76f56c3401b"
 ],
 "巴哈姆特動畫瘋|App Store": [
 "as_12133044185",
@@ -5237,7 +5247,7 @@
 "as_14879044544"
 ],
 "Magic Hour／GP+|Google Play": [
-"gp_87f97a9c-bb21-440d-85c2-b3495eac028d"
+"gp_ef9cf0aa-25da-4f59-b138-893b6dd806a0"
 ],
 "Magic Hour／GP+|App Store": [
 "as_12135348852",
@@ -5587,6 +5597,46 @@
 ]
 },
 "records": [
+{
+"id": "gp_c926b55c-fb13-4a47-90f0-919798667095",
+"date": "2027-01-01",
+"platform": "WeTV",
+"source": "Google Play",
+"rating": 1,
+"category": "其他消費爭議",
+"tags": [
+"其他消費爭議"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "2026年12月30日买了VIP，开始在电视上能看，31号在LG电视上就不能看了…",
+"method": "規則",
+"content": "2026年12月30日买了VIP，开始在电视上能看，31号在LG电视上就不能看了，点开了是黑屏，画面啥都没有？？？为何？",
+"reply": "",
+"reply_date": "",
+"url": "https://play.google.com/store/apps/details?id=com.tencent.qqlivei18n&hl=zh_TW&gl=TW"
+},
+{
+"id": "gp_fae42310-fc98-47bb-a451-7079bc0ed70e",
+"date": "2026-12-31",
+"platform": "Disney+",
+"source": "Google Play",
+"rating": 1,
+"category": "其他消費爭議",
+"tags": [
+"其他消費爭議"
+],
+"stage_reached": "僅反映問題",
+"outcome": "未揭露",
+"has_full_process": false,
+"summary": "盜刷我的卡，明明已經取消了訂閱了還連刷我的卡！",
+"method": "規則",
+"content": "盜刷我的卡，明明已經取消了訂閱了還連刷我的卡！",
+"reply": "",
+"reply_date": "",
+"url": "https://play.google.com/store/apps/details?id=com.disney.disneyplus&hl=zh_TW&gl=TW"
+},
 {
 "id": "gp_2b379db3-28e7-484b-bd16-8fb7cd04f800",
 "date": "2026-12-30",
